@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (file) => readFileSync(join(root, file), "utf8");
 const walk = (directory) => readdirSync(join(root, directory)).flatMap((name) => {
   const path = join(directory, name);
-  return statSync(join(root, path)).isDirectory() ? walk(path) : [path];
+  return statSync(join(root, path)).isDirectory() ? walk(path) : [path.replace(/\\/g, "/")];
 });
 
 test("service worker version matches the app", () => {
