@@ -1,4 +1,4 @@
-const VERSION = "2.2.5";
+const VERSION = "2.2.6";
 const CACHE = `songbook-${VERSION}`;
 const PRECACHE = [
   "./",
@@ -71,7 +71,11 @@ const PRECACHE = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((cache) => cache.addAll(PRECACHE))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", (event) => {
