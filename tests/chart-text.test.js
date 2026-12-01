@@ -1,0 +1,25 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { formatChart, parseChart } from "../js/core/chart-text.js";
+
+const songs = JSON.parse(readFileSync(new URL("../data/songs.json", import.meta.url), "utf8")).songs;
+
+test("all built-in song charts round-trip without changing rows", () => {
+  for (const song of songs) {
+    const chart = formatChart(song.rows, song.layout);
+    const parsed = parseChart(chart, song.layout);
+    assert.deepEqual(parsed.errors, [], song.id);
+    assert.deepEqual(parsed.rows, song.rows, song.id);
+  }
+});
+
+test("chart parser reports malformed lines with source line numbers", () => {
+  assert.deepEqual(parseChart("Verse C - G\n\n: C | D\nChorus: C | D", "open"), {
+    rows: [{ section: "Chorus", original: "C", pentatonic: "D" }],
+    errors: [
+      { line: 1, msg: "Expected “Section: chords | …”." },
+      { line: 3, msg: "Expected “Section: chords | …”." }
+    ]
+  });
+});

@@ -1,0 +1,31 @@
+.print-host { display: none; }
+@media print {
+  @page { margin: 16mm 14mm; }
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg-canvas: #fff;
+    --bg-surface: #fff;
+    --bg-subtle: #eee;
+    --ink-primary: #111;
+    --ink-secondary: #333;
+    --ink-muted: #555;
+    --border-hairline: #bbb;
+    --border-strong: #777;
+  }
+  body { background: #fff !important; color: #111 !important; font-size: 10pt; }
+  body > :not(#printHost) { display: none !important; }
+  #printHost { display: block !important; color: #111 !important; background: #fff !important; }
+  .print-cover { display: grid; align-content: center; min-height: 250mm; text-align: center; page-break-after: always; }
+  .print-cover h1 { font-size: 40pt; letter-spacing: .12em; }
+  .print-toc { page-break-after: always; }
+  .print-song { margin: 0 0 16px; break-inside: avoid; }
+  .print-song h2, .print-song h3 { break-after: avoid; }
+  .print-song h2 { margin: 10px 0 2px; font-size: 16pt; }
+  .print-meta { margin-bottom: 8px; color: #333; font: 9pt var(--font-mono); }
+  .print-table { width: 100%; border-collapse: collapse; }
+  .print-table th, .print-table td { padding: 5px 7px; border: 1px solid #888; text-align: left; }
+  .print-table th { background: #eee !important; }
+  .print-table td:not(:first-child) { font: 9pt/1.5 var(--font-mono); }
+  .print-table tr { break-inside: avoid; }
+  a { color: #111; text-decoration: none; }
+}

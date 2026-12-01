@@ -1,0 +1,37 @@
+.editor-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr); gap: 20px; align-items: start; }
+.editor-form, .editor-preview { min-width: 0; padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); }
+.editor-form { display: grid; gap: 14px; }
+@media (min-width: 900px) { .editor-preview { position: sticky; top: calc(var(--topbar-height) + 16px); max-height: calc(100dvh - var(--topbar-height) - 32px); overflow: auto; } }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.form-field { display: grid; gap: 5px; min-width: 0; color: var(--ink-secondary); font-size: 12px; font-weight: 700; }
+.form-field input, .form-field select, .form-field textarea, .editor-form textarea, .sidebar-tools select {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  color: var(--ink-primary);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.form-field textarea { min-height: 84px; resize: vertical; }
+.row-editor { display: grid; gap: 10px; }
+.row-editor-item { display: grid; grid-template-columns: minmax(80px, .65fr) repeat(3, minmax(0, 1fr)) auto; gap: 7px; align-items: end; padding: 10px; background: var(--bg-subtle); border-radius: var(--radius-sm); }
+.row-editor-item .form-field { font-size: 10px; }
+.row-editor-item input { min-width: 0; }
+.row-order { display: grid; gap: 4px; }
+.row-order button { width: 36px; min-height: 36px; }
+.editor-preview h2 { margin: 0 0 12px; font-size: 18px; }
+.editor-preview .song-sheet { padding: 10px; border: 0; box-shadow: none; }
+.editor-preview .chord-table td { padding: 8px 6px; }
+.chart-paste { min-height: 220px !important; font-family: var(--font-mono); }
+.ai-banner { padding: 12px; background: var(--accent-gold-soft); border-radius: var(--radius-sm); }
+.paste-reply { min-height: 220px !important; font-family: var(--font-mono); }
+@media (max-width: 899px) {
+  .editor-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  .editor-form, .editor-preview { padding: 13px; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .row-editor-item { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .row-editor-item .row-order { grid-column: 1 / -1; display: flex; }
+}

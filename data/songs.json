@@ -1,0 +1,2025 @@
+{
+ "format": "songbook-catalog",
+ "version": 1,
+ "songs": [
+  {
+   "id": "udi-davidi-reu-beori",
+   "category": "hebrew",
+   "artist": "אודי דוידי",
+   "name": "ראו באורי",
+   "key": "Fm",
+   "tuning": "Standard",
+   "bpm": 130,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "Am",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "C7 - Ab - Db - Fm x2",
+     "easy": "E7 - C - F - Am x2",
+     "pentatonic": "Fm | Pos 1, 4 (Easy: Am)"
+    },
+    {
+     "section": "Verse (Part A)",
+     "original": "Fm - Db - Ab - C x2",
+     "easy": "Am - F - C - E x2",
+     "pentatonic": "Fm | Pos 4, 5 (Easy: Am)"
+    },
+    {
+     "section": "Verse (Part B)",
+     "original": "Db - Ab - Eb - C7 x2",
+     "easy": "F - C - G - E7 x2",
+     "pentatonic": "Ab Maj (Fm) | Pos 2 (Easy: C Maj)"
+    },
+    {
+     "section": "Chorus",
+     "original": "Fm - Db - Ab - Eb x2",
+     "easy": "Am - F - C - G x2",
+     "pentatonic": "Fm | Pos 1, 2 (Easy: Am)"
+    },
+    {
+     "section": "Bridge 1",
+     "original": "C7 - Ab - Db - Fm x2",
+     "easy": "E7 - C - F - Am x2",
+     "pentatonic": "Fm | Pos 5 (Easy: Am)"
+    },
+    {
+     "section": "Bridge 2",
+     "original": "Fm - Db - Eb - Cm7 x2",
+     "easy": "Am - F - G - Em7 x2",
+     "pentatonic": "Fm | Pos 3, 4 (Easy: Am)"
+    },
+    {
+     "section": "Outro",
+     "original": "C7 - Ab - Db - Fm x2 -> Fm",
+     "easy": "E7 - C - F - Am x2 -> Am",
+     "pentatonic": "Fm | Pos 1 -> F (Easy: Am)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "udi-davidi-tachshov-tov",
+   "category": "hebrew",
+   "artist": "אודי דוידי",
+   "name": "תחשוב טוב",
+   "key": "F#",
+   "tuning": "Standard",
+   "bpm": 135,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "G",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "F# - D#m - B - C# x2",
+     "easy": "G - Em - C - D x2",
+     "pentatonic": "F# Maj (D#m) | Pos 1, 2 (Easy: G Maj)"
+    },
+    {
+     "section": "Verse (Part A)",
+     "original": "F# - D#m - B - C# / F# - B - G#m - C#",
+     "easy": "G - Em - C - D / G - C - Am - D",
+     "pentatonic": "F# Maj (D#m) | Pos 4, 5 (Easy: G Maj)"
+    },
+    {
+     "section": "Verse (Part B)",
+     "original": "D#m - B - D#m - B - F# / B - G#m - C#",
+     "easy": "Em - C - Em - C - G / C - Am - D",
+     "pentatonic": "D#m | Pos 3, 4 (Easy: Em)"
+    },
+    {
+     "section": "Chorus",
+     "original": "F# - D#m - B - C# x2",
+     "easy": "G - Em - C - D x2",
+     "pentatonic": "F# Maj (D#m) | Pos 1, 2 (Easy: G Maj)"
+    },
+    {
+     "section": "Bridge / Solo",
+     "original": "F# - D#m - B - C# x2",
+     "easy": "G - Em - C - D x2",
+     "pentatonic": "F# Maj (D#m) | Pos 1, 2, 4 (Easy: G Maj)"
+    },
+    {
+     "section": "Outro",
+     "original": "F# - D#m - B - C# x2 -> F#",
+     "easy": "G - Em - C - D x2 -> G",
+     "pentatonic": "F# Maj (D#m) | Pos 1 (Easy: G Maj)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "yonatan-razel-veh-hi-sheamda",
+   "category": "hebrew",
+   "artist": "יונתן רזאל",
+   "name": "והיא שעמדה",
+   "key": "F#m",
+   "tuning": "Standard",
+   "bpm": 74,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "Am",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "F#m - D - A - E x2",
+     "easy": "Am - F - C - G x2",
+     "pentatonic": "F#m | Pos 1 (Easy: Am)"
+    },
+    {
+     "section": "Verse",
+     "original": "F#m - C#m - D - A / Bm - F#m - C#7 - F#m",
+     "easy": "Am - Em - F - C / Dm - Am - E7 - Am",
+     "pentatonic": "F#m | Pos 4, 5 (Easy: Am)"
+    },
+    {
+     "section": "Chorus",
+     "original": "D - E - C#m - F#m / Bm - E - A - C#7",
+     "easy": "F - G - Em - Am / Dm - G - C - E7",
+     "pentatonic": "A Maj (F#m) | Pos 2 (Easy: C Maj)"
+    },
+    {
+     "section": "Outro",
+     "original": "D - E - F#m",
+     "easy": "F - G - Am",
+     "pentatonic": "F#m | Pos 1 (Easy: Am)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "yonatan-razel-lev-el-haneshama",
+   "category": "hebrew",
+   "artist": "יונתן רזאל",
+   "name": "לב אל הנשמה",
+   "key": "Am",
+   "tuning": "Standard",
+   "bpm": 78,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Am - F - C - G x2",
+     "pentatonic": "Am | Pos 1"
+    },
+    {
+     "section": "Verse",
+     "original": "Am - Em - F - C / Dm - Am - E7 - Am",
+     "pentatonic": "Am | Pos 4, 5"
+    },
+    {
+     "section": "Chorus",
+     "original": "F - G - C - Am / Dm - E7 - Am x2",
+     "pentatonic": "C Maj (Am) | Pos 2 -> Am Pos 1"
+    },
+    {
+     "section": "Outro",
+     "original": "F - G - Am",
+     "pentatonic": "Am | Pos 1"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "yonatan-razel-katonti",
+   "category": "hebrew",
+   "artist": "יונתן רזאל",
+   "name": "קטנתי",
+   "key": "Em",
+   "tuning": "Standard",
+   "bpm": 72,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Em - C - G - D x2",
+     "pentatonic": "Em | Pos 1"
+    },
+    {
+     "section": "Verse",
+     "original": "Em - Bm - C - G / Am - Em - B7 - Em",
+     "pentatonic": "Em | Pos 4, 5"
+    },
+    {
+     "section": "Chorus",
+     "original": "C - D - G - Em / Am - B7 - Em x2",
+     "pentatonic": "G Maj (Em) | Pos 2 -> Em Pos 1"
+    },
+    {
+     "section": "Outro",
+     "original": "C - D - Em",
+     "pentatonic": "Em | Pos 1"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "yonatan-razel-ten-li-et-hayom-haze",
+   "category": "hebrew",
+   "artist": "יונתן רזאל",
+   "name": "תן לי את היום הזה",
+   "key": "Dm",
+   "tuning": "Standard",
+   "bpm": 80,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "Am",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Dm - Bb - F - C x2",
+     "easy": "Am - F - C - G x2",
+     "pentatonic": "Dm | Pos 1 (Easy: Am)"
+    },
+    {
+     "section": "Verse",
+     "original": "Dm - Am - Bb - F / Gm - Dm - A7 - Dm",
+     "easy": "Am - Em - F - C / Dm - Am - E7 - Am",
+     "pentatonic": "Dm | Pos 4, 5 (Easy: Am)"
+    },
+    {
+     "section": "Chorus",
+     "original": "Bb - C - F - Dm / Gm - A7 - Dm x2",
+     "easy": "F - G - C - Am / Dm - E7 - Am x2",
+     "pentatonic": "F Maj (Dm) | Pos 2 (Easy: C Maj)"
+    },
+    {
+     "section": "Outro",
+     "original": "Bb - C - Dm",
+     "easy": "F - G - Am",
+     "pentatonic": "Dm | Pos 1 (Easy: Am)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "yaakov-shwekey-im-eshkachech",
+   "category": "hebrew",
+   "artist": "יעקב שוואקי",
+   "name": "אם אשכחך",
+   "key": "Cm",
+   "tuning": "Standard",
+   "bpm": 76,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "Am",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Cm - Ab - Eb - Bb x2",
+     "easy": "Am - F - C - G x2",
+     "pentatonic": "Cm | Pos 1 (Easy: Am)"
+    },
+    {
+     "section": "Verse",
+     "original": "Cm - Gm - Ab - Eb / Fm - Cm - G7 - Cm",
+     "easy": "Am - Em - F - C / Dm - Am - E7 - Am",
+     "pentatonic": "Cm | Pos 4, 5 (Easy: Am)"
+    },
+    {
+     "section": "Chorus",
+     "original": "Ab - Bb - Eb - Cm / Fm - G7 - Cm x2",
+     "easy": "F - G - C - Am / Dm - E7 - Am x2",
+     "pentatonic": "Eb Maj (Cm) | Pos 2 (Easy: C Maj)"
+    },
+    {
+     "section": "Outro",
+     "original": "Ab - Bb - Cm",
+     "easy": "F - G - Am",
+     "pentatonic": "Cm | Pos 1 (Easy: Am)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "yaakov-shwekey-esh",
+   "category": "hebrew",
+   "artist": "יעקב שוואקי",
+   "name": "אש",
+   "key": "Bm",
+   "tuning": "Standard",
+   "bpm": 128,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "Am",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Bm - G - D - A x2",
+     "easy": "Am - F - C - G x2",
+     "pentatonic": "Bm | Pos 1 (Easy: Am)"
+    },
+    {
+     "section": "Verse",
+     "original": "Bm - F#m - G - D / Em - Bm - F#7 - Bm",
+     "easy": "Am - Em - F - C / Dm - Am - E7 - Am",
+     "pentatonic": "Bm | Pos 4, 5 (Easy: Am)"
+    },
+    {
+     "section": "Chorus",
+     "original": "G - A - D - Bm / Em - F#7 - Bm x2",
+     "easy": "F - G - C - Am / Dm - E7 - Am x2",
+     "pentatonic": "D Maj (Bm) | Pos 2 (Easy: C Maj)"
+    },
+    {
+     "section": "Outro",
+     "original": "G - A - Bm -> Bm",
+     "easy": "F - G - Am -> Am",
+     "pentatonic": "Bm | Pos 1 (Easy: Am)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "yaakov-shwekey-eshet-chayil",
+   "category": "hebrew",
+   "artist": "יעקב שוואקי",
+   "name": "אשת חיל",
+   "key": "G",
+   "tuning": "Standard",
+   "bpm": 82,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "G - D - Em - C x2",
+     "pentatonic": "G Maj (Em) | Pos 2"
+    },
+    {
+     "section": "Verse",
+     "original": "G - D - Em - Bm / C - G - Am - D",
+     "pentatonic": "G Maj (Em) | Pos 4, 5"
+    },
+    {
+     "section": "Chorus",
+     "original": "G - D - Em - C / G - D - G x2",
+     "pentatonic": "G Maj (Em) | Pos 1, 2"
+    },
+    {
+     "section": "Outro",
+     "original": "C - D - G",
+     "pentatonic": "G Maj (Em) | Pos 2"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "yaakov-shwekey-boi-beshalom",
+   "category": "hebrew",
+   "artist": "יעקב שוואקי",
+   "name": "בואי בשלום",
+   "key": "F",
+   "tuning": "Standard",
+   "bpm": 90,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "C",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "F - C - Dm - Bb x2",
+     "easy": "C - G - Am - F x2",
+     "pentatonic": "F Maj (Dm) | Pos 1 (Easy: C Maj)"
+    },
+    {
+     "section": "Verse",
+     "original": "F - C - Dm - Am / Bb - F - Gm - C",
+     "easy": "C - G - Am - Em / F - C - Dm - G",
+     "pentatonic": "F Maj (Dm) | Pos 4, 5 (Easy: C Maj)"
+    },
+    {
+     "section": "Chorus",
+     "original": "F - C - Dm - Bb / F - C - F x2",
+     "easy": "C - G - Am - F / C - G - C x2",
+     "pentatonic": "F Maj (Dm) | Pos 2 (Easy: C Maj)"
+    },
+    {
+     "section": "Outro",
+     "original": "Bb - C - F",
+     "easy": "F - G - C",
+     "pentatonic": "F Maj (Dm) | Pos 1 (Easy: C Maj)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "yaakov-shwekey-hen-am",
+   "category": "hebrew",
+   "artist": "יעקב שוואקי",
+   "name": "הן עם",
+   "key": "Dm",
+   "tuning": "Standard",
+   "bpm": 126,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "Am",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Dm - Bb - C - Dm x2",
+     "easy": "Am - F - G - Am x2",
+     "pentatonic": "Dm | Pos 1 (Easy: Am)"
+    },
+    {
+     "section": "Verse",
+     "original": "Dm - Gm - C - F / Bb - Gm - A7 - Dm",
+     "easy": "Am - Dm - G - C / F - Dm - E7 - Am",
+     "pentatonic": "Dm | Pos 4, 5 (Easy: Am)"
+    },
+    {
+     "section": "Chorus",
+     "original": "Dm - Bb - F - C / Dm - Gm - A7 - Dm x2",
+     "easy": "Am - F - C - G / Am - Dm - E7 - Am x2",
+     "pentatonic": "Dm | Pos 1, 2 (Easy: Am)"
+    },
+    {
+     "section": "Outro",
+     "original": "Bb - C - Dm -> Dm",
+     "easy": "F - G - Am -> Am",
+     "pentatonic": "Dm | Pos 1 (Easy: Am)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "yaakov-shwekey-yishtabach-shmo",
+   "category": "hebrew",
+   "artist": "יעקב שוואקי",
+   "name": "ישתבח שמו",
+   "key": "Am",
+   "tuning": "Standard",
+   "bpm": 124,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Am - F - C - G x2",
+     "pentatonic": "Am | Pos 1"
+    },
+    {
+     "section": "Verse",
+     "original": "Am - Dm - G - C / F - Dm - E7 - Am",
+     "pentatonic": "Am | Pos 4, 5"
+    },
+    {
+     "section": "Chorus",
+     "original": "Am - F - C - G / Am - Dm - E7 - Am x2",
+     "pentatonic": "C Maj (Am) | Pos 2 -> Am Pos 1"
+    },
+    {
+     "section": "Outro",
+     "original": "F - G - Am -> Am",
+     "pentatonic": "Am | Pos 1"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "yaakov-shwekey-ledavid",
+   "category": "hebrew",
+   "artist": "יעקב שוואקי",
+   "name": "לדוד",
+   "key": "Bm",
+   "tuning": "Standard",
+   "bpm": 76,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "Am",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Bm - G - D - A x2",
+     "easy": "Am - F - C - G x2",
+     "pentatonic": "Bm | Pos 1 (Easy: Am)"
+    },
+    {
+     "section": "Verse",
+     "original": "Bm - F#m - G - D / Em - Bm - F#7 - Bm",
+     "easy": "Am - Em - F - C / Dm - Am - E7 - Am",
+     "pentatonic": "Bm | Pos 4, 5 (Easy: Am)"
+    },
+    {
+     "section": "Chorus",
+     "original": "G - A - D - Bm / Em - F#7 - Bm x2",
+     "easy": "F - G - C - Am / Dm - E7 - Am x2",
+     "pentatonic": "D Maj (Bm) | Pos 2 (Easy: C Maj)"
+    },
+    {
+     "section": "Bridge",
+     "original": "Em - A - D - G / Em - F#7 - Bm",
+     "easy": "Dm - G - C - F / Dm - E7 - Am",
+     "pentatonic": "Bm | Pos 3, 4 (Easy: Am)"
+    },
+    {
+     "section": "Outro",
+     "original": "G - A - Bm -> Bm",
+     "easy": "F - G - Am -> Am",
+     "pentatonic": "Bm | Pos 1 (Easy: Am)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "yaakov-shwekey-mah-mah-mah",
+   "category": "hebrew",
+   "artist": "יעקב שוואקי",
+   "name": "מה מה מה",
+   "key": "C",
+   "tuning": "Standard",
+   "bpm": 132,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "C - G - Am - F x2",
+     "pentatonic": "C Maj (Am) | Pos 1"
+    },
+    {
+     "section": "Verse",
+     "original": "C - G - Am - Em / F - C - Dm - G",
+     "pentatonic": "C Maj (Am) | Pos 4, 5"
+    },
+    {
+     "section": "Chorus",
+     "original": "C - G - Am - F / C - G - C x2",
+     "pentatonic": "C Maj (Am) | Pos 2"
+    },
+    {
+     "section": "Outro",
+     "original": "F - G - C -> C",
+     "pentatonic": "C Maj (Am) | Pos 2"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "yaakov-shwekey-tefilat-hashla",
+   "category": "hebrew",
+   "artist": "יעקב שוואקי",
+   "name": "תפילת השל״ה",
+   "key": "Cm",
+   "tuning": "Standard",
+   "bpm": 74,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "Am",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Cm - Ab - Eb - Bb x2",
+     "easy": "Am - F - C - G x2",
+     "pentatonic": "Cm | Pos 1 (Easy: Am)"
+    },
+    {
+     "section": "Verse",
+     "original": "Cm - Gm - Ab - Eb / Fm - Cm - G7 - Cm",
+     "easy": "Am - Em - F - C / Dm - Am - E7 - Am",
+     "pentatonic": "Cm | Pos 4, 5 (Easy: Am)"
+    },
+    {
+     "section": "Chorus",
+     "original": "Ab - Bb - Eb - Cm / Fm - G7 - Cm x2",
+     "easy": "F - G - C - Am / Dm - E7 - Am x2",
+     "pentatonic": "Eb Maj (Cm) | Pos 2 (Easy: C Maj)"
+    },
+    {
+     "section": "Outro",
+     "original": "Ab - Bb - Cm -> Cm",
+     "easy": "F - G - Am -> Am",
+     "pentatonic": "Cm | Pos 1 (Easy: Am)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "shuli-rand-hamelech-basade",
+   "category": "hebrew",
+   "artist": "שולי רנד",
+   "name": "המלך בשדה",
+   "key": "Am",
+   "tuning": "Standard",
+   "bpm": 84,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Am - Dm - G - C / F - Dm - E7 - Am",
+     "pentatonic": "Am | Pos 1"
+    },
+    {
+     "section": "Verse",
+     "original": "Am - G - F - E7 / Am - Dm - E7 - Am",
+     "pentatonic": "Am | Pos 4, 5"
+    },
+    {
+     "section": "Chorus",
+     "original": "Dm - G - C - Am / Dm - E7 - Am x2",
+     "pentatonic": "Am | Pos 1, 2"
+    },
+    {
+     "section": "Outro",
+     "original": "F - E7 - Am",
+     "pentatonic": "Am | Pos 1"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "shuli-rand-lev-lavan",
+   "category": "hebrew",
+   "artist": "שולי רנד",
+   "name": "לב לבן",
+   "key": "Em",
+   "tuning": "Standard",
+   "bpm": 88,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Em - C - G - D x2",
+     "pentatonic": "Em | Pos 1"
+    },
+    {
+     "section": "Verse",
+     "original": "Em - Am - D - G / C - Am - B7 - Em",
+     "pentatonic": "Em | Pos 4, 5"
+    },
+    {
+     "section": "Chorus",
+     "original": "C - D - G - Em / Am - B7 - Em x2",
+     "pentatonic": "G Maj (Em) | Pos 2 -> Em Pos 1"
+    },
+    {
+     "section": "Outro",
+     "original": "C - B7 - Em",
+     "pentatonic": "Em | Pos 1"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "shuli-rand-oneg-shabbat",
+   "category": "hebrew",
+   "artist": "שולי רנד",
+   "name": "עונג שבת",
+   "key": "Dm",
+   "tuning": "Standard",
+   "bpm": 92,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "Am",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Dm - Gm - C - F / Bb - Gm - A7 - Dm",
+     "easy": "Am - Dm - G - C / F - Dm - E7 - Am",
+     "pentatonic": "Dm | Pos 1 (Easy: Am)"
+    },
+    {
+     "section": "Verse",
+     "original": "Dm - C - Bb - A7 / Dm - Gm - A7 - Dm",
+     "easy": "Am - G - F - E7 / Am - Dm - E7 - Am",
+     "pentatonic": "Dm | Pos 4, 5 (Easy: Am)"
+    },
+    {
+     "section": "Chorus",
+     "original": "Gm - C - F - Dm / Gm - A7 - Dm x2",
+     "easy": "Dm - G - C - Am / Dm - E7 - Am x2",
+     "pentatonic": "Dm | Pos 2 (Easy: Am)"
+    },
+    {
+     "section": "Outro",
+     "original": "Bb - A7 - Dm",
+     "easy": "F - E7 - Am",
+     "pentatonic": "Dm | Pos 1 (Easy: Am)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "shmuel-nekudot",
+   "category": "hebrew",
+   "artist": "שמואל",
+   "name": "נקודות",
+   "key": "G",
+   "tuning": "Standard",
+   "bpm": 86,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "G - D - Em - C x2",
+     "pentatonic": "G Maj (Em) | Pos 2"
+    },
+    {
+     "section": "Verse",
+     "original": "G - D - Em - C x2",
+     "pentatonic": "G Maj (Em) | Pos 4"
+    },
+    {
+     "section": "Pre-Chorus",
+     "original": "Am - Em - C - D",
+     "pentatonic": "Em | Pos 3, 4"
+    },
+    {
+     "section": "Chorus",
+     "original": "G - D - Em - C x2",
+     "pentatonic": "G Maj (Em) | Pos 1, 2"
+    },
+    {
+     "section": "Outro",
+     "original": "G - D - Em - C -> G",
+     "pentatonic": "G Maj (Em) | Pos 2"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "shmuel-ten-li-tefila",
+   "category": "hebrew",
+   "artist": "שמואל",
+   "name": "תן לי תפילה",
+   "key": "G",
+   "tuning": "Standard",
+   "bpm": 78,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Em - C - G - D x2",
+     "pentatonic": "Em | Pos 1"
+    },
+    {
+     "section": "Verse",
+     "original": "G - D - Em - C x2",
+     "pentatonic": "G Maj (Em) | Pos 2"
+    },
+    {
+     "section": "Chorus",
+     "original": "Em - C - G - D x2",
+     "pentatonic": "Em | Pos 1, 2"
+    },
+    {
+     "section": "Bridge",
+     "original": "Am - Em - C - D",
+     "pentatonic": "Em | Pos 4"
+    },
+    {
+     "section": "Outro",
+     "original": "Em - C - G - D -> G",
+     "pentatonic": "G Maj (Em) | Pos 2"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "shmuel-taatzru-et-haolam",
+   "category": "hebrew",
+   "artist": "שמואל",
+   "name": "תעצרו את העולם",
+   "key": "E",
+   "tuning": "Standard",
+   "bpm": 95,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "G",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "E - B - C#m - A x2",
+     "easy": "G - D - Em - C x2",
+     "pentatonic": "E Maj (C#m) | Pos 1 (Easy: G Maj)"
+    },
+    {
+     "section": "Verse",
+     "original": "E - B - C#m - A x2",
+     "easy": "G - D - Em - C x2",
+     "pentatonic": "E Maj (C#m) | Pos 4 (Easy: G Maj)"
+    },
+    {
+     "section": "Pre-Chorus",
+     "original": "F#m - C#m - A - B",
+     "easy": "Am - Em - C - D",
+     "pentatonic": "C#m | Pos 3 (Easy: Em)"
+    },
+    {
+     "section": "Chorus",
+     "original": "E - B - C#m - A x2",
+     "easy": "G - D - Em - C x2",
+     "pentatonic": "E Maj (C#m) | Pos 1, 2 (Easy: G Maj)"
+    },
+    {
+     "section": "Outro",
+     "original": "E - B - C#m - A -> E",
+     "easy": "G - D - Em - C -> G",
+     "pentatonic": "E Maj (C#m) | Pos 1 (Easy: G Maj)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "acdc-highway-to-hell",
+   "category": "english",
+   "artist": "AC/DC",
+   "name": "Highway to Hell",
+   "key": "A",
+   "tuning": "Standard",
+   "bpm": 116,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "A - D/F# - G - D/F# - G - D/F# - G - D/F# - A",
+     "pentatonic": "Am | Pos 1"
+    },
+    {
+     "section": "Verse",
+     "original": "A - D/F# - G - D/F# - G / D/F# - G - D/F# - A / A - D/F# - G - D/F# - G / D/F# - G - D/F# - E",
+     "pentatonic": "Am | Pos 1"
+    },
+    {
+     "section": "Chorus",
+     "original": "A - D/A - G - D/F# x3 / A - D/A",
+     "pentatonic": "A Maj/Min Hybrid | Pos 1"
+    },
+    {
+     "section": "Bridge",
+     "original": "D - Dsus4 - D - Dsus4 - D",
+     "pentatonic": "A Maj (F#m) | Pos 1"
+    },
+    {
+     "section": "Solo",
+     "original": "A - D/A - G - D/F# x3 / A - D/A - G",
+     "pentatonic": "Am | Pos 1, 2"
+    },
+    {
+     "section": "Outro",
+     "original": "A - D/A - G - D/F# x3 / A - D/A -> A",
+     "pentatonic": "Am | Pos 1"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "acdc-you-shook-me-all-night-long",
+   "category": "english",
+   "artist": "AC/DC",
+   "name": "You Shook Me All Night Long",
+   "key": "G",
+   "tuning": "Standard",
+   "bpm": 127,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "G - C - G - D - G",
+     "pentatonic": "G Maj (Em) | Pos 2"
+    },
+    {
+     "section": "Verse",
+     "original": "G - C - G - D x4",
+     "pentatonic": "G Maj/Min Hybrid | Pos 2"
+    },
+    {
+     "section": "Chorus",
+     "original": "G - C - G - D x4",
+     "pentatonic": "G Maj (Em) | Pos 2"
+    },
+    {
+     "section": "Solo",
+     "original": "C - G - D - G x2",
+     "pentatonic": "Gm + G Maj | Pos 1, 2"
+    },
+    {
+     "section": "Outro",
+     "original": "G - C - G - D x4 -> G",
+     "pentatonic": "Gm | Pos 1 -> G Maj"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "aerosmith-crazy",
+   "category": "english",
+   "artist": "Aerosmith",
+   "name": "Crazy",
+   "key": "A",
+   "tuning": "Standard",
+   "bpm": 55,
+   "time": "6/8",
+   "strum": "↓ ↓ ↑ ↓ ↑ (D D U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "A - F#m - D - E x2",
+     "pentatonic": "A Maj (F#m) | Pos 1"
+    },
+    {
+     "section": "Verse",
+     "original": "A - F#m - D - Dm",
+     "pentatonic": "A Maj (F#m) | Pos 2 (F on Dm)"
+    },
+    {
+     "section": "Pre-Chorus",
+     "original": "E - F#m - G - D - E",
+     "pentatonic": "A Maj (F#m) | Pos 2"
+    },
+    {
+     "section": "Chorus",
+     "original": "A - F#m - D - Dm / A - F#m - D - E / A - F#m - D - Dm / Bm - E - C#m - F#m - E - D - Dm",
+     "pentatonic": "A Maj (F#m) | Pos 1, 2 (F on Dm)"
+    },
+    {
+     "section": "Bridge",
+     "original": "F#m - E - D x2",
+     "pentatonic": "F#m | Pos 4"
+    },
+    {
+     "section": "Outro",
+     "original": "A - F#m - D - E x2 -> A",
+     "pentatonic": "A Maj (F#m) | Pos 1, 2"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "bon-jovi-always",
+   "category": "english",
+   "artist": "Bon Jovi",
+   "name": "Always",
+   "key": "E",
+   "tuning": "Standard",
+   "bpm": 68,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "G",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "E - A - C#m - B - A",
+     "easy": "G - C - Em - D - C",
+     "pentatonic": "C#m | Pos 1 (Easy: Em)"
+    },
+    {
+     "section": "Verse",
+     "original": "C#m - B - A - G#m - A - B",
+     "easy": "Em - D - C - Bm - C - D",
+     "pentatonic": "E Maj (C#m) | Pos 4 (Easy: G Maj)"
+    },
+    {
+     "section": "Chorus",
+     "original": "E - B - F#m - C#m - B / E - B - A - C#m - B",
+     "easy": "G - D - Am - Em - D / G - D - C - Em - D",
+     "pentatonic": "E Maj (C#m) | Pos 1, 2 (Easy: G Maj)"
+    },
+    {
+     "section": "Bridge",
+     "original": "D - G - A / B - A - B",
+     "easy": "F - Bb - C / D - C - D",
+     "pentatonic": "E Maj (C#m) | Pos 3 (Easy: G Maj)"
+    },
+    {
+     "section": "Outro",
+     "original": "E - B - C#m - B - A x4",
+     "easy": "G - D - Em - D - C x4",
+     "pentatonic": "E Maj (C#m) | Pos 1 (Easy: G Maj)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "bon-jovi-bed-of-roses",
+   "category": "english",
+   "artist": "Bon Jovi",
+   "name": "Bed of Roses",
+   "key": "F",
+   "tuning": "Standard",
+   "bpm": 65,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "G",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Bb - F - Bb - F x2",
+     "easy": "C - G - C - G x2",
+     "pentatonic": "F Maj (Dm) | Pos 1 (Easy: G Maj)"
+    },
+    {
+     "section": "Verse",
+     "original": "Bb - F - Bb - F x2 / Bb - C - F",
+     "easy": "C - G - C - G x2 / C - D - G",
+     "pentatonic": "F Maj (Dm) | Pos 4 (Easy: G Maj)"
+    },
+    {
+     "section": "Chorus",
+     "original": "Dm - C - Bb - F x2 / Bb - F - Bb - F / Dm - C - Bb - F",
+     "easy": "Em - D - C - G x2 / C - G - C - G / Em - D - C - G",
+     "pentatonic": "F Maj (Dm) | Pos 2 (Easy: G Maj)"
+    },
+    {
+     "section": "Outro",
+     "original": "Dm - C - Bb - F -> F",
+     "easy": "Em - D - C - G -> G",
+     "pentatonic": "F Maj (Dm) | Pos 1 (Easy: G Maj)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "bon-jovi-its-my-life",
+   "category": "english",
+   "artist": "Bon Jovi",
+   "name": "It's My Life",
+   "key": "Cm",
+   "tuning": "Standard",
+   "bpm": 120,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "Am",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Cm x4",
+     "easy": "Am x4",
+     "pentatonic": "Cm | Pos 1 (Easy: Am)"
+    },
+    {
+     "section": "Verse",
+     "original": "Cm x4 / Cm - F",
+     "easy": "Am x4 / Am - D",
+     "pentatonic": "Cm | Pos 4 (Easy: Am)"
+    },
+    {
+     "section": "Chorus",
+     "original": "Cm - Ab - Eb - Bb / Cm - Ab - Bb",
+     "easy": "Am - F - C - G / Am - F - G",
+     "pentatonic": "Cm | Pos 1, 2 (Easy: Am)"
+    },
+    {
+     "section": "Bridge",
+     "original": "Ab - Bb x2 / Cm",
+     "easy": "F - G x2 / Am",
+     "pentatonic": "Cm | Pos 1 (Easy: Am)"
+    },
+    {
+     "section": "Outro",
+     "original": "Cm - Ab - Eb - Bb / Cm - Ab - Bb -> Cm",
+     "easy": "Am - F - C - G / Am - F - G -> Am",
+     "pentatonic": "Cm | Pos 1 (Easy: Am)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "bon-jovi-livin-on-a-prayer",
+   "category": "english",
+   "artist": "Bon Jovi",
+   "name": "Livin' on a Prayer",
+   "key": "Em",
+   "tuning": "Standard",
+   "bpm": 123,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Em - C - D - Em x2",
+     "pentatonic": "Em | Pos 1"
+    },
+    {
+     "section": "Verse",
+     "original": "Em x4 / C - D - Em",
+     "pentatonic": "Em | Pos 1"
+    },
+    {
+     "section": "Pre-Chorus",
+     "original": "C - D - Em x2 / C - D - Em - C - D",
+     "pentatonic": "Em | Pos 4"
+    },
+    {
+     "section": "Chorus",
+     "original": "Em - C - D - G - C - D x2",
+     "pentatonic": "Em | Pos 1, 2"
+    },
+    {
+     "section": "Bridge",
+     "original": "C - D - C - D / C - D - Em",
+     "pentatonic": "Em | Pos 1"
+    },
+    {
+     "section": "Outro",
+     "original": "Gm - Eb - F - Bb - Eb - F x2 (Key Shift)",
+     "pentatonic": "Gm | Pos 1 (Key Shift +3)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "bryan-adams-everything-i-do",
+   "category": "english",
+   "artist": "Bryan Adams",
+   "name": "Everything I Do (I Do It for You)",
+   "key": "Db",
+   "tuning": "Standard",
+   "bpm": 66,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "C",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Db - Ab - Gb - Ab x2",
+     "easy": "C - G - F - G x2",
+     "pentatonic": "Db Maj (Bbm) | Pos 1 (Easy: C Maj)"
+    },
+    {
+     "section": "Verse",
+     "original": "Db - Ab - Gb - Ab / Db - Ab - Gb - Db - Ab",
+     "easy": "C - G - F - G / C - G - F - C - G",
+     "pentatonic": "Db Maj (Bbm) | Pos 2 (Easy: C Maj)"
+    },
+    {
+     "section": "Chorus",
+     "original": "Ebm - Db - Ebm / Db - Ebm / Db - Ab - Db",
+     "easy": "Dm - C - Dm / C - Dm / C - G - C",
+     "pentatonic": "Db Maj (Bbm) | Pos 1, 2 (Easy: C Maj)"
+    },
+    {
+     "section": "Bridge",
+     "original": "B - E - B - Gb / Gb - Gbm - Db",
+     "easy": "Bb - Eb - Bb - F / F - Fm - C",
+     "pentatonic": "Db Maj (Bbm) | Pos 1 (Easy: C Maj)"
+    },
+    {
+     "section": "Outro",
+     "original": "Gb - Ebm - Db -> Db",
+     "easy": "F - Dm - C -> C",
+     "pentatonic": "Db Maj (Bbm) | Pos 1 (Easy: C Maj)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "bryan-adams-heaven",
+   "category": "english",
+   "artist": "Bryan Adams",
+   "name": "Heaven",
+   "key": "C",
+   "tuning": "Standard",
+   "bpm": 70,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "C - Am - G - F x2",
+     "pentatonic": "C Maj (Am) | Pos 1"
+    },
+    {
+     "section": "Verse",
+     "original": "C - Am - G / Dm - Am / Bb - G - C / F - G - Am - G",
+     "pentatonic": "C Maj (Am) | Pos 2"
+    },
+    {
+     "section": "Chorus",
+     "original": "F - G - Am / C - F / F - G - Am - G",
+     "pentatonic": "C Maj (Am) | Pos 1, 2"
+    },
+    {
+     "section": "Bridge",
+     "original": "Dm - F - Am - Bb - G / Dm - F - C - G",
+     "pentatonic": "Am | Pos 4"
+    },
+    {
+     "section": "Outro",
+     "original": "C - Am - G - F -> C",
+     "pentatonic": "C Maj (Am) | Pos 2"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "bryan-adams-summer-of-69",
+   "category": "english",
+   "artist": "Bryan Adams",
+   "name": "Summer of '69",
+   "key": "D",
+   "tuning": "Standard",
+   "bpm": 139,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "D - A x2",
+     "pentatonic": "D Maj (Bm) | Pos 1"
+    },
+    {
+     "section": "Verse",
+     "original": "D - A x4",
+     "pentatonic": "D Maj (Bm) | Pos 2"
+    },
+    {
+     "section": "Chorus",
+     "original": "Bm - A - D - G / Bm - A - D - A",
+     "pentatonic": "Bm | Pos 1"
+    },
+    {
+     "section": "Bridge",
+     "original": "F - Bb - C - Bb x2 / F - Bb - C - A",
+     "pentatonic": "F Maj (Dm) | Pos 1 (Key Shift to F)"
+    },
+    {
+     "section": "Outro",
+     "original": "D - A x4 -> D",
+     "pentatonic": "D Maj (Bm) | Pos 1"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "eagles-hotel-california",
+   "category": "english",
+   "artist": "Eagles",
+   "name": "Hotel California",
+   "key": "Bm",
+   "tuning": "Standard",
+   "bpm": 73,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "Am",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Bm - F# - A - E / G - D - Em - F# x2",
+     "easy": "Am - E7 - G - D / F - C - Dm - E7 x2",
+     "pentatonic": "Bm | Pos 1 (Easy: Am)"
+    },
+    {
+     "section": "Verse",
+     "original": "Bm - F# - A - E / G - D - Em - F# x2",
+     "easy": "Am - E7 - G - D / F - C - Dm - E7 x2",
+     "pentatonic": "Bm | Pos 4 (Easy: Am)"
+    },
+    {
+     "section": "Chorus",
+     "original": "G - D - F# - Bm / G - D - Em - F#",
+     "easy": "F - C - E7 - Am / F - C - Dm - E7",
+     "pentatonic": "D Maj (Bm) | Pos 2 (Easy: C Maj)"
+    },
+    {
+     "section": "Solo / Outro",
+     "original": "Bm - F# - A - E / G - D - Em - F# x4 -> Bm",
+     "easy": "Am - E7 - G - D / F - C - Dm - E7 x4 -> Am",
+     "pentatonic": "Bm | Pos 1-5 (Easy: Am)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "guns-n-roses-dont-cry",
+   "category": "english",
+   "artist": "Guns N' Roses",
+   "name": "Don't Cry",
+   "key": "Am (Shapes)",
+   "tuning": "Eb Standard (1/2 Step Down)",
+   "bpm": 63,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "alt",
+   "altHeader": "Original (Eb Tuning - Shapes)",
+   "stdHeader": "Standard Tuning (Key: Abm)",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Am - Dm - G - C - G/B x2",
+     "standard": "Abm - Dbm - Gb - B - Gb/Bb x2",
+     "pentatonic": "Am | Pos 1 (Std: Abm)"
+    },
+    {
+     "section": "Verse",
+     "original": "Am - Dm - G - C - G/B x4",
+     "standard": "Abm - Dbm - Gb - B - Gb/Bb x4",
+     "pentatonic": "Am | Pos 4 (Std: Abm)"
+    },
+    {
+     "section": "Chorus",
+     "original": "F - G - Am / F - G - C - G/B - Am / F - G - Am / F - G - C",
+     "standard": "E - Gb - Abm / E - Gb - B - Gb/Bb - Abm / E - Gb - Abm / E - Gb - B",
+     "pentatonic": "C Maj (Am) | Pos 2 (Std: B Maj)"
+    },
+    {
+     "section": "Solo",
+     "original": "F - G - Am x3 / F - G - C",
+     "standard": "E - Gb - Abm x3 / E - Gb - B",
+     "pentatonic": "Am | Pos 1, 2 (Std: Abm)"
+    },
+    {
+     "section": "Outro",
+     "original": "F - G - C - G/B - Am / F - G - A",
+     "standard": "E - Gb - B - Gb/Bb - Abm / E - Gb - Ab",
+     "pentatonic": "Am | Pos 1 (Std: Abm)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "guns-n-roses-knockin-on-heavens-door",
+   "category": "english",
+   "artist": "Guns N' Roses",
+   "name": "Knockin' On Heaven's Door",
+   "key": "G (Shapes)",
+   "tuning": "Eb Standard (1/2 Step Down)",
+   "bpm": 69,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "alt",
+   "altHeader": "Original (Eb Tuning - Shapes)",
+   "stdHeader": "Standard Tuning (Key: Gb)",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "G - D - Am7 / G - D - C x2",
+     "standard": "Gb - Db - Abm7 / Gb - Db - B x2",
+     "pentatonic": "G Maj (Em) | Pos 2 (Std: Gb Maj)"
+    },
+    {
+     "section": "Verse",
+     "original": "G - D - Am7 / G - D - C x2",
+     "standard": "Gb - Db - Abm7 / Gb - Db - B x2",
+     "pentatonic": "G Maj (Em) | Pos 5 (Std: Gb Maj)"
+    },
+    {
+     "section": "Chorus",
+     "original": "G - D - Am7 / G - D - C x2",
+     "standard": "Gb - Db - Abm7 / Gb - Db - B x2",
+     "pentatonic": "G Maj (Em) | Pos 1 (Std: Gb Maj)"
+    },
+    {
+     "section": "Solo",
+     "original": "G - D - Am7 / G - D - C x4",
+     "standard": "Gb - Db - Abm7 / Gb - Db - B x4",
+     "pentatonic": "G Maj + Em | Pos 1, 2 (Std: Ebm)"
+    },
+    {
+     "section": "Outro",
+     "original": "G - D - C -> G",
+     "standard": "Gb - Db - B -> Gb",
+     "pentatonic": "G Maj (Em) | Pos 2 (Std: Gb Maj)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "guns-n-roses-nightrain",
+   "category": "english",
+   "artist": "Guns N' Roses",
+   "name": "Nightrain",
+   "key": "A (Shapes)",
+   "tuning": "Eb Standard (1/2 Step Down)",
+   "bpm": 147,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "alt",
+   "altHeader": "Original (Eb Tuning - Shapes)",
+   "stdHeader": "Standard Tuning (Key: Ab)",
+   "rows": [
+    {
+     "section": "Intro / Riff",
+     "original": "A5 - G5 - D5 - A5 x4",
+     "standard": "Ab5 - Gb5 - Db5 - Ab5 x4",
+     "pentatonic": "Am | Pos 1 (Std: Abm)"
+    },
+    {
+     "section": "Verse",
+     "original": "A5 - G5 - D5 - A5 x4",
+     "standard": "Ab5 - Gb5 - Db5 - Ab5 x4",
+     "pentatonic": "Am | Pos 1 (Std: Abm)"
+    },
+    {
+     "section": "Chorus",
+     "original": "G - D - A x3 / G - D - E",
+     "standard": "Gb - Db - Ab x3 / Gb - Db - Eb",
+     "pentatonic": "A Maj/Min Hybrid | Pos 1 (Std: Ab)"
+    },
+    {
+     "section": "Outro",
+     "original": "A5 - G5 - D5 - A5 x4 -> A5",
+     "standard": "Ab5 - Gb5 - Db5 - Ab5 x4 -> Ab5",
+     "pentatonic": "Am | Pos 1, 2 (Std: Abm)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "guns-n-roses-paradise-city",
+   "category": "english",
+   "artist": "Guns N' Roses",
+   "name": "Paradise City",
+   "key": "G (Shapes)",
+   "tuning": "Eb Standard (1/2 Step Down)",
+   "bpm": 100,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "alt",
+   "altHeader": "Original (Eb Tuning - Shapes)",
+   "stdHeader": "Standard Tuning (Key: Gb)",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "G - C - F - C - G x2",
+     "standard": "Gb - B - E - B - Gb x2",
+     "pentatonic": "G Maj (Em) | Pos 2 (Std: Gb Maj)"
+    },
+    {
+     "section": "Chorus",
+     "original": "G - C - F - C - G x2",
+     "standard": "Gb - B - E - B - Gb x2",
+     "pentatonic": "G Maj (Em) | Pos 2 (Std: Gb Maj)"
+    },
+    {
+     "section": "Verse",
+     "original": "G5 - F5 - C5 - G5 x4",
+     "standard": "Gb5 - E5 - B5 - Gb5 x4",
+     "pentatonic": "Gm | Pos 1 (Std: F#m)"
+    },
+    {
+     "section": "Pre-Chorus",
+     "original": "D5 - C5 - G5 x2",
+     "standard": "Db5 - B5 - Gb5 x2",
+     "pentatonic": "Gm | Pos 4 (Std: F#m)"
+    },
+    {
+     "section": "Outro",
+     "original": "G5 - F5 - C5 - G5 x8 -> G5",
+     "standard": "Gb5 - E5 - B5 - Gb5 x8 -> Gb5",
+     "pentatonic": "Gm | Pos 1, 2 (Std: F#m)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "guns-n-roses-sweet-child-o-mine",
+   "category": "english",
+   "artist": "Guns N' Roses",
+   "name": "Sweet Child O' Mine",
+   "key": "D (Shapes)",
+   "tuning": "Eb Standard (1/2 Step Down)",
+   "bpm": 125,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "alt",
+   "altHeader": "Original (Eb Tuning - Shapes)",
+   "stdHeader": "Standard Tuning (Key: Db)",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "D - C - G - D x2",
+     "standard": "Db - B - Gb - Db x2",
+     "pentatonic": "D Maj (Bm) | Pos 1 (Std: Db Maj)"
+    },
+    {
+     "section": "Verse",
+     "original": "D - C - G - D x2",
+     "standard": "Db - B - Gb - Db x2",
+     "pentatonic": "D Maj (Bm) | Pos 2 (Std: Db Maj)"
+    },
+    {
+     "section": "Chorus",
+     "original": "A - C - D x2",
+     "standard": "Ab - B - Db x2",
+     "pentatonic": "Dm | Pos 1 (Std: C#m)"
+    },
+    {
+     "section": "Bridge / Solo",
+     "original": "Em - C - B7 - Am x4 / Em - G - A - C - D",
+     "standard": "Ebm - B - Bb7 - Abm x4 / Ebm - Gb - Ab - B - Db",
+     "pentatonic": "Em | Pos 1, 2 (Std: Ebm)"
+    },
+    {
+     "section": "Outro",
+     "original": "Em - G - A - C - D x4 -> Em",
+     "standard": "Ebm - Gb - Ab - B - Db x4 -> Ebm",
+     "pentatonic": "Em | Pos 1, 2 (Std: Ebm)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "guns-n-roses-welcome-to-the-jungle",
+   "category": "english",
+   "artist": "Guns N' Roses",
+   "name": "Welcome to the Jungle",
+   "key": "Bm (Shapes)",
+   "tuning": "Eb Standard (1/2 Step Down)",
+   "bpm": 123,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "alt",
+   "altHeader": "Original (Eb Tuning - Shapes)",
+   "stdHeader": "Standard Tuning (Key: Bbm)",
+   "rows": [
+    {
+     "section": "Intro / Verse",
+     "original": "B5 - A5 - E5 - B5 x4",
+     "standard": "Bb5 - Ab5 - Eb5 - Bb5 x4",
+     "pentatonic": "Bm | Pos 1 (Std: Bbm)"
+    },
+    {
+     "section": "Chorus",
+     "original": "A5 - G5 - D5 - E5 x2",
+     "standard": "Ab5 - Gb5 - Db5 - Eb5 x2",
+     "pentatonic": "Bm | Pos 1, 2 (Std: Bbm)"
+    },
+    {
+     "section": "Bridge",
+     "original": "C#5 - B5 - A5 - G#5",
+     "standard": "C5 - Bb5 - Ab5 - G5",
+     "pentatonic": "Bm | Pos 3 (Std: Bbm)"
+    },
+    {
+     "section": "Outro",
+     "original": "B5 - A5 - E5 - B5 x4 -> B5",
+     "standard": "Bb5 - Ab5 - Eb5 - Bb5 x4 -> Bb5",
+     "pentatonic": "Bm | Pos 1 (Std: Bbm)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "jimi-hendrix-hey-joe",
+   "category": "english",
+   "artist": "Jimi Hendrix",
+   "name": "Hey Joe",
+   "key": "E",
+   "tuning": "Standard",
+   "bpm": 80,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "C - G - D - A - E x2",
+     "pentatonic": "Em | Pos 1 (E on A/E)"
+    },
+    {
+     "section": "Verse",
+     "original": "C - G - D - A - E x2",
+     "pentatonic": "Em | Pos 1, 4 (Blues b5)"
+    },
+    {
+     "section": "Chorus",
+     "original": "C - G - D - A - E x2",
+     "pentatonic": "E Maj (C#m) | Pos 1, 2"
+    },
+    {
+     "section": "Solo",
+     "original": "C - G - D - A - E x4",
+     "pentatonic": "Em | Pos 1-5 (Hendrix)"
+    },
+    {
+     "section": "Outro",
+     "original": "C - G - D - A - E x2 -> E",
+     "pentatonic": "Em | Pos 1 -> E"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "metallica-nothing-else-matters",
+   "category": "english",
+   "artist": "Metallica",
+   "name": "Nothing Else Matters",
+   "key": "Em",
+   "tuning": "Standard",
+   "bpm": 69,
+   "time": "6/8",
+   "strum": "↓ ↓ ↑ ↓ ↑ (D D U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Em - Am - C - D - Em x2",
+     "pentatonic": "Em | Pos 1"
+    },
+    {
+     "section": "Verse",
+     "original": "Em - D - C x3 / G - B7 - Em",
+     "pentatonic": "Em | Pos 4"
+    },
+    {
+     "section": "Chorus",
+     "original": "C - A - D x2 / Em - D - C / G - B7 - Em",
+     "pentatonic": "Em | Pos 2 (C# on A)"
+    },
+    {
+     "section": "Bridge / Solo",
+     "original": "Em - D - C x4 / G - B7 - Em",
+     "pentatonic": "Em | Pos 1"
+    },
+    {
+     "section": "Outro",
+     "original": "Em - Am - C - D - Em x2 -> Em",
+     "pentatonic": "Em | Pos 1"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "michael-bolton-when-a-man-loves-a-woman",
+   "category": "english",
+   "artist": "Michael Bolton",
+   "name": "When a Man Loves a Woman",
+   "key": "C",
+   "tuning": "Standard",
+   "bpm": 66,
+   "time": "6/8",
+   "strum": "↓ ↓ ↑ ↓ ↑ (D D U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "C - G/B - Am - Am/G - F - G - C",
+     "pentatonic": "C Maj (Am) | Pos 2"
+    },
+    {
+     "section": "Verse",
+     "original": "C - G/B - Am - Am/G / F - G - C - G",
+     "pentatonic": "C Maj (Am) | Pos 1"
+    },
+    {
+     "section": "Chorus",
+     "original": "C - G - Am - Em / F - C - D7 - G",
+     "pentatonic": "C Maj + Am | Pos 1, 2"
+    },
+    {
+     "section": "Outro",
+     "original": "C - G/B - Am - F - G - C",
+     "pentatonic": "C Maj (Am) | Pos 2"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "spin-doctors-two-princes",
+   "category": "english",
+   "artist": "Spin Doctors",
+   "name": "Two Princes",
+   "key": "D",
+   "tuning": "Standard",
+   "bpm": 104,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro / Verse",
+     "original": "D - Bm - A - G x4",
+     "pentatonic": "D Maj (Bm) | Pos 1"
+    },
+    {
+     "section": "Pre-Chorus",
+     "original": "G - D - G - A",
+     "pentatonic": "Bm | Pos 4"
+    },
+    {
+     "section": "Chorus",
+     "original": "D - Bm - A - G x4",
+     "pentatonic": "D Maj (Bm) | Pos 2"
+    },
+    {
+     "section": "Outro",
+     "original": "D - Bm - A - G x4 -> D",
+     "pentatonic": "D Maj (Bm) | Pos 1, 2"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "the-beatles-let-it-be",
+   "category": "english",
+   "artist": "The Beatles",
+   "name": "Let It Be",
+   "key": "C",
+   "tuning": "Standard",
+   "bpm": 76,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "C - G - Am - F / C - G - F - C",
+     "pentatonic": "C Maj (Am) | Pos 2"
+    },
+    {
+     "section": "Verse",
+     "original": "C - G - Am - F / C - G - F - C x2",
+     "pentatonic": "C Maj (Am) | Pos 1"
+    },
+    {
+     "section": "Chorus",
+     "original": "Am - G - F - C / C - G - F - C",
+     "pentatonic": "C Maj (Am) | Pos 2"
+    },
+    {
+     "section": "Outro",
+     "original": "F - Em - Dm - C / C - G - F - C",
+     "pentatonic": "C Maj (Am) | Pos 2"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "westlife-flying-without-wings",
+   "category": "english",
+   "artist": "Westlife",
+   "name": "Flying Without Wings",
+   "key": "Bb",
+   "tuning": "Standard",
+   "bpm": 74,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "C",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Bb - F - Gm - Eb x2",
+     "easy": "C - G - Am - F x2",
+     "pentatonic": "Bb Maj (Gm) | Pos 1 (Easy: C Maj)"
+    },
+    {
+     "section": "Verse",
+     "original": "Bb - F - Gm - Eb / Cm - F - Bb",
+     "easy": "C - G - Am - F / Dm - G - C",
+     "pentatonic": "Bb Maj (Gm) | Pos 2 (Easy: C Maj)"
+    },
+    {
+     "section": "Chorus",
+     "original": "Bb - F - Gm - Eb / Bb - F - Bb x2",
+     "easy": "C - G - Am - F / C - G - C x2",
+     "pentatonic": "Bb Maj (Gm) | Pos 1, 2 (Easy: C Maj)"
+    },
+    {
+     "section": "Outro",
+     "original": "Bb - F - Gm - Eb -> Bb",
+     "easy": "C - G - Am - F -> C",
+     "pentatonic": "Bb Maj (Gm) | Pos 2 (Easy: C Maj)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "westlife-my-love",
+   "category": "english",
+   "artist": "Westlife",
+   "name": "My Love",
+   "key": "C",
+   "tuning": "Standard",
+   "bpm": 72,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "C - G - Am - F x2",
+     "pentatonic": "C Maj (Am) | Pos 2"
+    },
+    {
+     "section": "Verse",
+     "original": "C - G - Am - Em / F - C - Dm - G",
+     "pentatonic": "C Maj (Am) | Pos 1"
+    },
+    {
+     "section": "Chorus",
+     "original": "C - G - Am - F / C - G - C x2",
+     "pentatonic": "C Maj (Am) | Pos 2"
+    },
+    {
+     "section": "Outro",
+     "original": "D - A - Bm - G -> D (Key Shift)",
+     "pentatonic": "D Maj (Bm) | Pos 2 (Key Shift +2)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "westlife-swear-it-again",
+   "category": "english",
+   "artist": "Westlife",
+   "name": "Swear It Again",
+   "key": "G",
+   "tuning": "Standard",
+   "bpm": 82,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "G - D - Em - C x2",
+     "pentatonic": "G Maj (Em) | Pos 2"
+    },
+    {
+     "section": "Verse",
+     "original": "G - D - Em - Bm / C - G - Am - D",
+     "pentatonic": "G Maj (Em) | Pos 4"
+    },
+    {
+     "section": "Chorus",
+     "original": "G - D - Em - C / G - D - G x2",
+     "pentatonic": "G Maj (Em) | Pos 1"
+    },
+    {
+     "section": "Outro",
+     "original": "C - D - G",
+     "pentatonic": "G Maj (Em) | Pos 2"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "westlife-you-raise-me-up",
+   "category": "english",
+   "artist": "Westlife",
+   "name": "You Raise Me Up",
+   "key": "Eb",
+   "tuning": "Standard",
+   "bpm": 65,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "easy",
+   "easyKey": "C",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Eb - Ab - Eb - Bb x2",
+     "easy": "C - F - C - G x2",
+     "pentatonic": "Eb Maj (Cm) | Pos 1 (Easy: C Maj)"
+    },
+    {
+     "section": "Verse",
+     "original": "Eb - Ab - Eb - Bb / Cm - Ab - Eb - Bb",
+     "easy": "C - F - C - G / Am - F - C - G",
+     "pentatonic": "Eb Maj (Cm) | Pos 2 (Easy: C Maj)"
+    },
+    {
+     "section": "Chorus",
+     "original": "Cm - Ab - Eb - Bb / Cm - Ab - Eb - Bb - Eb",
+     "easy": "Am - F - C - G / Am - F - C - G - C",
+     "pentatonic": "Eb Maj (Cm) | Pos 1, 2 (Easy: C Maj)"
+    },
+    {
+     "section": "Outro",
+     "original": "F - Bb - F - C -> F (Key Shift)",
+     "easy": "D - G - D - A -> D (Key Shift)",
+     "pentatonic": "F Maj (Dm) | Pos 1 (Easy: D Maj)"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0
+  }
+ ]
+}

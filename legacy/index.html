@@ -1,0 +1,3276 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15382e">
+<meta name="color-scheme" content="light dark">
+<title>SONGBOOK | AVIV MALIHI — Guitar Chord Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Hebrew:wght@500;700;800&display=swap">
+<style>
+  /* ==========================================================================
+     DESIGN TOKENS & ARCHITECTURAL VARIABLES
+     ========================================================================== */
+  :root {
+    color-scheme: light;
+    --bg-canvas: #f4f1ea;
+    --bg-surface: #fffefa;
+    --bg-subtle: #ebe7dc;
+    --bg-hover: #f8f5ee;
+
+    --ink-primary: #15221d;
+    --ink-secondary: #4e5d56;
+    --ink-muted: #76857e;
+
+    --brand-forest: #15382e;
+    --brand-forest-2: #1f4f41;
+    --brand-forest-soft: rgba(21, 56, 46, 0.08);
+    --accent-gold: #be9248;
+    --accent-gold-bright: #dfb873;
+    --accent-gold-soft: rgba(190, 146, 72, 0.14);
+
+    --border-hairline: #dfd9cb;
+    --border-strong: #c8c0ae;
+
+    --shadow-xs: 0 1px 2px rgba(21, 34, 29, 0.05);
+    --shadow-sm: 0 4px 14px rgba(21, 34, 29, 0.06);
+    --shadow-md: 0 12px 30px rgba(21, 34, 29, 0.08);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-pill: 999px;
+
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-hebrew: "Noto Sans Hebrew", "Heebo", "Arial Hebrew", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+    --topbar-height: 60px;
+    --sidebar-width: 296px;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ==========================================================================
+     RESET & BASE TYPOGRAPHY
+     ========================================================================== */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input {
+    font-family: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  .hebrew-text {
+    font-family: var(--font-hebrew);
+    unicode-bidi: isolate;
+  }
+
+  .ltr-isolate {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  /* ==========================================================================
+     COMPACT TOP HEADER BAR
+     ========================================================================== */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: var(--topbar-height);
+    background: rgba(21, 56, 46, 0.97);
+    backdrop-filter: blur(10px);
+    color: #f8f6ef;
+    border-bottom: 1px solid rgba(223, 184, 115, 0.25);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 0 18px;
+  }
+
+  .brand-cluster {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 1.05rem;
+    transition: background 0.18s var(--ease-smooth);
+  }
+
+  .mobile-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .brand-mark {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 850;
+    letter-spacing: 0.18em;
+    color: #ffffff;
+  }
+
+  .brand-divider {
+    color: var(--accent-gold-bright);
+    font-weight: 700;
+  }
+
+  .brand-subtitle {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #d6c298;
+    text-transform: uppercase;
+  }
+
+  .topbar-search {
+    position: relative;
+    flex: 0 1 320px;
+    min-width: 170px;
+  }
+
+  .topbar-search input {
+    width: 100%;
+    height: 36px;
+    padding: 0 66px 0 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--ink-primary);
+    font-size: 0.84rem;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+
+  .topbar-search input:focus {
+    border-color: var(--accent-gold-bright);
+    box-shadow: 0 0 0 3px rgba(223, 184, 115, 0.28);
+  }
+
+  .search-hint {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    padding: 1px 6px;
+    border-radius: 5px;
+    pointer-events: none;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .top-btn {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8f6ef;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s var(--ease-smooth);
+  }
+
+  .top-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: var(--accent-gold-bright);
+  }
+
+  .top-btn.gold {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: #13221c;
+  }
+
+  .top-btn.gold:hover {
+    background: var(--accent-gold-bright);
+    border-color: var(--accent-gold-bright);
+  }
+
+  /* ==========================================================================
+     WORKSPACE SHELL (SIDEBAR + MAIN STAGE)
+     ========================================================================== */
+  .workspace {
+    display: flex;
+    min-height: calc(100vh - var(--topbar-height));
+    width: 100%;
+  }
+
+  /* Left Sidebar */
+  .sidebar {
+    width: var(--sidebar-width);
+    flex: 0 0 var(--sidebar-width);
+    height: calc(100vh - var(--topbar-height));
+    position: sticky;
+    top: var(--topbar-height);
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border-hairline);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    z-index: 25;
+  }
+
+  .sidebar-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 10px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-hairline);
+    flex-shrink: 0;
+  }
+
+  .tab-btn {
+    padding: 8px 6px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.16s var(--ease-smooth);
+  }
+
+  .tab-btn:hover {
+    color: var(--ink-primary);
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .tab-btn.active {
+    background: var(--brand-forest);
+    color: #ffffff;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .tab-count {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    padding: 1px 5px;
+    border-radius: var(--radius-pill);
+    background: rgba(21, 56, 46, 0.12);
+    color: inherit;
+  }
+
+  .tab-btn.active .tab-count {
+    background: rgba(223, 184, 115, 0.25);
+    color: var(--accent-gold-bright);
+  }
+
+  .sidebar-meta {
+    padding: 8px 14px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .sidebar-scroll {
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px;
+  }
+
+  .sidebar-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sidebar-item-btn {
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink-primary);
+    font-size: 0.82rem;
+    font-weight: 550;
+    line-height: 1.35;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: all 0.15s var(--ease-smooth);
+  }
+
+  .sidebar-item-btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-hairline);
+  }
+
+  .sidebar-item-btn.selected {
+    background: var(--brand-forest);
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .sidebar-song-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sidebar-key-pill {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    color: var(--brand-forest);
+  }
+
+  .sidebar-item-btn.selected .sidebar-key-pill {
+    background: rgba(223, 184, 115, 0.22);
+    color: var(--accent-gold-bright);
+  }
+
+  .sidebar-backdrop {
+    display: none;
+  }
+
+  /* ==========================================================================
+     MAIN STAGE
+     ========================================================================== */
+  .main-stage {
+    flex: 1;
+    min-width: 0;
+    padding: 24px clamp(18px, 3.2vw, 44px) 64px;
+  }
+
+  .stage-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+  }
+
+  /* Stage Header / Breadcrumb Bar */
+  .stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .stage-heading-group {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .stage-title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    color: var(--brand-forest);
+  }
+
+  .stage-subtitle {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .stage-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.16s var(--ease-smooth);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--bg-hover);
+    border-color: var(--brand-forest);
+    color: var(--brand-forest);
+  }
+
+  .btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--brand-forest);
+    border-color: var(--brand-forest);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--brand-forest-2);
+    border-color: var(--brand-forest-2);
+    color: #ffffff;
+  }
+
+  /* ==========================================================================
+     SONG LIST VIEW (CLEAN DIRECTORY BEFORE OPENING A SINGLE SONG)
+     ========================================================================== */
+  .song-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 12px;
+  }
+
+  .song-card {
+    text-align: left;
+    width: 100%;
+    padding: 15px 17px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: transform 0.16s var(--ease-smooth), box-shadow 0.16s var(--ease-smooth), border-color 0.16s var(--ease-smooth);
+  }
+
+  .song-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-gold);
+    box-shadow: var(--shadow-md);
+  }
+
+  .song-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .song-card-title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--brand-forest);
+    line-height: 1.35;
+  }
+
+  .song-card-key {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 750;
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-gold-soft);
+    color: #7c5819;
+    border: 1px solid rgba(190, 146, 72, 0.35);
+  }
+
+  .song-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-secondary);
+  }
+
+  .song-card-cta {
+    font-size: 0.74rem;
+    font-weight: 750;
+    color: var(--brand-forest-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* ==========================================================================
+     FOCUSED SINGLE-SONG VIEW
+     ========================================================================== */
+  .single-song-sheet {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: clamp(20px, 3.2vw, 34px);
+  }
+
+  .single-song-hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .single-song-title {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    color: var(--brand-forest);
+    line-height: 1.2;
+  }
+
+  /* Chord Transposer Widget */
+  .transposer-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .transposer-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-secondary);
+    padding: 0 4px;
+  }
+
+  .step-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--brand-forest);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.14s var(--ease-smooth);
+  }
+
+  .step-btn:hover:not(:disabled) {
+    background: var(--brand-forest);
+    border-color: var(--brand-forest);
+    color: #fff;
+  }
+
+  .step-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .step-readout {
+    min-width: 68px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 750;
+    color: var(--ink-primary);
+    padding: 0 4px;
+  }
+
+  .reset-chip {
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .reset-chip:hover {
+    background: rgba(21, 56, 46, 0.08);
+    color: var(--brand-forest);
+  }
+
+  /* Metadata Strip + Visual Strum Stepper */
+  .meta-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin: 18px 0 22px;
+  }
+
+  .meta-card {
+    padding: 10px 13px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .meta-card-label {
+    display: block;
+    font-size: 0.66rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-muted);
+    margin-bottom: 2px;
+  }
+
+  .meta-card-value {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 750;
+    color: var(--ink-primary);
+  }
+
+  .strum-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 15px;
+    margin-bottom: 22px;
+    border-radius: var(--radius-md);
+    background: var(--bg-hover);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .strum-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .strum-title {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-secondary);
+  }
+
+  .strum-steps {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .strum-beat {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 7px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.05;
+    transition: transform 0.1s, background 0.12s, border-color 0.12s;
+  }
+
+  .strum-beat .arrow {
+    font-size: 0.85rem;
+    font-weight: 850;
+    color: var(--brand-forest);
+  }
+
+  .strum-beat.up .arrow {
+    color: #8b5e14;
+  }
+
+  .strum-beat .letter {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .strum-beat.active-step {
+    background: var(--brand-forest);
+    border-color: var(--brand-forest);
+    transform: translateY(-2px);
+  }
+
+  .strum-beat.active-step .arrow,
+  .strum-beat.active-step .letter {
+    color: #ffffff;
+  }
+
+  /* ==========================================================================
+     CHORD PROGRESSION TABLE
+     ========================================================================== */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .chord-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  .chord-table thead th {
+    background: var(--brand-forest);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-align: left;
+    padding: 11px 14px;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    white-space: nowrap;
+  }
+
+  .chord-table thead th:last-child {
+    border-right: 0;
+  }
+
+  .chord-table tbody td {
+    padding: 11px 14px;
+    vertical-align: top;
+    border-top: 1px solid var(--border-hairline);
+    border-right: 1px solid var(--border-hairline);
+  }
+
+  .chord-table tbody td:last-child {
+    border-right: 0;
+  }
+
+  .chord-table tbody tr:nth-child(even) {
+    background: #faf8f2;
+  }
+
+  .chord-table tbody tr:hover {
+    background: #f3efe3;
+  }
+
+  .section-cell {
+    font-weight: 750;
+    color: var(--brand-forest);
+    white-space: nowrap;
+  }
+
+  .chord-cell {
+    font-family: var(--font-mono);
+    font-weight: 650;
+    font-size: 0.84rem;
+    color: var(--ink-primary);
+    letter-spacing: 0.01em;
+  }
+
+  .pentatonic-cell {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+  }
+
+  /* ==========================================================================
+     APPENDIX VIEW
+     ========================================================================== */
+  .appendix-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-left: 4px solid var(--accent-gold);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px, 3vw, 30px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .appendix-card h2 {
+    margin: 0 0 14px;
+    font-size: 1.2rem;
+    font-weight: 850;
+    color: var(--brand-forest);
+  }
+
+  .appendix-pre {
+    margin: 0;
+    padding: 18px;
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 0.79rem;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--ink-primary);
+  }
+
+  /* Empty State */
+  .empty-state {
+    padding: 44px 24px;
+    border-radius: var(--radius-lg);
+    border: 1.5px dashed var(--border-strong);
+    background: var(--bg-surface);
+    text-align: center;
+    color: var(--ink-secondary);
+  }
+
+  .empty-state h3 {
+    margin: 0 0 6px;
+    color: var(--brand-forest);
+    font-size: 1.05rem;
+  }
+
+  .empty-state p {
+    margin: 0 0 14px;
+    font-size: 0.88rem;
+  }
+
+  /* ==========================================================================
+     RESPONSIVE BREAKPOINTS
+     ========================================================================== */
+  @media (max-width: 900px) {
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+
+    .brand-subtitle {
+      display: none;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: calc(-1 * var(--sidebar-width) - 12px);
+      top: var(--topbar-height);
+      height: calc(100vh - var(--topbar-height));
+      box-shadow: var(--shadow-md);
+      transition: left 0.22s var(--ease-smooth);
+    }
+
+    .sidebar.open {
+      left: 0;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: var(--topbar-height) 0 0 0;
+      background: rgba(15, 26, 22, 0.45);
+      z-index: 20;
+    }
+
+    .sidebar-backdrop.open {
+      display: block;
+    }
+
+    .main-stage {
+      padding: 18px 14px 52px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .topbar {
+      padding: 0 10px;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 0.9rem;
+      letter-spacing: 0.13em;
+    }
+
+    .topbar-search {
+      flex: 1 1 auto;
+      min-width: 110px;
+    }
+
+    .search-hint {
+      display: none;
+    }
+
+    .top-btn span.btn-label {
+      display: none;
+    }
+
+    .song-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ==========================================================================
+     PRINT STYLESHEET
+     ========================================================================== */
+  @media print {
+    @page {
+      margin: 14mm;
+    }
+
+    body {
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .topbar,
+    .sidebar,
+    .sidebar-backdrop,
+    .stage-nav-group,
+    .transposer-box,
+    .strum-panel button {
+      display: none !important;
+    }
+
+    .workspace {
+      display: block;
+    }
+
+    .main-stage {
+      padding: 0;
+    }
+
+    .stage-inner {
+      max-width: 100%;
+    }
+
+    .single-song-sheet,
+    .appendix-card {
+      box-shadow: none;
+      border: 1px solid #888888;
+      border-radius: 0;
+      padding: 16px;
+    }
+
+    .chord-table thead th {
+      background: #222222 !important;
+      color: #ffffff !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .chord-table tbody tr:nth-child(even) {
+      background: #f2f2f2 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+
+  /* ==========================================================================
+     REVIEW PASS: accessibility, theming, robustness
+     ========================================================================== */
+  :root {
+    --ink-muted: #5b6963;
+    --brand-text: #15382e;
+    --gold-text: #7c5819;
+    --row-alt: #faf8f2;
+    --row-hover: #f3efe3;
+  }
+  html { scroll-padding-top: calc(var(--topbar-height) + 12px); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip-link { position: absolute; left: 8px; top: -60px; z-index: 100; padding: 8px 14px; border-radius: var(--radius-sm); background: var(--accent-gold-bright); color: #13221c; font-weight: 700; }
+  .skip-link:focus { top: 8px; }
+  :focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 2px; }
+  .topbar :focus-visible, .tab-btn.active:focus-visible, .sidebar-item-btn.selected:focus-visible { outline-color: var(--accent-gold-bright); }
+  [tabindex="-1"]:focus { outline: none; }
+  .topbar-search input:focus-visible { outline: none; }
+  .sidebar, .workspace { height: auto; }
+  .sidebar { height: calc(100vh - var(--topbar-height)); height: calc(100dvh - var(--topbar-height)); }
+  .btn[aria-disabled="true"], .reset-chip[aria-disabled="true"] { opacity: .42; cursor: not-allowed; pointer-events: none; }
+  .meta-card-label, .tab-count, .sidebar-key-pill, .song-card-meta, .strum-beat .letter, .sidebar-meta,
+  .transposer-label, .strum-title, .search-hint, .reset-chip { font-size: .75rem; }
+  .stage-title, .song-card-title, .single-song-title, .section-cell, .appendix-card h2, .empty-state h3,
+  .song-card-cta, .step-btn, .strum-beat .arrow, .sidebar-key-pill { color: var(--brand-text); }
+  .sidebar-item-btn.selected .sidebar-key-pill { color: var(--accent-gold-bright); }
+  .step-btn:hover:not(:disabled) { color: #fff; }
+  .song-card-key, .strum-beat.up .arrow { color: var(--gold-text); }
+  .strum-beat.active-step .arrow { color: #fff; }
+  .chord-table tbody tr:nth-child(even) { background: var(--row-alt); }
+  .chord-table tbody tr:hover { background: var(--row-hover); }
+  .topbar-search input { color: #15221d; }
+  .song-grid { list-style: none; margin: 0; padding: 0; }
+  .song-grid li { display: flex; }
+  .song-card { height: 100%; font: inherit; color: inherit; }
+  .song-card > span { display: block; }
+  .song-card-top { display: flex !important; }
+  .song-card-title { font-size: .98rem; font-weight: 800; line-height: 1.35; }
+  .song-card-artist { font-size: .82rem; color: var(--ink-secondary); margin-top: -4px; }
+  .song-card-meta { display: flex !important; }
+  .sidebar-item-btn { font: inherit; font-size: .82rem; font-weight: 550; }
+  .hebrew-text { text-align: start; }
+  .stage-notice { font-size: .82rem; color: var(--ink-secondary); margin: 0 0 14px; }
+  .btn-link { background: none; border: 0; padding: 0; color: var(--brand-text); text-decoration: underline; font-weight: 700; }
+  .appendix-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .appendix-head h2 { margin: 0; }
+  #printAll { display: none; }
+  .sidebar-backdrop.open { display: block; }
+  @media (max-width: 900px) {
+    .sidebar { height: calc(100dvh - var(--topbar-height)); }
+    .sidebar:not(.open) { visibility: hidden; transition: left .22s var(--ease-smooth), visibility 0s .22s; }
+    .sidebar.open { visibility: visible; transition: left .22s var(--ease-smooth); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    .song-card:hover { transform: none; }
+  }
+  @media print {
+    .skip-link, .stage-bar, .appendix-head button, .stage-notice { display: none !important; }
+    body.print-all .topbar, body.print-all .workspace { display: none !important; }
+    body.print-all #printAll { display: block; }
+    #printAll h2.print-h { font-size: 1.3rem; margin: 18px 0 10px; break-after: avoid; }
+    #printAll .single-song-sheet { margin-bottom: 14px; }
+    .single-song-sheet, .chord-table tr { break-inside: avoid; }
+    .chord-cell, .pentatonic-cell, .section-cell { color: #111 !important; }
+  }
+  /* Dark theme tokens, applied automatically and by the toggle */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg-canvas: #111916; --bg-surface: #1a2420; --bg-subtle: #232f2a; --bg-hover: #202b26;
+      --ink-primary: #e9efe9; --ink-secondary: #b6c3bc; --ink-muted: #93a39b;
+      --brand-forest: #2b6b57; --brand-forest-2: #348067; --brand-forest-soft: rgba(143,209,185,.1);
+      --brand-text: #8fd1b9; --gold-text: #e0bd82; --accent-gold: #c9a15a; --accent-gold-soft: rgba(201,161,90,.16);
+      --border-hairline: #2f3d37; --border-strong: #45564e; --row-alt: #1e2924; --row-hover: #26332d;
+      --shadow-xs: 0 1px 2px rgba(0,0,0,.4); --shadow-sm: 0 4px 14px rgba(0,0,0,.35); --shadow-md: 0 12px 30px rgba(0,0,0,.45);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-canvas: #111916; --bg-surface: #1a2420; --bg-subtle: #232f2a; --bg-hover: #202b26;
+    --ink-primary: #e9efe9; --ink-secondary: #b6c3bc; --ink-muted: #93a39b;
+    --brand-forest: #2b6b57; --brand-forest-2: #348067; --brand-forest-soft: rgba(143,209,185,.1);
+    --brand-text: #8fd1b9; --gold-text: #e0bd82; --accent-gold: #c9a15a; --accent-gold-soft: rgba(201,161,90,.16);
+    --border-hairline: #2f3d37; --border-strong: #45564e; --row-alt: #1e2924; --row-hover: #26332d;
+    --shadow-xs: 0 1px 2px rgba(0,0,0,.4); --shadow-sm: 0 4px 14px rgba(0,0,0,.35); --shadow-md: 0 12px 30px rgba(0,0,0,.45);
+  }
+  :root[data-theme="dark"] .tab-btn:hover { background: var(--bg-hover); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tab-btn:hover { background: var(--bg-hover); } }
+
+  /* ==========================================================================
+     ADD SONG DIALOG
+     ========================================================================== */
+  .sidebar-add { padding: 8px 8px 0; flex-shrink: 0; }
+  .sidebar-add .btn { width: 100%; justify-content: center; }
+  .add-dialog { width: min(660px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); background: var(--bg-surface); color: var(--ink-primary); box-shadow: var(--shadow-md); }
+  .add-dialog::backdrop { background: rgba(15, 26, 22, .6); }
+  .add-body { padding: 20px 22px 22px; overflow-y: auto; max-height: calc(100dvh - 26px); }
+  .add-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .add-head h2 { margin: 0; font-size: 1.2rem; color: var(--brand-text); }
+  .add-dialog .step { display: none; }
+  .add-dialog[data-step="form"] .step-form, .add-dialog[data-step="wait"] .step-wait, .add-dialog[data-step="review"] .step-review { display: block; }
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; border: 0; padding: 0; min-width: 0; }
+  .field > label, .field > legend { font-size: .82rem; font-weight: 700; padding: 0; }
+  .field input[type="text"], .field input[type="password"], .field textarea { width: 100%; padding: 9px 11px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--ink-primary); font: inherit; font-size: .9rem; }
+  .field textarea { resize: vertical; min-height: 56px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .seg { display: inline-flex; gap: 8px; }
+  .seg label { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-weight: 600; font-size: .85rem; cursor: pointer; }
+  .seg label:has(input:checked) { background: var(--brand-forest); border-color: var(--brand-forest); color: #fff; }
+  .add-dialog details { margin: 4px 0 14px; padding: 10px 12px; border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); background: var(--bg-subtle); }
+  .add-dialog summary { cursor: pointer; font-weight: 700; font-size: .85rem; }
+  .add-dialog details .field { margin-top: 10px; }
+  .hint { font-size: .78rem; color: var(--ink-secondary); margin: 2px 0 0; }
+  .hint a, .muted a { color: var(--brand-text); }
+  .form-error { margin: 0 0 12px; padding: 9px 12px; border-radius: var(--radius-sm); background: rgba(176, 52, 52, .12); border: 1px solid rgba(176, 52, 52, .45); color: var(--ink-primary); font-size: .85rem; }
+  .form-error[hidden] { display: none; }
+  .form-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .review-warn { padding: 10px 14px; margin-bottom: 12px; border-radius: var(--radius-sm); background: var(--accent-gold-soft); border: 1px solid var(--accent-gold); font-size: .84rem; }
+  .review-warn[hidden] { display: none; }
+  .review-warn ul { margin: 6px 0 0; padding-left: 18px; }
+  .review-note { font-size: .82rem; color: var(--ink-secondary); margin: 0 0 12px; }
+  .add-preview .single-song-sheet { box-shadow: none; padding: 16px; margin-bottom: 14px; }
+  .add-preview .transposer-box, .add-preview .strum-panel .btn { display: none; }
+  .wait-box { display: flex; align-items: center; gap: 14px; padding: 18px 0 6px; }
+  .spinner { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--border-strong); border-top-color: var(--brand-forest); animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .manage { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-hairline); }
+  .manage h3 { margin: 0 0 8px; font-size: .95rem; }
+  .manage ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+  .manage li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: .85rem; }
+  .manage li.muted { color: var(--ink-muted); }
+  @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } .add-body { padding: 16px; } }
+
+  /* ==========================================================================
+     RESPONSIVE PASS: phones (e.g. Galaxy S23, 360px) through ultrawide PCs
+     ========================================================================== */
+  html { font-size: 100%; }
+  body { font-size: .9375rem; }
+  @media (min-width: 1600px) { html { font-size: 112.5%; } }
+  @media (min-width: 2200px) { html { font-size: 131%; } }
+  button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .stage-inner { max-width: 75rem; }
+  :root { --sidebar-width: clamp(312px, 22vw, 360px); }
+
+  .topbar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
+    padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); }
+  .brand-cluster, .topbar-actions { min-width: 0; }
+  .topbar-search { flex: none; width: 100%; max-width: 440px; min-width: 0; justify-self: center; }
+  .topbar-search input { padding-right: 40px; font-size: .9rem; }
+  .topbar-search input:focus + .search-hint, .topbar-search input:not(:placeholder-shown) + .search-hint { display: none; }
+  @media (max-width: 1180px) { .topbar-actions .btn-label, .brand-subtitle { display: none; } }
+
+  .sidebar-head, .sidebar-tools { display: none; }
+  .song-card[dir="rtl"] { text-align: right; }
+  .song-card[dir="rtl"] .song-card-meta { justify-content: flex-end; }
+  .song-card[dir="rtl"] .song-card-cta { direction: ltr; text-align: right; }
+  .stage-nav-group { flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    :root { --topbar-height: 56px; --sidebar-width: min(88vw, 340px); }
+    .topbar { grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+    .topbar-search { max-width: none; justify-self: stretch; }
+    .brand-cluster, .brand-mark { min-width: 0; }
+    .brand-title { font-size: .9rem; letter-spacing: .1em; }
+    .brand-divider { display: none; }
+    .sidebar { top: 0; height: 100dvh; z-index: 60; padding-top: env(safe-area-inset-top); }
+    .sidebar-backdrop { inset: 0; z-index: 50; }
+    .sidebar-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 10px 14px; border-bottom: 1px solid var(--border-hairline); flex-shrink: 0; font-weight: 800; color: var(--brand-text); letter-spacing: .08em; }
+    .sidebar-tools { display: block; flex-shrink: 0; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border-hairline); background: var(--bg-subtle); }
+    .sidebar-tools .topbar-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .sidebar-tools .top-btn { height: 44px; justify-content: center; color: var(--ink-primary); background: var(--bg-surface); border-color: var(--border-strong); }
+    .sidebar-tools .top-btn.gold { background: var(--accent-gold); border-color: var(--accent-gold); color: #13221c; }
+    .sidebar-tools .top-btn span.btn-label { display: inline; }
+    .main-stage { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+  }
+  @media (max-width: 700px) {
+    .single-song-hero { flex-direction: column; align-items: stretch; }
+    .transposer-box { display: flex; justify-content: space-between; flex-wrap: wrap; }
+    .stage-heading-group { flex-direction: column; gap: 2px; }
+    .stage-nav-group { flex: 1; justify-content: flex-end; }
+    .meta-strip { grid-template-columns: repeat(2, 1fr); }
+    .strum-panel { flex-direction: column; align-items: stretch; }
+    .strum-panel .btn { justify-content: center; }
+    .single-song-sheet { border-radius: var(--radius-md); padding: 16px; }
+  }
+  @media (max-width: 360px) { .brand-title { font-size: .8rem; letter-spacing: .06em; } .main-stage { padding-left: 10px; padding-right: 10px; } }
+  @media (pointer: coarse) {
+    .btn, .top-btn, .tab-btn, .sidebar-item-btn, .reset-chip, .seg label { min-height: 44px; }
+    .step-btn, .mobile-menu-btn { width: 44px; height: 44px; }
+    .topbar-search input { height: 40px; }
+    input, textarea { font-size: 16px !important; }
+  }
+  /* Chord tables become stacked cards on narrow screens, so nothing scrolls sideways */
+  @media screen and (max-width: 640px) {
+    .table-wrap { border: 0; overflow: visible; border-radius: 0; }
+    .chord-table, .chord-table tbody, .chord-table tr, .chord-table td { display: block; width: 100%; }
+    .chord-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .chord-table tbody tr, .chord-table tbody tr:nth-child(even) { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); margin-bottom: 10px; overflow: hidden; }
+    .chord-table tbody td { border: 0; border-top: 1px solid var(--border-hairline); padding: 9px 14px; }
+    .chord-table tbody td.section-cell { border-top: 0; background: var(--bg-subtle); font-size: .92rem; }
+    .chord-table tbody td[data-label]::before { content: attr(data-label); display: block; font: 700 .75rem var(--font-sans); color: var(--ink-muted); margin-bottom: 2px; }
+    .chord-cell { font-size: .95rem; }
+    .pentatonic-cell { font-size: .85rem; }
+  }
+
+  @media (max-width: 700px) {
+    .transposer-box { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "l l x" "d r u"; align-items: center; row-gap: 8px; }
+    .transposer-label { grid-area: l; }
+    .reset-chip { grid-area: x; justify-self: end; }
+    #transposeDownBtn { grid-area: d; } #transposeUpBtn { grid-area: u; }
+    .step-readout { grid-area: r; }
+  }
+  .tab-btn { padding-left: 4px; padding-right: 4px; white-space: nowrap; }
+
+  /* ---- v2: easy-chords switch, sound option, manual AI box ---- */
+  .mode-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0 0 14px; }
+  .switch { position: relative; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; min-height: 44px; font-size: .85rem; font-weight: 600; color: var(--ink-secondary); }
+  .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .switch-track { flex: none; position: relative; width: 44px; height: 26px; border-radius: var(--radius-pill); background: var(--border-strong); transition: background .2s var(--ease-smooth); }
+  .switch-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-xs); transition: transform .2s var(--ease-smooth); }
+  .switch input:checked + .switch-track { background: var(--accent-gold); }
+  .switch input:checked + .switch-track::after { transform: translateX(18px); }
+  .switch input:focus-visible + .switch-track { outline: 2px solid var(--brand-forest-2); outline-offset: 3px; }
+  .mode-note, .transposer-note { font-size: .78rem; color: var(--ink-muted); }
+  .step-btn[aria-disabled="true"] { opacity: .42; cursor: not-allowed; pointer-events: none; }
+  .strum-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+  .sound-opt { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--ink-secondary); cursor: pointer; min-height: 36px; }
+  .add-preview .switch, .add-preview .sound-opt, .add-preview .mode-note { display: none; }
+  #manualBox textarea { width: 100%; min-height: 96px; font-family: var(--font-mono); font-size: .78rem; }
+  #manualBox, #aiSettings { margin-top: 10px; }
+  @media print { .switch, .sound-opt, .mode-note, .transposer-note { display: none !important; } }
+</style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       COMPACT TOP HEADER BAR
+       ======================================================================== -->
+  <header class="topbar" role="banner">
+    <div class="brand-cluster">
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        aria-label="Toggle song list" aria-controls="sidebar"
+        aria-expanded="false"
+      >&#9776;</button>
+
+      <div class="brand-mark">
+        <h1 class="brand-title">SONGBOOK</h1>
+        <span class="brand-divider" aria-hidden="true">|</span>
+        <span class="brand-subtitle">AVIV MALIHI</span>
+      </div>
+    </div>
+
+    <div class="topbar-search">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Search songs"
+        aria-label="Filter songs by title, artist, or key"
+        autocomplete="off"
+      >
+      <span class="search-hint" aria-hidden="true">/</span>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="top-btn" id="allSongsBtn" title="Show the song list" aria-label="All songs"><span aria-hidden="true">&#9783;</span><span class="btn-label">All songs</span></button>
+      <button type="button" class="top-btn" id="themeBtn" title="Switch light or dark theme" aria-label="Dark theme" aria-pressed="false"><span aria-hidden="true">&#127763;</span><span class="btn-label">Theme</span></button>
+      <button type="button" class="top-btn" id="printBtn" title="Print or save this page as PDF" aria-label="Print this page"><span aria-hidden="true">&#128424;</span><span class="btn-label">Print page</span></button>
+      <button type="button" class="top-btn gold" id="printAllBtn" title="Print or save the whole songbook as PDF" aria-label="Print whole songbook"><span aria-hidden="true">&#128214;</span><span class="btn-label">Full PDF</span></button>
+    </div>
+  </header>
+
+  <a class="skip-link" href="#mainStage">Skip to content</a>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="sr-only" id="liveRegion" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       MAIN WORKSPACE (SIDEBAR TABS/LIST + FOCUSED STAGE)
+       ======================================================================== -->
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="Songbook Navigation">
+      <div class="sidebar-head"><span>SONGBOOK</span><button type="button" class="btn" id="closeDrawerBtn">Close</button></div>
+      <div class="sidebar-tabs" role="tablist" aria-label="Songbook sections">
+        <button
+          type="button"
+          role="tab"
+          class="tab-btn active"
+          id="tab-hebrew"
+          data-tab="hebrew"
+          aria-selected="true"
+        >
+          <span>Hebrew</span>
+          <span class="tab-count" id="count-hebrew">0</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="tab-btn"
+          id="tab-english"
+          data-tab="english"
+          aria-selected="false"
+        >
+          <span>English</span>
+          <span class="tab-count" id="count-english">0</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="tab-btn"
+          id="tab-appendix"
+          data-tab="appendix"
+          aria-selected="false"
+        >
+          <span>Appendix</span>
+          <span class="tab-count" id="count-appendix">1</span>
+        </button>
+      </div>
+
+      <div class="sidebar-meta">
+        <span id="sidebarSectionLabel">Hebrew Songs</span>
+        <span id="sidebarFilteredCount">0</span>
+      </div>
+
+      <div class="sidebar-add"><button type="button" class="btn btn-primary" id="addSongBtn">+ Add song with AI</button></div>
+
+      <div class="sidebar-scroll" id="sidebarScroll">
+        <ul class="sidebar-list" id="sidebarList"></ul>
+      </div>
+      <div class="sidebar-tools" id="sidebarTools"></div>
+    </aside>
+
+    <main class="main-stage" id="mainStage" tabindex="-1">
+      <div class="stage-inner" id="stageInner"></div>
+    </main>
+  </div>
+
+<dialog id="addDialog" class="add-dialog" data-step="form" aria-labelledby="addTitle">
+  <div class="add-body">
+    <div class="add-head"><h2 id="addTitle">Add a song</h2><button type="button" class="btn" id="closeAddBtn">Close</button></div>
+
+    <form id="addForm" class="step step-form" autocomplete="off" novalidate>
+      <fieldset class="field"><legend>Language</legend>
+        <div class="seg"><label><input type="radio" name="addLang" value="english" checked> English</label><label><input type="radio" name="addLang" value="hebrew"> Hebrew</label></div>
+      </fieldset>
+      <div class="field-row">
+        <div class="field"><label for="addArtist">Artist</label><input type="text" id="addArtist" maxlength="80" placeholder="Queen"></div>
+        <div class="field"><label for="addName">Song name</label><input type="text" id="addName" maxlength="100" placeholder="Bohemian Rhapsody"></div>
+      </div>
+      <div class="field"><label for="addNotes">Notes for the AI (optional)</label><textarea id="addNotes" maxlength="300" placeholder="For example: use the acoustic version"></textarea></div>
+      <details id="manualBox"><summary>Prefer to use any AI chat yourself?</summary>
+        <p class="hint">Copy the request, paste it into any AI chat, then paste its reply below.</p>
+        <div class="form-actions"><button type="button" class="btn" id="copyRequestBtn">Copy request</button></div>
+        <div class="field"><label for="manualReply">AI reply</label><textarea id="manualReply" spellcheck="false" placeholder="Paste the reply here"></textarea></div>
+        <div class="form-actions"><button type="button" class="btn" id="useReplyBtn">Use this reply</button></div>
+      </details>
+      <details id="aiSettings"><summary>Advanced: use your own Gemini key (optional)</summary>
+        <div class="field"><label for="apiKeyInput">Gemini API key</label><input type="password" id="apiKeyInput" autocomplete="off" spellcheck="false">
+          <p class="hint">Not needed. Free AI services are used automatically. A key only makes results more reliable. It is sent only to Google.</p></div>
+        <div class="field"><label for="modelInput">Model</label><input type="text" id="modelInput" spellcheck="false"></div>
+        <label class="hint"><input type="checkbox" id="rememberKey" checked> Remember the key in this browser (anyone using this browser can read it)</label>
+      </details>
+      <p class="form-error" id="addError" role="alert" hidden></p>
+      <div class="form-actions"><button type="submit" class="btn btn-primary" id="generateBtn">Generate chords</button></div>
+    </form>
+
+    <div class="step step-wait" role="status"><div class="wait-box"><span class="spinner" aria-hidden="true"></span><span>Writing the chord chart. This usually takes 10 to 30 seconds.</span></div>
+      <div class="form-actions"><button type="button" class="btn" id="cancelAiBtn">Cancel</button></div></div>
+
+    <div class="step step-review">
+      <p class="review-note">AI charts can contain mistakes. Check the chords against the recording before you rely on them.</p>
+      <div class="review-warn" id="reviewWarnings" hidden></div>
+      <div class="add-preview" id="addPreview" inert></div>
+      <div class="form-actions"><button type="button" class="btn btn-primary" id="confirmAddBtn">Add to songbook</button><button type="button" class="btn" id="retryBtn">Back to form</button></div>
+    </div>
+
+    <div class="manage"><h3>Songs you added</h3><ul id="manageList"></ul>
+      <button type="button" class="btn" id="downloadBtn">Download updated songbook (.html)</button>
+      <p class="hint">Added songs are saved in this browser. Download a copy to keep them inside the file itself.</p></div>
+  </div>
+</dialog>
+<script type="application/json" id="customSongsData">[]</script>
+
+<div id="printAll" aria-hidden="true"></div>
+
+<script>
+/* ============================================================================
+   1. SONGBOOK DATA STORE (SongbookStore)
+      Reusable, immutable-style store holding all 21 Hebrew songs, 26 English
+      songs, and the Appendix Master Prompt without numerical prefixes.
+   ============================================================================ */
+const SongbookStore = (() => {
+  const RAW_SONGS = [
+    // --- HEBREW SONGS (21) ---
+    {
+      id: "udi-davidi-reu-beori",
+      category: "hebrew",
+      title: "אודי דוידי - ראו באורי",
+      key: "Fm",
+      tuning: "Standard",
+      bpm: 130,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "Am",
+      rows: [
+        { section: "Intro", original: "C7 - Ab - Db - Fm x2", easy: "E7 - C - F - Am x2", pentatonic: "Fm | Pos 1, 4 (Easy: Am)" },
+        { section: "Verse (Part A)", original: "Fm - Db - Ab - C x2", easy: "Am - F - C - E x2", pentatonic: "Fm | Pos 4, 5 (Easy: Am)" },
+        { section: "Verse (Part B)", original: "Db - Ab - Eb - C7 x2", easy: "F - C - G - E7 x2", pentatonic: "Ab Maj (Fm) | Pos 2 (Easy: C Maj)" },
+        { section: "Chorus", original: "Fm - Db - Ab - Eb x2", easy: "Am - F - C - G x2", pentatonic: "Fm | Pos 1, 2 (Easy: Am)" },
+        { section: "Bridge 1", original: "C7 - Ab - Db - Fm x2", easy: "E7 - C - F - Am x2", pentatonic: "Fm | Pos 5 (Easy: Am)" },
+        { section: "Bridge 2", original: "Fm - Db - Eb - Cm7 x2", easy: "Am - F - G - Em7 x2", pentatonic: "Fm | Pos 3, 4 (Easy: Am)" },
+        { section: "Outro", original: "C7 - Ab - Db - Fm x2 -> Fm", easy: "E7 - C - F - Am x2 -> Am", pentatonic: "Fm | Pos 1 -> F (Easy: Am)" }
+      ]
+    },
+    {
+      id: "udi-davidi-tachshov-tov",
+      category: "hebrew",
+      title: "אודי דוידי - תחשוב טוב",
+      key: "F#",
+      tuning: "Standard",
+      bpm: 135,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "G",
+      rows: [
+        { section: "Intro", original: "F# - D#m - B - C# x2", easy: "G - Em - C - D x2", pentatonic: "F# Maj (D#m) | Pos 1, 2 (Easy: G Maj)" },
+        { section: "Verse (Part A)", original: "F# - D#m - B - C# / F# - B - G#m - C#", easy: "G - Em - C - D / G - C - Am - D", pentatonic: "F# Maj (D#m) | Pos 4, 5 (Easy: G Maj)" },
+        { section: "Verse (Part B)", original: "D#m - B - D#m - B - F# / B - G#m - C#", easy: "Em - C - Em - C - G / C - Am - D", pentatonic: "D#m | Pos 3, 4 (Easy: Em)" },
+        { section: "Chorus", original: "F# - D#m - B - C# x2", easy: "G - Em - C - D x2", pentatonic: "F# Maj (D#m) | Pos 1, 2 (Easy: G Maj)" },
+        { section: "Bridge / Solo", original: "F# - D#m - B - C# x2", easy: "G - Em - C - D x2", pentatonic: "F# Maj (D#m) | Pos 1, 2, 4 (Easy: G Maj)" },
+        { section: "Outro", original: "F# - D#m - B - C# x2 -> F#", easy: "G - Em - C - D x2 -> G", pentatonic: "F# Maj (D#m) | Pos 1 (Easy: G Maj)" }
+      ]
+    },
+    {
+      id: "yonatan-razel-veh-hi-sheamda",
+      category: "hebrew",
+      title: "יונתן רזאל - והיא שעמדה",
+      key: "F#m",
+      tuning: "Standard",
+      bpm: 74,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "Am",
+      rows: [
+        { section: "Intro", original: "F#m - D - A - E x2", easy: "Am - F - C - G x2", pentatonic: "F#m | Pos 1 (Easy: Am)" },
+        { section: "Verse", original: "F#m - C#m - D - A / Bm - F#m - C#7 - F#m", easy: "Am - Em - F - C / Dm - Am - E7 - Am", pentatonic: "F#m | Pos 4, 5 (Easy: Am)" },
+        { section: "Chorus", original: "D - E - C#m - F#m / Bm - E - A - C#7", easy: "F - G - Em - Am / Dm - G - C - E7", pentatonic: "A Maj (F#m) | Pos 2 (Easy: C Maj)" },
+        { section: "Outro", original: "D - E - F#m", easy: "F - G - Am", pentatonic: "F#m | Pos 1 (Easy: Am)" }
+      ]
+    },
+    {
+      id: "yonatan-razel-lev-el-haneshama",
+      category: "hebrew",
+      title: "יונתן רזאל - לב אל הנשמה",
+      key: "Am",
+      tuning: "Standard",
+      bpm: 78,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "Am - F - C - G x2", pentatonic: "Am | Pos 1" },
+        { section: "Verse", original: "Am - Em - F - C / Dm - Am - E7 - Am", pentatonic: "Am | Pos 4, 5" },
+        { section: "Chorus", original: "F - G - C - Am / Dm - E7 - Am x2", pentatonic: "C Maj (Am) | Pos 2 -> Am Pos 1" },
+        { section: "Outro", original: "F - G - Am", pentatonic: "Am | Pos 1" }
+      ]
+    },
+    {
+      id: "yonatan-razel-katonti",
+      category: "hebrew",
+      title: "יונתן רזאל - קטנתי",
+      key: "Em",
+      tuning: "Standard",
+      bpm: 72,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "Em - C - G - D x2", pentatonic: "Em | Pos 1" },
+        { section: "Verse", original: "Em - Bm - C - G / Am - Em - B7 - Em", pentatonic: "Em | Pos 4, 5" },
+        { section: "Chorus", original: "C - D - G - Em / Am - B7 - Em x2", pentatonic: "G Maj (Em) | Pos 2 -> Em Pos 1" },
+        { section: "Outro", original: "C - D - Em", pentatonic: "Em | Pos 1" }
+      ]
+    },
+    {
+      id: "yonatan-razel-ten-li-et-hayom-haze",
+      category: "hebrew",
+      title: "יונתן רזאל - תן לי את היום הזה",
+      key: "Dm",
+      tuning: "Standard",
+      bpm: 80,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "Am",
+      rows: [
+        { section: "Intro", original: "Dm - Bb - F - C x2", easy: "Am - F - C - G x2", pentatonic: "Dm | Pos 1 (Easy: Am)" },
+        { section: "Verse", original: "Dm - Am - Bb - F / Gm - Dm - A7 - Dm", easy: "Am - Em - F - C / Dm - Am - E7 - Am", pentatonic: "Dm | Pos 4, 5 (Easy: Am)" },
+        { section: "Chorus", original: "Bb - C - F - Dm / Gm - A7 - Dm x2", easy: "F - G - C - Am / Dm - E7 - Am x2", pentatonic: "F Maj (Dm) | Pos 2 (Easy: C Maj)" },
+        { section: "Outro", original: "Bb - C - Dm", easy: "F - G - Am", pentatonic: "Dm | Pos 1 (Easy: Am)" }
+      ]
+    },
+    {
+      id: "yaakov-shwekey-im-eshkachech",
+      category: "hebrew",
+      title: "יעקב שוואקי - אם אשכחך",
+      key: "Cm",
+      tuning: "Standard",
+      bpm: 76,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "Am",
+      rows: [
+        { section: "Intro", original: "Cm - Ab - Eb - Bb x2", easy: "Am - F - C - G x2", pentatonic: "Cm | Pos 1 (Easy: Am)" },
+        { section: "Verse", original: "Cm - Gm - Ab - Eb / Fm - Cm - G7 - Cm", easy: "Am - Em - F - C / Dm - Am - E7 - Am", pentatonic: "Cm | Pos 4, 5 (Easy: Am)" },
+        { section: "Chorus", original: "Ab - Bb - Eb - Cm / Fm - G7 - Cm x2", easy: "F - G - C - Am / Dm - E7 - Am x2", pentatonic: "Eb Maj (Cm) | Pos 2 (Easy: C Maj)" },
+        { section: "Outro", original: "Ab - Bb - Cm", easy: "F - G - Am", pentatonic: "Cm | Pos 1 (Easy: Am)" }
+      ]
+    },
+    {
+      id: "yaakov-shwekey-esh",
+      category: "hebrew",
+      title: "יעקב שוואקי - אש",
+      key: "Bm",
+      tuning: "Standard",
+      bpm: 128,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "Am",
+      rows: [
+        { section: "Intro", original: "Bm - G - D - A x2", easy: "Am - F - C - G x2", pentatonic: "Bm | Pos 1 (Easy: Am)" },
+        { section: "Verse", original: "Bm - F#m - G - D / Em - Bm - F#7 - Bm", easy: "Am - Em - F - C / Dm - Am - E7 - Am", pentatonic: "Bm | Pos 4, 5 (Easy: Am)" },
+        { section: "Chorus", original: "G - A - D - Bm / Em - F#7 - Bm x2", easy: "F - G - C - Am / Dm - E7 - Am x2", pentatonic: "D Maj (Bm) | Pos 2 (Easy: C Maj)" },
+        { section: "Outro", original: "G - A - Bm -> Bm", easy: "F - G - Am -> Am", pentatonic: "Bm | Pos 1 (Easy: Am)" }
+      ]
+    },
+    {
+      id: "yaakov-shwekey-eshet-chayil",
+      category: "hebrew",
+      title: "יעקב שוואקי - אשת חיל",
+      key: "G",
+      tuning: "Standard",
+      bpm: 82,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "G - D - Em - C x2", pentatonic: "G Maj (Em) | Pos 2" },
+        { section: "Verse", original: "G - D - Em - Bm / C - G - Am - D", pentatonic: "G Maj (Em) | Pos 4, 5" },
+        { section: "Chorus", original: "G - D - Em - C / G - D - G x2", pentatonic: "G Maj (Em) | Pos 1, 2" },
+        { section: "Outro", original: "C - D - G", pentatonic: "G Maj (Em) | Pos 2" }
+      ]
+    },
+    {
+      id: "yaakov-shwekey-boi-beshalom",
+      category: "hebrew",
+      title: "יעקב שוואקי - בואי בשלום",
+      key: "F",
+      tuning: "Standard",
+      bpm: 90,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "C",
+      rows: [
+        { section: "Intro", original: "F - C - Dm - Bb x2", easy: "C - G - Am - F x2", pentatonic: "F Maj (Dm) | Pos 1 (Easy: C Maj)" },
+        { section: "Verse", original: "F - C - Dm - Am / Bb - F - Gm - C", easy: "C - G - Am - Em / F - C - Dm - G", pentatonic: "F Maj (Dm) | Pos 4, 5 (Easy: C Maj)" },
+        { section: "Chorus", original: "F - C - Dm - Bb / F - C - F x2", easy: "C - G - Am - F / C - G - C x2", pentatonic: "F Maj (Dm) | Pos 2 (Easy: C Maj)" },
+        { section: "Outro", original: "Bb - C - F", easy: "F - G - C", pentatonic: "F Maj (Dm) | Pos 1 (Easy: C Maj)" }
+      ]
+    },
+    {
+      id: "yaakov-shwekey-hen-am",
+      category: "hebrew",
+      title: "יעקב שוואקי - הן עם",
+      key: "Dm",
+      tuning: "Standard",
+      bpm: 126,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "Am",
+      rows: [
+        { section: "Intro", original: "Dm - Bb - C - Dm x2", easy: "Am - F - G - Am x2", pentatonic: "Dm | Pos 1 (Easy: Am)" },
+        { section: "Verse", original: "Dm - Gm - C - F / Bb - Gm - A7 - Dm", easy: "Am - Dm - G - C / F - Dm - E7 - Am", pentatonic: "Dm | Pos 4, 5 (Easy: Am)" },
+        { section: "Chorus", original: "Dm - Bb - F - C / Dm - Gm - A7 - Dm x2", easy: "Am - F - C - G / Am - Dm - E7 - Am x2", pentatonic: "Dm | Pos 1, 2 (Easy: Am)" },
+        { section: "Outro", original: "Bb - C - Dm -> Dm", easy: "F - G - Am -> Am", pentatonic: "Dm | Pos 1 (Easy: Am)" }
+      ]
+    },
+    {
+      id: "yaakov-shwekey-yishtabach-shmo",
+      category: "hebrew",
+      title: "יעקב שוואקי - ישתבח שמו",
+      key: "Am",
+      tuning: "Standard",
+      bpm: 124,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "Am - F - C - G x2", pentatonic: "Am | Pos 1" },
+        { section: "Verse", original: "Am - Dm - G - C / F - Dm - E7 - Am", pentatonic: "Am | Pos 4, 5" },
+        { section: "Chorus", original: "Am - F - C - G / Am - Dm - E7 - Am x2", pentatonic: "C Maj (Am) | Pos 2 -> Am Pos 1" },
+        { section: "Outro", original: "F - G - Am -> Am", pentatonic: "Am | Pos 1" }
+      ]
+    },
+    {
+      id: "yaakov-shwekey-ledavid",
+      category: "hebrew",
+      title: "יעקב שוואקי - לדוד",
+      key: "Bm",
+      tuning: "Standard",
+      bpm: 76,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "Am",
+      rows: [
+        { section: "Intro", original: "Bm - G - D - A x2", easy: "Am - F - C - G x2", pentatonic: "Bm | Pos 1 (Easy: Am)" },
+        { section: "Verse", original: "Bm - F#m - G - D / Em - Bm - F#7 - Bm", easy: "Am - Em - F - C / Dm - Am - E7 - Am", pentatonic: "Bm | Pos 4, 5 (Easy: Am)" },
+        { section: "Chorus", original: "G - A - D - Bm / Em - F#7 - Bm x2", easy: "F - G - C - Am / Dm - E7 - Am x2", pentatonic: "D Maj (Bm) | Pos 2 (Easy: C Maj)" },
+        { section: "Bridge", original: "Em - A - D - G / Em - F#7 - Bm", easy: "Dm - G - C - F / Dm - E7 - Am", pentatonic: "Bm | Pos 3, 4 (Easy: Am)" },
+        { section: "Outro", original: "G - A - Bm -> Bm", easy: "F - G - Am -> Am", pentatonic: "Bm | Pos 1 (Easy: Am)" }
+      ]
+    },
+    {
+      id: "yaakov-shwekey-mah-mah-mah",
+      category: "hebrew",
+      title: "יעקב שוואקי - מה מה מה",
+      key: "C",
+      tuning: "Standard",
+      bpm: 132,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "C - G - Am - F x2", pentatonic: "C Maj (Am) | Pos 1" },
+        { section: "Verse", original: "C - G - Am - Em / F - C - Dm - G", pentatonic: "C Maj (Am) | Pos 4, 5" },
+        { section: "Chorus", original: "C - G - Am - F / C - G - C x2", pentatonic: "C Maj (Am) | Pos 2" },
+        { section: "Outro", original: "F - G - C -> C", pentatonic: "C Maj (Am) | Pos 2" }
+      ]
+    },
+    {
+      id: "yaakov-shwekey-tefilat-hashla",
+      category: "hebrew",
+      title: "יעקב שוואקי - תפילת השל״ה",
+      key: "Cm",
+      tuning: "Standard",
+      bpm: 74,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "Am",
+      rows: [
+        { section: "Intro", original: "Cm - Ab - Eb - Bb x2", easy: "Am - F - C - G x2", pentatonic: "Cm | Pos 1 (Easy: Am)" },
+        { section: "Verse", original: "Cm - Gm - Ab - Eb / Fm - Cm - G7 - Cm", easy: "Am - Em - F - C / Dm - Am - E7 - Am", pentatonic: "Cm | Pos 4, 5 (Easy: Am)" },
+        { section: "Chorus", original: "Ab - Bb - Eb - Cm / Fm - G7 - Cm x2", easy: "F - G - C - Am / Dm - E7 - Am x2", pentatonic: "Eb Maj (Cm) | Pos 2 (Easy: C Maj)" },
+        { section: "Outro", original: "Ab - Bb - Cm -> Cm", easy: "F - G - Am -> Am", pentatonic: "Cm | Pos 1 (Easy: Am)" }
+      ]
+    },
+    {
+      id: "shuli-rand-hamelech-basade",
+      category: "hebrew",
+      title: "שולי רנד - המלך בשדה",
+      key: "Am",
+      tuning: "Standard",
+      bpm: 84,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "Am - Dm - G - C / F - Dm - E7 - Am", pentatonic: "Am | Pos 1" },
+        { section: "Verse", original: "Am - G - F - E7 / Am - Dm - E7 - Am", pentatonic: "Am | Pos 4, 5" },
+        { section: "Chorus", original: "Dm - G - C - Am / Dm - E7 - Am x2", pentatonic: "Am | Pos 1, 2" },
+        { section: "Outro", original: "F - E7 - Am", pentatonic: "Am | Pos 1" }
+      ]
+    },
+    {
+      id: "shuli-rand-lev-lavan",
+      category: "hebrew",
+      title: "שולי רנד - לב לבן",
+      key: "Em",
+      tuning: "Standard",
+      bpm: 88,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "Em - C - G - D x2", pentatonic: "Em | Pos 1" },
+        { section: "Verse", original: "Em - Am - D - G / C - Am - B7 - Em", pentatonic: "Em | Pos 4, 5" },
+        { section: "Chorus", original: "C - D - G - Em / Am - B7 - Em x2", pentatonic: "G Maj (Em) | Pos 2 -> Em Pos 1" },
+        { section: "Outro", original: "C - B7 - Em", pentatonic: "Em | Pos 1" }
+      ]
+    },
+    {
+      id: "shuli-rand-oneg-shabbat",
+      category: "hebrew",
+      title: "שולי רנד - עונג שבת",
+      key: "Dm",
+      tuning: "Standard",
+      bpm: 92,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "Am",
+      rows: [
+        { section: "Intro", original: "Dm - Gm - C - F / Bb - Gm - A7 - Dm", easy: "Am - Dm - G - C / F - Dm - E7 - Am", pentatonic: "Dm | Pos 1 (Easy: Am)" },
+        { section: "Verse", original: "Dm - C - Bb - A7 / Dm - Gm - A7 - Dm", easy: "Am - G - F - E7 / Am - Dm - E7 - Am", pentatonic: "Dm | Pos 4, 5 (Easy: Am)" },
+        { section: "Chorus", original: "Gm - C - F - Dm / Gm - A7 - Dm x2", easy: "Dm - G - C - Am / Dm - E7 - Am x2", pentatonic: "Dm | Pos 2 (Easy: Am)" },
+        { section: "Outro", original: "Bb - A7 - Dm", easy: "F - E7 - Am", pentatonic: "Dm | Pos 1 (Easy: Am)" }
+      ]
+    },
+    {
+      id: "shmuel-nekudot",
+      category: "hebrew",
+      title: "שמואל - נקודות",
+      key: "G",
+      tuning: "Standard",
+      bpm: 86,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "G - D - Em - C x2", pentatonic: "G Maj (Em) | Pos 2" },
+        { section: "Verse", original: "G - D - Em - C x2", pentatonic: "G Maj (Em) | Pos 4" },
+        { section: "Pre-Chorus", original: "Am - Em - C - D", pentatonic: "Em | Pos 3, 4" },
+        { section: "Chorus", original: "G - D - Em - C x2", pentatonic: "G Maj (Em) | Pos 1, 2" },
+        { section: "Outro", original: "G - D - Em - C -> G", pentatonic: "G Maj (Em) | Pos 2" }
+      ]
+    },
+    {
+      id: "shmuel-ten-li-tefila",
+      category: "hebrew",
+      title: "שמואל - תן לי תפילה",
+      key: "G",
+      tuning: "Standard",
+      bpm: 78,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "Em - C - G - D x2", pentatonic: "Em | Pos 1" },
+        { section: "Verse", original: "G - D - Em - C x2", pentatonic: "G Maj (Em) | Pos 2" },
+        { section: "Chorus", original: "Em - C - G - D x2", pentatonic: "Em | Pos 1, 2" },
+        { section: "Bridge", original: "Am - Em - C - D", pentatonic: "Em | Pos 4" },
+        { section: "Outro", original: "Em - C - G - D -> G", pentatonic: "G Maj (Em) | Pos 2" }
+      ]
+    },
+    {
+      id: "shmuel-taatzru-et-haolam",
+      category: "hebrew",
+      title: "שמואל - תעצרו את העולם",
+      key: "E",
+      tuning: "Standard",
+      bpm: 95,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "G",
+      rows: [
+        { section: "Intro", original: "E - B - C#m - A x2", easy: "G - D - Em - C x2", pentatonic: "E Maj (C#m) | Pos 1 (Easy: G Maj)" },
+        { section: "Verse", original: "E - B - C#m - A x2", easy: "G - D - Em - C x2", pentatonic: "E Maj (C#m) | Pos 4 (Easy: G Maj)" },
+        { section: "Pre-Chorus", original: "F#m - C#m - A - B", easy: "Am - Em - C - D", pentatonic: "C#m | Pos 3 (Easy: Em)" },
+        { section: "Chorus", original: "E - B - C#m - A x2", easy: "G - D - Em - C x2", pentatonic: "E Maj (C#m) | Pos 1, 2 (Easy: G Maj)" },
+        { section: "Outro", original: "E - B - C#m - A -> E", easy: "G - D - Em - C -> G", pentatonic: "E Maj (C#m) | Pos 1 (Easy: G Maj)" }
+      ]
+    },
+
+    // --- ENGLISH SONGS (26) ---
+    {
+      id: "acdc-highway-to-hell",
+      category: "english",
+      title: "AC/DC - Highway to Hell",
+      key: "A",
+      tuning: "Standard",
+      bpm: 116,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "A - D/F# - G - D/F# - G - D/F# - G - D/F# - A", pentatonic: "Am | Pos 1" },
+        { section: "Verse", original: "A - D/F# - G - D/F# - G / D/F# - G - D/F# - A / A - D/F# - G - D/F# - G / D/F# - G - D/F# - E", pentatonic: "Am | Pos 1" },
+        { section: "Chorus", original: "A - D/A - G - D/F# x3 / A - D/A", pentatonic: "A Maj/Min Hybrid | Pos 1" },
+        { section: "Bridge", original: "D - Dsus4 - D - Dsus4 - D", pentatonic: "A Maj (F#m) | Pos 1" },
+        { section: "Solo", original: "A - D/A - G - D/F# x3 / A - D/A - G", pentatonic: "Am | Pos 1, 2" },
+        { section: "Outro", original: "A - D/A - G - D/F# x3 / A - D/A -> A", pentatonic: "Am | Pos 1" }
+      ]
+    },
+    {
+      id: "acdc-you-shook-me-all-night-long",
+      category: "english",
+      title: "AC/DC - You Shook Me All Night Long",
+      key: "G",
+      tuning: "Standard",
+      bpm: 127,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "G - C - G - D - G", pentatonic: "G Maj (Em) | Pos 2" },
+        { section: "Verse", original: "G - C - G - D x4", pentatonic: "G Maj/Min Hybrid | Pos 2" },
+        { section: "Chorus", original: "G - C - G - D x4", pentatonic: "G Maj (Em) | Pos 2" },
+        { section: "Solo", original: "C - G - D - G x2", pentatonic: "Gm + G Maj | Pos 1, 2" },
+        { section: "Outro", original: "G - C - G - D x4 -> G", pentatonic: "Gm | Pos 1 -> G Maj" }
+      ]
+    },
+    {
+      id: "aerosmith-crazy",
+      category: "english",
+      title: "Aerosmith - Crazy",
+      key: "A",
+      tuning: "Standard",
+      bpm: 55,
+      time: "6/8",
+      strum: "↓ ↓ ↑ ↓ ↑ (D D U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "A - F#m - D - E x2", pentatonic: "A Maj (F#m) | Pos 1" },
+        { section: "Verse", original: "A - F#m - D - Dm", pentatonic: "A Maj (F#m) | Pos 2 (F on Dm)" },
+        { section: "Pre-Chorus", original: "E - F#m - G - D - E", pentatonic: "A Maj (F#m) | Pos 2" },
+        { section: "Chorus", original: "A - F#m - D - Dm / A - F#m - D - E / A - F#m - D - Dm / Bm - E - C#m - F#m - E - D - Dm", pentatonic: "A Maj (F#m) | Pos 1, 2 (F on Dm)" },
+        { section: "Bridge", original: "F#m - E - D x2", pentatonic: "F#m | Pos 4" },
+        { section: "Outro", original: "A - F#m - D - E x2 -> A", pentatonic: "A Maj (F#m) | Pos 1, 2" }
+      ]
+    },
+    {
+      id: "bon-jovi-always",
+      category: "english",
+      title: "Bon Jovi - Always",
+      key: "E",
+      tuning: "Standard",
+      bpm: 68,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "G",
+      rows: [
+        { section: "Intro", original: "E - A - C#m - B - A", easy: "G - C - Em - D - C", pentatonic: "C#m | Pos 1 (Easy: Em)" },
+        { section: "Verse", original: "C#m - B - A - G#m - A - B", easy: "Em - D - C - Bm - C - D", pentatonic: "E Maj (C#m) | Pos 4 (Easy: G Maj)" },
+        { section: "Chorus", original: "E - B - F#m - C#m - B / E - B - A - C#m - B", easy: "G - D - Am - Em - D / G - D - C - Em - D", pentatonic: "E Maj (C#m) | Pos 1, 2 (Easy: G Maj)" },
+        { section: "Bridge", original: "D - G - A / B - A - B", easy: "F - Bb - C / D - C - D", pentatonic: "E Maj (C#m) | Pos 3 (Easy: G Maj)" },
+        { section: "Outro", original: "E - B - C#m - B - A x4", easy: "G - D - Em - D - C x4", pentatonic: "E Maj (C#m) | Pos 1 (Easy: G Maj)" }
+      ]
+    },
+    {
+      id: "bon-jovi-bed-of-roses",
+      category: "english",
+      title: "Bon Jovi - Bed of Roses",
+      key: "F",
+      tuning: "Standard",
+      bpm: 65,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "G",
+      rows: [
+        { section: "Intro", original: "Bb - F - Bb - F x2", easy: "C - G - C - G x2", pentatonic: "F Maj (Dm) | Pos 1 (Easy: G Maj)" },
+        { section: "Verse", original: "Bb - F - Bb - F x2 / Bb - C - F", easy: "C - G - C - G x2 / C - D - G", pentatonic: "F Maj (Dm) | Pos 4 (Easy: G Maj)" },
+        { section: "Chorus", original: "Dm - C - Bb - F x2 / Bb - F - Bb - F / Dm - C - Bb - F", easy: "Em - D - C - G x2 / C - G - C - G / Em - D - C - G", pentatonic: "F Maj (Dm) | Pos 2 (Easy: G Maj)" },
+        { section: "Outro", original: "Dm - C - Bb - F -> F", easy: "Em - D - C - G -> G", pentatonic: "F Maj (Dm) | Pos 1 (Easy: G Maj)" }
+      ]
+    },
+    {
+      id: "bon-jovi-its-my-life",
+      category: "english",
+      title: "Bon Jovi - It's My Life",
+      key: "Cm",
+      tuning: "Standard",
+      bpm: 120,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "Am",
+      rows: [
+        { section: "Intro", original: "Cm x4", easy: "Am x4", pentatonic: "Cm | Pos 1 (Easy: Am)" },
+        { section: "Verse", original: "Cm x4 / Cm - F", easy: "Am x4 / Am - D", pentatonic: "Cm | Pos 4 (Easy: Am)" },
+        { section: "Chorus", original: "Cm - Ab - Eb - Bb / Cm - Ab - Bb", easy: "Am - F - C - G / Am - F - G", pentatonic: "Cm | Pos 1, 2 (Easy: Am)" },
+        { section: "Bridge", original: "Ab - Bb x2 / Cm", easy: "F - G x2 / Am", pentatonic: "Cm | Pos 1 (Easy: Am)" },
+        { section: "Outro", original: "Cm - Ab - Eb - Bb / Cm - Ab - Bb -> Cm", easy: "Am - F - C - G / Am - F - G -> Am", pentatonic: "Cm | Pos 1 (Easy: Am)" }
+      ]
+    },
+    {
+      id: "bon-jovi-livin-on-a-prayer",
+      category: "english",
+      title: "Bon Jovi - Livin' on a Prayer",
+      key: "Em",
+      tuning: "Standard",
+      bpm: 123,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "Em - C - D - Em x2", pentatonic: "Em | Pos 1" },
+        { section: "Verse", original: "Em x4 / C - D - Em", pentatonic: "Em | Pos 1" },
+        { section: "Pre-Chorus", original: "C - D - Em x2 / C - D - Em - C - D", pentatonic: "Em | Pos 4" },
+        { section: "Chorus", original: "Em - C - D - G - C - D x2", pentatonic: "Em | Pos 1, 2" },
+        { section: "Bridge", original: "C - D - C - D / C - D - Em", pentatonic: "Em | Pos 1" },
+        { section: "Outro", original: "Gm - Eb - F - Bb - Eb - F x2 (Key Shift)", pentatonic: "Gm | Pos 1 (Key Shift +3)" }
+      ]
+    },
+    {
+      id: "bryan-adams-everything-i-do",
+      category: "english",
+      title: "Bryan Adams - Everything I Do (I Do It for You)",
+      key: "Db",
+      tuning: "Standard",
+      bpm: 66,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "C",
+      rows: [
+        { section: "Intro", original: "Db - Ab - Gb - Ab x2", easy: "C - G - F - G x2", pentatonic: "Db Maj (Bbm) | Pos 1 (Easy: C Maj)" },
+        { section: "Verse", original: "Db - Ab - Gb - Ab / Db - Ab - Gb - Db - Ab", easy: "C - G - F - G / C - G - F - C - G", pentatonic: "Db Maj (Bbm) | Pos 2 (Easy: C Maj)" },
+        { section: "Chorus", original: "Ebm - Db - Ebm / Db - Ebm / Db - Ab - Db", easy: "Dm - C - Dm / C - Dm / C - G - C", pentatonic: "Db Maj (Bbm) | Pos 1, 2 (Easy: C Maj)" },
+        { section: "Bridge", original: "B - E - B - Gb / Gb - Gbm - Db", easy: "Bb - Eb - Bb - F / F - Fm - C", pentatonic: "Db Maj (Bbm) | Pos 1 (Easy: C Maj)" },
+        { section: "Outro", original: "Gb - Ebm - Db -> Db", easy: "F - Dm - C -> C", pentatonic: "Db Maj (Bbm) | Pos 1 (Easy: C Maj)" }
+      ]
+    },
+    {
+      id: "bryan-adams-heaven",
+      category: "english",
+      title: "Bryan Adams - Heaven",
+      key: "C",
+      tuning: "Standard",
+      bpm: 70,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "C - Am - G - F x2", pentatonic: "C Maj (Am) | Pos 1" },
+        { section: "Verse", original: "C - Am - G / Dm - Am / Bb - G - C / F - G - Am - G", pentatonic: "C Maj (Am) | Pos 2" },
+        { section: "Chorus", original: "F - G - Am / C - F / F - G - Am - G", pentatonic: "C Maj (Am) | Pos 1, 2" },
+        { section: "Bridge", original: "Dm - F - Am - Bb - G / Dm - F - C - G", pentatonic: "Am | Pos 4" },
+        { section: "Outro", original: "C - Am - G - F -> C", pentatonic: "C Maj (Am) | Pos 2" }
+      ]
+    },
+    {
+      id: "bryan-adams-summer-of-69",
+      category: "english",
+      title: "Bryan Adams - Summer of '69",
+      key: "D",
+      tuning: "Standard",
+      bpm: 139,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "D - A x2", pentatonic: "D Maj (Bm) | Pos 1" },
+        { section: "Verse", original: "D - A x4", pentatonic: "D Maj (Bm) | Pos 2" },
+        { section: "Chorus", original: "Bm - A - D - G / Bm - A - D - A", pentatonic: "Bm | Pos 1" },
+        { section: "Bridge", original: "F - Bb - C - Bb x2 / F - Bb - C - A", pentatonic: "F Maj (Dm) | Pos 1 (Key Shift to F)" },
+        { section: "Outro", original: "D - A x4 -> D", pentatonic: "D Maj (Bm) | Pos 1" }
+      ]
+    },
+    {
+      id: "eagles-hotel-california",
+      category: "english",
+      title: "Eagles - Hotel California",
+      key: "Bm",
+      tuning: "Standard",
+      bpm: 73,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "Am",
+      rows: [
+        { section: "Intro", original: "Bm - F# - A - E / G - D - Em - F# x2", easy: "Am - E7 - G - D / F - C - Dm - E7 x2", pentatonic: "Bm | Pos 1 (Easy: Am)" },
+        { section: "Verse", original: "Bm - F# - A - E / G - D - Em - F# x2", easy: "Am - E7 - G - D / F - C - Dm - E7 x2", pentatonic: "Bm | Pos 4 (Easy: Am)" },
+        { section: "Chorus", original: "G - D - F# - Bm / G - D - Em - F#", easy: "F - C - E7 - Am / F - C - Dm - E7", pentatonic: "D Maj (Bm) | Pos 2 (Easy: C Maj)" },
+        { section: "Solo / Outro", original: "Bm - F# - A - E / G - D - Em - F# x4 -> Bm", easy: "Am - E7 - G - D / F - C - Dm - E7 x4 -> Am", pentatonic: "Bm | Pos 1-5 (Easy: Am)" }
+      ]
+    },
+    {
+      id: "guns-n-roses-dont-cry",
+      category: "english",
+      title: "Guns N' Roses - Don't Cry",
+      key: "Am (Shapes)",
+      tuning: "Eb Standard (1/2 Step Down)",
+      bpm: 63,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "alt",
+      altHeader: "Original (Eb Tuning - Shapes)",
+      stdHeader: "Standard Tuning (Key: Abm)",
+      rows: [
+        { section: "Intro", original: "Am - Dm - G - C - G/B x2", standard: "Abm - Dbm - Gb - B - Gb/Bb x2", pentatonic: "Am | Pos 1 (Std: Abm)" },
+        { section: "Verse", original: "Am - Dm - G - C - G/B x4", standard: "Abm - Dbm - Gb - B - Gb/Bb x4", pentatonic: "Am | Pos 4 (Std: Abm)" },
+        { section: "Chorus", original: "F - G - Am / F - G - C - G/B - Am / F - G - Am / F - G - C", standard: "E - Gb - Abm / E - Gb - B - Gb/Bb - Abm / E - Gb - Abm / E - Gb - B", pentatonic: "C Maj (Am) | Pos 2 (Std: B Maj)" },
+        { section: "Solo", original: "F - G - Am x3 / F - G - C", standard: "E - Gb - Abm x3 / E - Gb - B", pentatonic: "Am | Pos 1, 2 (Std: Abm)" },
+        { section: "Outro", original: "F - G - C - G/B - Am / F - G - A", standard: "E - Gb - B - Gb/Bb - Abm / E - Gb - Ab", pentatonic: "Am | Pos 1 (Std: Abm)" }
+      ]
+    },
+    {
+      id: "guns-n-roses-knockin-on-heavens-door",
+      category: "english",
+      title: "Guns N' Roses - Knockin' On Heaven's Door",
+      key: "G (Shapes)",
+      tuning: "Eb Standard (1/2 Step Down)",
+      bpm: 69,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "alt",
+      altHeader: "Original (Eb Tuning - Shapes)",
+      stdHeader: "Standard Tuning (Key: Gb)",
+      rows: [
+        { section: "Intro", original: "G - D - Am7 / G - D - C x2", standard: "Gb - Db - Abm7 / Gb - Db - B x2", pentatonic: "G Maj (Em) | Pos 2 (Std: Gb Maj)" },
+        { section: "Verse", original: "G - D - Am7 / G - D - C x2", standard: "Gb - Db - Abm7 / Gb - Db - B x2", pentatonic: "G Maj (Em) | Pos 5 (Std: Gb Maj)" },
+        { section: "Chorus", original: "G - D - Am7 / G - D - C x2", standard: "Gb - Db - Abm7 / Gb - Db - B x2", pentatonic: "G Maj (Em) | Pos 1 (Std: Gb Maj)" },
+        { section: "Solo", original: "G - D - Am7 / G - D - C x4", standard: "Gb - Db - Abm7 / Gb - Db - B x4", pentatonic: "G Maj + Em | Pos 1, 2 (Std: Ebm)" },
+        { section: "Outro", original: "G - D - C -> G", standard: "Gb - Db - B -> Gb", pentatonic: "G Maj (Em) | Pos 2 (Std: Gb Maj)" }
+      ]
+    },
+    {
+      id: "guns-n-roses-nightrain",
+      category: "english",
+      title: "Guns N' Roses - Nightrain",
+      key: "A (Shapes)",
+      tuning: "Eb Standard (1/2 Step Down)",
+      bpm: 147,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "alt",
+      altHeader: "Original (Eb Tuning - Shapes)",
+      stdHeader: "Standard Tuning (Key: Ab)",
+      rows: [
+        { section: "Intro / Riff", original: "A5 - G5 - D5 - A5 x4", standard: "Ab5 - Gb5 - Db5 - Ab5 x4", pentatonic: "Am | Pos 1 (Std: Abm)" },
+        { section: "Verse", original: "A5 - G5 - D5 - A5 x4", standard: "Ab5 - Gb5 - Db5 - Ab5 x4", pentatonic: "Am | Pos 1 (Std: Abm)" },
+        { section: "Chorus", original: "G - D - A x3 / G - D - E", standard: "Gb - Db - Ab x3 / Gb - Db - Eb", pentatonic: "A Maj/Min Hybrid | Pos 1 (Std: Ab)" },
+        { section: "Outro", original: "A5 - G5 - D5 - A5 x4 -> A5", standard: "Ab5 - Gb5 - Db5 - Ab5 x4 -> Ab5", pentatonic: "Am | Pos 1, 2 (Std: Abm)" }
+      ]
+    },
+    {
+      id: "guns-n-roses-paradise-city",
+      category: "english",
+      title: "Guns N' Roses - Paradise City",
+      key: "G (Shapes)",
+      tuning: "Eb Standard (1/2 Step Down)",
+      bpm: 100,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "alt",
+      altHeader: "Original (Eb Tuning - Shapes)",
+      stdHeader: "Standard Tuning (Key: Gb)",
+      rows: [
+        { section: "Intro", original: "G - C - F - C - G x2", standard: "Gb - B - E - B - Gb x2", pentatonic: "G Maj (Em) | Pos 2 (Std: Gb Maj)" },
+        { section: "Chorus", original: "G - C - F - C - G x2", standard: "Gb - B - E - B - Gb x2", pentatonic: "G Maj (Em) | Pos 2 (Std: Gb Maj)" },
+        { section: "Verse", original: "G5 - F5 - C5 - G5 x4", standard: "Gb5 - E5 - B5 - Gb5 x4", pentatonic: "Gm | Pos 1 (Std: F#m)" },
+        { section: "Pre-Chorus", original: "D5 - C5 - G5 x2", standard: "Db5 - B5 - Gb5 x2", pentatonic: "Gm | Pos 4 (Std: F#m)" },
+        { section: "Outro", original: "G5 - F5 - C5 - G5 x8 -> G5", standard: "Gb5 - E5 - B5 - Gb5 x8 -> Gb5", pentatonic: "Gm | Pos 1, 2 (Std: F#m)" }
+      ]
+    },
+    {
+      id: "guns-n-roses-sweet-child-o-mine",
+      category: "english",
+      title: "Guns N' Roses - Sweet Child O' Mine",
+      key: "D (Shapes)",
+      tuning: "Eb Standard (1/2 Step Down)",
+      bpm: 125,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "alt",
+      altHeader: "Original (Eb Tuning - Shapes)",
+      stdHeader: "Standard Tuning (Key: Db)",
+      rows: [
+        { section: "Intro", original: "D - C - G - D x2", standard: "Db - B - Gb - Db x2", pentatonic: "D Maj (Bm) | Pos 1 (Std: Db Maj)" },
+        { section: "Verse", original: "D - C - G - D x2", standard: "Db - B - Gb - Db x2", pentatonic: "D Maj (Bm) | Pos 2 (Std: Db Maj)" },
+        { section: "Chorus", original: "A - C - D x2", standard: "Ab - B - Db x2", pentatonic: "Dm | Pos 1 (Std: C#m)" },
+        { section: "Bridge / Solo", original: "Em - C - B7 - Am x4 / Em - G - A - C - D", standard: "Ebm - B - Bb7 - Abm x4 / Ebm - Gb - Ab - B - Db", pentatonic: "Em | Pos 1, 2 (Std: Ebm)" },
+        { section: "Outro", original: "Em - G - A - C - D x4 -> Em", standard: "Ebm - Gb - Ab - B - Db x4 -> Ebm", pentatonic: "Em | Pos 1, 2 (Std: Ebm)" }
+      ]
+    },
+    {
+      id: "guns-n-roses-welcome-to-the-jungle",
+      category: "english",
+      title: "Guns N' Roses - Welcome to the Jungle",
+      key: "Bm (Shapes)",
+      tuning: "Eb Standard (1/2 Step Down)",
+      bpm: 123,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "alt",
+      altHeader: "Original (Eb Tuning - Shapes)",
+      stdHeader: "Standard Tuning (Key: Bbm)",
+      rows: [
+        { section: "Intro / Verse", original: "B5 - A5 - E5 - B5 x4", standard: "Bb5 - Ab5 - Eb5 - Bb5 x4", pentatonic: "Bm | Pos 1 (Std: Bbm)" },
+        { section: "Chorus", original: "A5 - G5 - D5 - E5 x2", standard: "Ab5 - Gb5 - Db5 - Eb5 x2", pentatonic: "Bm | Pos 1, 2 (Std: Bbm)" },
+        { section: "Bridge", original: "C#5 - B5 - A5 - G#5", standard: "C5 - Bb5 - Ab5 - G5", pentatonic: "Bm | Pos 3 (Std: Bbm)" },
+        { section: "Outro", original: "B5 - A5 - E5 - B5 x4 -> B5", standard: "Bb5 - Ab5 - Eb5 - Bb5 x4 -> Bb5", pentatonic: "Bm | Pos 1 (Std: Bbm)" }
+      ]
+    },
+    {
+      id: "jimi-hendrix-hey-joe",
+      category: "english",
+      title: "Jimi Hendrix - Hey Joe",
+      key: "E",
+      tuning: "Standard",
+      bpm: 80,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "C - G - D - A - E x2", pentatonic: "Em | Pos 1 (E on A/E)" },
+        { section: "Verse", original: "C - G - D - A - E x2", pentatonic: "Em | Pos 1, 4 (Blues b5)" },
+        { section: "Chorus", original: "C - G - D - A - E x2", pentatonic: "E Maj (C#m) | Pos 1, 2" },
+        { section: "Solo", original: "C - G - D - A - E x4", pentatonic: "Em | Pos 1-5 (Hendrix)" },
+        { section: "Outro", original: "C - G - D - A - E x2 -> E", pentatonic: "Em | Pos 1 -> E" }
+      ]
+    },
+    {
+      id: "metallica-nothing-else-matters",
+      category: "english",
+      title: "Metallica - Nothing Else Matters",
+      key: "Em",
+      tuning: "Standard",
+      bpm: 69,
+      time: "6/8",
+      strum: "↓ ↓ ↑ ↓ ↑ (D D U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "Em - Am - C - D - Em x2", pentatonic: "Em | Pos 1" },
+        { section: "Verse", original: "Em - D - C x3 / G - B7 - Em", pentatonic: "Em | Pos 4" },
+        { section: "Chorus", original: "C - A - D x2 / Em - D - C / G - B7 - Em", pentatonic: "Em | Pos 2 (C# on A)" },
+        { section: "Bridge / Solo", original: "Em - D - C x4 / G - B7 - Em", pentatonic: "Em | Pos 1" },
+        { section: "Outro", original: "Em - Am - C - D - Em x2 -> Em", pentatonic: "Em | Pos 1" }
+      ]
+    },
+    {
+      id: "michael-bolton-when-a-man-loves-a-woman",
+      category: "english",
+      title: "Michael Bolton - When a Man Loves a Woman",
+      key: "C",
+      tuning: "Standard",
+      bpm: 66,
+      time: "6/8",
+      strum: "↓ ↓ ↑ ↓ ↑ (D D U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "C - G/B - Am - Am/G - F - G - C", pentatonic: "C Maj (Am) | Pos 2" },
+        { section: "Verse", original: "C - G/B - Am - Am/G / F - G - C - G", pentatonic: "C Maj (Am) | Pos 1" },
+        { section: "Chorus", original: "C - G - Am - Em / F - C - D7 - G", pentatonic: "C Maj + Am | Pos 1, 2" },
+        { section: "Outro", original: "C - G/B - Am - F - G - C", pentatonic: "C Maj (Am) | Pos 2" }
+      ]
+    },
+    {
+      id: "spin-doctors-two-princes",
+      category: "english",
+      title: "Spin Doctors - Two Princes",
+      key: "D",
+      tuning: "Standard",
+      bpm: 104,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro / Verse", original: "D - Bm - A - G x4", pentatonic: "D Maj (Bm) | Pos 1" },
+        { section: "Pre-Chorus", original: "G - D - G - A", pentatonic: "Bm | Pos 4" },
+        { section: "Chorus", original: "D - Bm - A - G x4", pentatonic: "D Maj (Bm) | Pos 2" },
+        { section: "Outro", original: "D - Bm - A - G x4 -> D", pentatonic: "D Maj (Bm) | Pos 1, 2" }
+      ]
+    },
+    {
+      id: "the-beatles-let-it-be",
+      category: "english",
+      title: "The Beatles - Let It Be",
+      key: "C",
+      tuning: "Standard",
+      bpm: 76,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "C - G - Am - F / C - G - F - C", pentatonic: "C Maj (Am) | Pos 2" },
+        { section: "Verse", original: "C - G - Am - F / C - G - F - C x2", pentatonic: "C Maj (Am) | Pos 1" },
+        { section: "Chorus", original: "Am - G - F - C / C - G - F - C", pentatonic: "C Maj (Am) | Pos 2" },
+        { section: "Outro", original: "F - Em - Dm - C / C - G - F - C", pentatonic: "C Maj (Am) | Pos 2" }
+      ]
+    },
+    {
+      id: "westlife-flying-without-wings",
+      category: "english",
+      title: "Westlife - Flying Without Wings",
+      key: "Bb",
+      tuning: "Standard",
+      bpm: 74,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "C",
+      rows: [
+        { section: "Intro", original: "Bb - F - Gm - Eb x2", easy: "C - G - Am - F x2", pentatonic: "Bb Maj (Gm) | Pos 1 (Easy: C Maj)" },
+        { section: "Verse", original: "Bb - F - Gm - Eb / Cm - F - Bb", easy: "C - G - Am - F / Dm - G - C", pentatonic: "Bb Maj (Gm) | Pos 2 (Easy: C Maj)" },
+        { section: "Chorus", original: "Bb - F - Gm - Eb / Bb - F - Bb x2", easy: "C - G - Am - F / C - G - C x2", pentatonic: "Bb Maj (Gm) | Pos 1, 2 (Easy: C Maj)" },
+        { section: "Outro", original: "Bb - F - Gm - Eb -> Bb", easy: "C - G - Am - F -> C", pentatonic: "Bb Maj (Gm) | Pos 2 (Easy: C Maj)" }
+      ]
+    },
+    {
+      id: "westlife-my-love",
+      category: "english",
+      title: "Westlife - My Love",
+      key: "C",
+      tuning: "Standard",
+      bpm: 72,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "C - G - Am - F x2", pentatonic: "C Maj (Am) | Pos 2" },
+        { section: "Verse", original: "C - G - Am - Em / F - C - Dm - G", pentatonic: "C Maj (Am) | Pos 1" },
+        { section: "Chorus", original: "C - G - Am - F / C - G - C x2", pentatonic: "C Maj (Am) | Pos 2" },
+        { section: "Outro", original: "D - A - Bm - G -> D (Key Shift)", pentatonic: "D Maj (Bm) | Pos 2 (Key Shift +2)" }
+      ]
+    },
+    {
+      id: "westlife-swear-it-again",
+      category: "english",
+      title: "Westlife - Swear It Again",
+      key: "G",
+      tuning: "Standard",
+      bpm: 82,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "open",
+      rows: [
+        { section: "Intro", original: "G - D - Em - C x2", pentatonic: "G Maj (Em) | Pos 2" },
+        { section: "Verse", original: "G - D - Em - Bm / C - G - Am - D", pentatonic: "G Maj (Em) | Pos 4" },
+        { section: "Chorus", original: "G - D - Em - C / G - D - G x2", pentatonic: "G Maj (Em) | Pos 1" },
+        { section: "Outro", original: "C - D - G", pentatonic: "G Maj (Em) | Pos 2" }
+      ]
+    },
+    {
+      id: "westlife-you-raise-me-up",
+      category: "english",
+      title: "Westlife - You Raise Me Up",
+      key: "Eb",
+      tuning: "Standard",
+      bpm: 65,
+      time: "4/4",
+      strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+      layout: "easy",
+      easyKey: "C",
+      rows: [
+        { section: "Intro", original: "Eb - Ab - Eb - Bb x2", easy: "C - F - C - G x2", pentatonic: "Eb Maj (Cm) | Pos 1 (Easy: C Maj)" },
+        { section: "Verse", original: "Eb - Ab - Eb - Bb / Cm - Ab - Eb - Bb", easy: "C - F - C - G / Am - F - C - G", pentatonic: "Eb Maj (Cm) | Pos 2 (Easy: C Maj)" },
+        { section: "Chorus", original: "Cm - Ab - Eb - Bb / Cm - Ab - Eb - Bb - Eb", easy: "Am - F - C - G / Am - F - C - G - C", pentatonic: "Eb Maj (Cm) | Pos 1, 2 (Easy: C Maj)" },
+        { section: "Outro", original: "F - Bb - F - C -> F (Key Shift)", easy: "D - G - D - A -> D (Key Shift)", pentatonic: "F Maj (Dm) | Pos 1 (Easy: D Maj)" }
+      ]
+    }
+  ];
+
+  const toSong = (s) => {
+    const i = s.title.indexOf(" - ");
+    return Object.assign({}, s, { artist: i > 0 ? s.title.slice(0, i) : "", name: i > 0 ? s.title.slice(i + 3) : s.title });
+  };
+  const SONGS = RAW_SONGS.map(toSong);
+
+  /** Adds a user song, keeping its language group alphabetical by title. */
+  function insertSong(raw) {
+    const song = Object.assign(toSong(raw), { custom: true });
+    const cmp = new Intl.Collator(song.category === "hebrew" ? "he" : "en", { sensitivity: "base" });
+    let at = -1;
+    for (let i = SONGS.length - 1; i >= 0; i--) {
+      if (SONGS[i].category === song.category && cmp.compare(SONGS[i].title, song.title) <= 0) { at = i + 1; break; }
+    }
+    if (at < 0) { at = SONGS.findIndex((s) => s.category === song.category); if (at < 0) at = SONGS.length; }
+    SONGS.splice(at, 0, song);
+    return song;
+  }
+  function removeSong(id) {
+    const i = SONGS.findIndex((s) => s.id === id && s.custom);
+    if (i < 0) return false;
+    SONGS.splice(i, 1);
+    return true;
+  }
+  const getCustom = () => SONGS.filter((s) => s.custom);
+
+  const APPENDIX_PROMPT = `Act as a professional musician and arranger. Create a print-ready black-and-white Word document (.docx) titled "Songbook - Aviv Malihi" following this exact specification:
+
+1. Document Structure & Navigation (Strictly Left-to-Right / English UI):
+* Page 1 (Cover Page): Built-in Word cover style with left accent bar: Title "SONGBOOK", Author "AVIV MALIHI", Subtitle "GUITAR CHORD ARCHIVE | CHORDS, KEYS, TUNINGS & STRUMMING PATTERNS". No header/footer on Page 1.
+* Page 2 (Table of Contents): Dedicated page containing Word's native automatic TOC field (TOC \\o "1-2" \\h \\z \\u) with updateFields enabled on open.
+* Headers & Footers (Pages 2+): Left-aligned header "Songbook - Aviv Malihi" with subtle bottom border; centered footer with native Word page numbering "Page X of Y".
+* Section 1 (Heading 1): "1. Hebrew Songs" -> All Hebrew songs sorted alphabetically by Artist Name, numbered hierarchically as Heading 2 ("1.1 Artist - Song"). Flow continuously without forced page breaks between songs, keeping each song block intact across page splits.
+* Page Break after Hebrew Songs.
+* Section 2 (Heading 1): "2. English Songs" -> All English songs sorted alphabetically by Artist Name, numbered hierarchically as Heading 2 ("2.1 Artist - Song"). Flow continuously.
+* Page Break after English Songs.
+* Section 3 (Heading 1): "3. Appendix" -> Subheading (Heading 2) "3.1 Master Prompt" containing this exact prompt inside a bordered box.
+
+2. Typography & Styling (High-Contrast Black & White Print):
+* Fonts: "Consolas" for all English text, metadata, and chords; "Arial" for Hebrew song/artist titles.
+* Metadata Line (directly below song heading):
+  Key: [Key] | Tuning: [Standard or Alternate Tuning] | BPM: [Number] | Time: [e.g., 4/4] | Strum: [Arrows ↓ ↑] ([Letters D U])
+
+3. Chord Progression Table (No Lyrics):
+* Standard Tuning Songs with Barre Chords: 3-column table with comfortable padding and alternating light gray row shading (#EFEFEF):
+  - Column 1: Section (Intro, Verse, Pre-Chorus, Chorus, Bridge, Outro)
+  - Column 2: Original (Key: [Key])
+  - Column 3: Easy Version (Key: [Easy Key]) -> Transposed to open chords, no barre chords, no capo.
+* Standard Tuning Songs Already in Open/Easy Chords: 2-column table (Section | Chords (Key: [Key])).
+* Alternate Tuning Songs (e.g., Eb Standard / Half-Step Down):
+  - Column 1: Section
+  - Column 2: Original ([Tuning] - Shapes) -> Original chord shapes played in that alternate tuning first.
+  - Column 3: Standard Tuning (Key: [Concert Key]) -> Transposed chords for Standard E tuning.
+* Chord Formatting: Left-to-right separated by hyphens (e.g., C7 - Ab - Db - Fm), consecutive repeats marked with x2 / x4, final single chord marked with -> Fm.
+
+Songs to include / add:
+[Attach existing .docx file and list new songs here]* Pentatonic Column & Table Layout: Keep Column 1 (Section) sized tightly to fit its text so maximum horizontal space is given to the chord and improvisation columns. Add a final 'Pentatonic' column showing the single anchor scale (Minor or Major with relative minor in parentheses) and CAGED box positions per section.`;
+
+  function getAllSongs() {
+    return SONGS.slice();
+  }
+
+  function getByCategory(category) {
+    return SONGS.filter((song) => song.category === category);
+  }
+
+  function getById(id) {
+    return SONGS.find((song) => song.id === id) || null;
+  }
+
+  function getCounts() {
+    return {
+      hebrew: SONGS.filter((s) => s.category === "hebrew").length,
+      english: SONGS.filter((s) => s.category === "english").length,
+      appendix: 1
+    };
+  }
+
+  function getAppendixPrompt() {
+    return APPENDIX_PROMPT;
+  }
+
+  return {
+    getAllSongs,
+    getByCategory,
+    getById,
+    getCounts,
+    getAppendixPrompt,
+    insertSong,
+    removeSong,
+    getCustom
+  };
+})();
+
+/* ============================================================================
+   2. MUSIC THEORY & STRUMMING ENGINE (MusicTheoryEngine)
+      Handles chromatic transposition while preserving chord qualities (m, 7,
+      maj7, sus4, 5, etc.), slash bass notes, repeat markers (x2, x4), and
+      arrow endings (-> Chord), plus strumming pattern parsing.
+   ============================================================================ */
+const MusicTheoryEngine = (() => {
+  const SHARP_NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  const FLAT_NOTES  = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+  const NOTE_TO_SEMITONE = {
+    "C": 0, "B#": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "Fb": 4,
+    "F": 5, "E#": 5, "F#": 6, "Gb": 6, "G": 7, "G#": 8, "Ab": 8, "A": 9, "A#": 10, "Bb": 10, "B": 11, "Cb": 11
+  };
+  // Target keys conventionally spelled with flats (major / minor), as pitch classes
+  const FLAT_MAJOR = [1, 3, 5, 6, 8, 10];
+  const FLAT_MINOR = [0, 2, 3, 5, 7, 10];
+  const mod12 = (n) => ((n % 12) + 12) % 12;
+  const NOTE_IN_TEXT = /(^|[\s(|>,/])([A-G][#b]?)(?=m?(?:\/|[\s),|:]|$))/g;
+
+  function parseKey(key) {
+    const m = String(key || "").match(/^([A-G][#b]?)(m?)(?![a-z])/);
+    if (!m || NOTE_TO_SEMITONE[m[1]] === undefined) return null;
+    return { semi: NOTE_TO_SEMITONE[m[1]], minor: m[2] === "m" };
+  }
+
+  /** Decide sharp/flat spelling from the key the music lands in after transposing. */
+  function preferFlats(key, semitones = 0) {
+    const k = parseKey(key);
+    if (!k) return false;
+    return (k.minor ? FLAT_MINOR : FLAT_MAJOR).includes(mod12(k.semi + semitones));
+  }
+
+  function transposeRoot(root, semitones, flats) {
+    const base = NOTE_TO_SEMITONE[root];
+    if (base === undefined) return root;
+    return (flats ? FLAT_NOTES : SHARP_NOTES)[mod12(base + semitones)];
+  }
+
+  function transposeSingleChord(token, semitones, flats) {
+    if (!semitones) return token;
+    const m = token.match(/^([A-G][b#]?)([^/]*)(?:\/([A-G][b#]?))?$/);
+    if (!m) return token;
+    return transposeRoot(m[1], semitones, flats) + m[2] + (m[3] ? "/" + transposeRoot(m[3], semitones, flats) : "");
+  }
+
+  function transposeKeyLabel(key, semitones) {
+    if (!semitones || !key) return key;
+    const flats = preferFlats(key, semitones);
+    return key.replace(/^([A-G][#b]?)/, (n) => transposeRoot(n, semitones, flats));
+  }
+
+  /** Transposes only the "Key: X" part of a column header (tuning labels stay untouched). */
+  function transposeHeaderKey(header, semitones) {
+    return semitones ? String(header).replace(/(Key:\s*)([A-G][#b]?m?)/, (_, p, k) => p + transposeKeyLabel(k, semitones)) : header;
+  }
+
+  function transposeProgression(line, semitones, flats = false) {
+    if (!semitones || !line) return line;
+    return line.split(/(\s+)/).map((part) => {
+      if (!part || /^\s+$/.test(part) || ["-", "/", "->"].includes(part) || /^x\d+$/i.test(part)) return part;
+      if (/^[([].*[\])]$/.test(part)) return part;
+      return transposeSingleChord(part, semitones, flats);
+    }).join("");
+  }
+
+  /** Free-text scale notes, e.g. "Fm | Pos 1 (Easy: Am)". Easy part is playable-shape text and never moves. */
+  function transposeScaleText(text, semitones, flats, stdFlats = flats) {
+    if (!semitones || !text) return text;
+    return text.split(/(\((?:Easy|Std):[^)]*\))/).map((part, i) => {
+      if (i % 2 === 1) {
+        if (part.startsWith("(Easy:")) return part;
+        return part.replace(NOTE_IN_TEXT, (_, pre, n) => pre + transposeRoot(n, semitones, stdFlats));
+      }
+      return part.replace(NOTE_IN_TEXT, (_, pre, n) => pre + transposeRoot(n, semitones, flats));
+    }).join("");
+  }
+
+  function parseStrumPattern(strumRaw) {
+    const paren = String(strumRaw || "").match(/\(([DU\s]+)\)/i);
+    const letters = paren
+      ? paren[1].trim().split(/\s+/).map((c) => c.toUpperCase())
+      : (String(strumRaw || "").match(/[↓↑]/g) || []).map((a) => (a === "↑" ? "U" : "D"));
+    return letters.map((l) => ({ dir: l === "U" ? "up" : "down", arrow: l === "U" ? "↑" : "↓", letter: l }));
+  }
+
+  return { preferFlats, transposeProgression, transposeKeyLabel, transposeHeaderKey, transposeScaleText, parseStrumPattern };
+})();
+
+const SongAI = (() => {
+  const DEFAULT_MODEL = "gemini-3.5-flash";
+  const DEFAULT_STRUM = "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)";
+  const KEY_RE = /^[A-G][#b]?m?( \(Shapes\))?$/;
+  const CHORD_RE = /^[A-G][#b]?[A-Za-z0-9+#()°ø]*(\/[A-G][#b]?)?$/;
+  const clean = (v, max) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
+
+  function userPrompt({ artist, name, category, notes }) {
+    return `Add one song to the songbook using all the rules above. Do NOT create a Word document. Reply with ONLY one JSON object (no markdown, no commentary) shaped like this:
+{
+  "key": "Fm",
+  "tuning": "Standard",
+  "bpm": 130,
+  "time": "4/4",
+  "strum": "${DEFAULT_STRUM}",
+  "layout": "easy",
+  "easyKey": "Am",
+  "altHeader": "",
+  "stdHeader": "",
+  "rows": [
+    { "section": "Intro", "original": "C7 - Ab - Db - Fm x2", "easy": "E7 - C - F - Am x2", "standard": "", "pentatonic": "Fm | Pos 1, 4 (Easy: Am)" }
+  ]
+}
+Field rules:
+- layout "easy": barre-chord song. Fill "easyKey" and every row's "easy". Leave "altHeader", "stdHeader" and "standard" empty.
+- layout "open": already open chords. Leave "easyKey", "altHeader", "stdHeader", "easy", "standard" empty.
+- layout "alt": alternate tuning. The "key" ends with " (Shapes)" (for example "Am (Shapes)"). Fill "altHeader" (for example "Original (Eb Tuning - Shapes)"), "stdHeader" (for example "Standard Tuning (Key: Abm)") and every row's "standard".
+- Keys look like Am, F#, Bb. Chords only, never lyrics. Join chords with " - ", repeats as x2 or x4, a final single chord as "-> Am".
+- Use sections such as Intro, Verse, Pre-Chorus, Chorus, Bridge, Outro. Keep the pentatonic text in the style of the example.
+- If you are unsure of the exact recording, give the most commonly played version.
+
+Song: ${name}
+Artist: ${artist || "(unknown)"}
+Language: ${category === "hebrew" ? "Hebrew" : "English"}${notes ? `\nExtra notes from the user: ${notes}` : ""}`;
+  }
+
+  function badTokens(line) {
+    return line.split(/\s+/).filter((t) => t && !(["-", "/", "->"].includes(t) || /^x\d+$/i.test(t) || CHORD_RE.test(t) || /^\(.*\)$/.test(t) || t === "(Key" || t === "Shift)"));
+  }
+
+  function makeId(title) {
+    const slug = title.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
+    const base = "my-" + (slug || Date.now().toString(36));
+    let id = base, n = 2;
+    while (SongbookStore.getById(id)) id = `${base}-${n++}`;
+    return id;
+  }
+
+  /** Throws Error(userMessage) for unusable data; returns { song, warnings } otherwise. */
+  function validate(raw, ctx) {
+    const warnings = [];
+    const fail = (m) => { throw new Error(m); };
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) fail("The AI reply was not a song object.");
+    const category = ctx.category === "hebrew" || ctx.category === "english" ? ctx.category : fail("Pick Hebrew or English.");
+    const artist = clean(ctx.artist, 80), name = clean(ctx.name, 100);
+    if (!name) fail("Song name is required.");
+    const title = artist ? `${artist} - ${name}` : name;
+    const key = clean(raw.key, 20);
+    if (!KEY_RE.test(key)) fail(`The key “${key || "empty"}” isn't valid. Expected something like Am, F# or Bb.`);
+    const bpm = Math.round(Number(raw.bpm));
+    if (!(bpm >= 30 && bpm <= 260)) fail("The tempo (BPM) is missing or out of range.");
+    const time = clean(raw.time, 6);
+    if (!/^\d{1,2}\/\d{1,2}$/.test(time)) fail("The time signature is invalid.");
+    const layout = ["easy", "open", "alt"].includes(raw.layout) ? raw.layout : fail("The chart layout is invalid.");
+    let strum = clean(raw.strum, 60);
+    const n = MusicTheoryEngine.parseStrumPattern(strum).length;
+    if (!/\([DU\s]+\)/i.test(strum) || n < 2 || n > 16) { if (strum) warnings.push("The strumming pattern was unclear, so the default was used."); strum = DEFAULT_STRUM; }
+    const song = { id: ctx.id || makeId(title), category, title, key, tuning: clean(raw.tuning, 60) || "Standard", bpm, time, strum, layout, custom: true, rows: [] };
+    if (layout === "easy") {
+      song.easyKey = clean(raw.easyKey, 20);
+      if (!KEY_RE.test(song.easyKey)) fail("The easy-version key is missing.");
+    }
+    if (layout === "alt") {
+      song.altHeader = clean(raw.altHeader, 80); song.stdHeader = clean(raw.stdHeader, 80);
+      if (!song.altHeader || !/Key:\s*[A-G]/.test(song.stdHeader)) fail("The alternate-tuning column headers are incomplete.");
+    }
+    if (!Array.isArray(raw.rows) || !raw.rows.length || raw.rows.length > 16) fail("The chord table has no usable rows.");
+    const need = layout === "easy" ? "easy" : layout === "alt" ? "standard" : null;
+    raw.rows.forEach((r, i) => {
+      r = r || {};
+      const row = { section: clean(r.section, 40), original: clean(r.original, 200), pentatonic: clean(r.pentatonic, 120) || "—" };
+      if (!row.section || !row.original) fail(`Row ${i + 1} is missing a section name or chords.`);
+      if (need) { row[need] = clean(r[need], 200); if (!row[need]) fail(`Row ${i + 1} is missing its ${need} chords.`); }
+      [row.original, need && row[need]].filter(Boolean).forEach((line) => {
+        const bad = badTokens(line);
+        if (bad.length) warnings.push(`${row.section}: check “${bad.slice(0, 3).join(" ")}”`);
+      });
+      song.rows.push(row);
+    });
+    return { song, warnings: warnings.slice(0, 6) };
+  }
+
+  function httpMessage(status, data) {
+    const detail = data && data.error && data.error.message ? String(data.error.message).slice(0, 160) : "";
+    if (status === 400 && /api key/i.test(detail)) return "Google rejected the API key. Check it in Google AI Studio.";
+    if (status === 400) return `Google rejected the request. ${detail}`;
+    if (status === 401 || status === 403) return "This API key isn't allowed to use that model. Check the key's permissions.";
+    if (status === 404) return "That model name wasn't found. Change the model in Gemini settings.";
+    if (status === 429) return "Gemini's rate or quota limit was reached. Wait a minute and try again.";
+    return `Gemini returned an error (${status}). ${detail}`;
+  }
+
+  function parseJson(text) {
+    const t = String(text || "").replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
+    try { return JSON.parse(t); } catch (e) { /* try to find the object */ }
+    const a = t.indexOf("{"), b = t.lastIndexOf("}");
+    if (a >= 0 && b > a) { try { return JSON.parse(t.slice(a, b + 1)); } catch (e) { /* fall through */ } }
+    throw new Error("The AI reply wasn't valid chord data.");
+  }
+
+  const abortErr = () => { const e = new Error("Aborted"); e.name = "AbortError"; return e; };
+  const loadScript = (src) => new Promise((ok, no) => {
+    if (window.puter) return ok();
+    const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = () => no(new Error("blocked")); document.head.appendChild(el);
+  });
+  function withTimeout(outer, ms) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), ms), on = () => c.abort();
+    if (outer) outer.addEventListener("abort", on);
+    return { signal: c.signal, done() { clearTimeout(t); if (outer) outer.removeEventListener("abort", on); } };
+  }
+  async function postJson(url, headers, body, signal) {
+    const res = await fetch(url, { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, headers), body: JSON.stringify(body), signal });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(httpMessage(res.status, data));
+    return data;
+  }
+
+  /* Tried in order. The person never sees which one answered: the first reply that
+     passes validate() wins, and a failing engine silently hands over to the next. */
+  const PROVIDERS = [
+    { id: "gemini", usable: (c) => Boolean(c.apiKey), async run(c, p, signal) {
+      const d = await postJson(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(c.model || DEFAULT_MODEL)}:generateContent`, { "x-goog-api-key": c.apiKey },
+        { systemInstruction: { parts: [{ text: p.system }] }, contents: [{ role: "user", parts: [{ text: p.user }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.2, maxOutputTokens: 8192 } }, signal);
+      if (d.promptFeedback && d.promptFeedback.blockReason) throw new Error("declined");
+      return ((((d.candidates || [])[0] || {}).content || {}).parts || []).map((x) => x.text || "").join("");
+    } },
+    { id: "pollinations", async run(c, p, signal) {
+      const d = await postJson("https://text.pollinations.ai/openai", {}, { model: "openai", jsonMode: true, private: true,
+        messages: [{ role: "system", content: p.system }, { role: "user", content: p.user }] }, signal);
+      return (((d.choices || [])[0] || {}).message || {}).content || "";
+    } },
+    { id: "puter", async run(c, p, signal) {
+      await loadScript("https://js.puter.com/v2/");
+      const stop = new Promise((_, no) => signal.addEventListener("abort", () => no(abortErr())));
+      const r = await Promise.race([window.puter.ai.chat(p.system + "\n\n" + p.user, { model: "gpt-4.1-nano" }), stop]);
+      const m = r && r.message ? r.message.content : r;
+      return typeof m === "string" ? m : Array.isArray(m) ? m.map((x) => x.text || "").join("") : "";
+    } }
+  ];
+
+  /** Resolves to { song, warnings }. Throws AbortError on cancel, or Error(userMessage) when every engine failed. */
+  async function generate(ctx) {
+    const p = { system: SongbookStore.getAppendixPrompt(), user: userPrompt(ctx) };
+    for (const prov of PROVIDERS) {
+      if (prov.usable && !prov.usable(ctx)) continue;
+      if (ctx.signal && ctx.signal.aborted) throw abortErr();
+      const t = withTimeout(ctx.signal, 45000);
+      try { return validate(parseJson(await prov.run(ctx, p, t.signal)), ctx); }
+      catch (e) { if (ctx.signal && ctx.signal.aborted) throw abortErr(); console.warn(`AI engine ${prov.id} failed:`, e.message); }
+      finally { t.done(); }
+    }
+    throw new Error("The free AI services didn't give a usable chart this time. Try again in a minute, or use the AI chat option below.");
+  }
+  const manualPrompt = (ctx) => SongbookStore.getAppendixPrompt() + "\n\n---\n\n" + userPrompt(ctx);
+  const fromReply = (text, ctx) => validate(parseJson(text), ctx);
+
+  return { DEFAULT_MODEL, validate, generate, manualPrompt, fromReply };
+})();
+
+const SongbookController = (() => {
+  const TABS = ["hebrew", "english", "appendix"];
+  const LS_SEMI = "songbook.transpose.v1";
+  const LS_THEME = "songbook.theme.v1", LS_EASY = "songbook.easy.v1", LS_SOUND = "songbook.sound.v1";
+  const state = { activeTab: "hebrew", selectedSongId: null, searchQuery: "", semitonesBySong: {}, activeBeatIndex: -1, beatTimer: null, easyOn: false, soundOn: true, drawerReturnFocus: null };
+  const $ = (id) => document.getElementById(id);
+  const dom = {
+    searchInput: $("searchInput"), sidebarTools: $("sidebarTools"), closeDrawerBtn: $("closeDrawerBtn"), allSongsBtn: $("allSongsBtn"), printBtn: $("printBtn"), printAllBtn: $("printAllBtn"),
+    themeBtn: $("themeBtn"), mobileMenuBtn: $("mobileMenuBtn"), sidebar: $("sidebar"), sidebarBackdrop: $("sidebarBackdrop"),
+    sidebarList: $("sidebarList"), sidebarScroll: $("sidebarScroll"), sidebarSectionLabel: $("sidebarSectionLabel"),
+    sidebarFilteredCount: $("sidebarFilteredCount"), stageInner: $("stageInner"), live: $("liveRegion"), printAll: $("printAll"),
+    tabButtons: Array.from(document.querySelectorAll(".tab-btn"))
+  };
+  const mobileMQ = window.matchMedia("(max-width: 900px)");
+
+  /* ---------- storage (may be unavailable: always guarded) ---------- */
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  };
+  function loadSemitones() {
+    try {
+      const raw = JSON.parse(store.get(LS_SEMI) || "{}");
+      Object.keys(raw).forEach((id) => {
+        const n = Number(raw[id]);
+        if (SongbookStore.getById(id) && Number.isInteger(n) && n >= -6 && n <= 6 && n !== 0) state.semitonesBySong[id] = n;
+      });
+    } catch (e) { /* corrupt value: start clean */ }
+  }
+  const saveSemitones = () => store.set(LS_SEMI, JSON.stringify(state.semitonesBySong));
+
+  /* ---------- helpers ---------- */
+  const escapeHtml = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  const langAttr = (song) => (song.category === "hebrew" ? 'lang="he" dir="auto"' : 'lang="en"');
+  const hebrewClass = (song) => (song.category === "hebrew" ? "hebrew-text" : "");
+  const announce = (msg) => { dom.live.textContent = ""; setTimeout(() => { dom.live.textContent = msg; }, 30); };
+  const semitoneText = (n) => (n === 0 ? "Original key" : `${n > 0 ? "+" : ""}${n} semitone${Math.abs(n) === 1 ? "" : "s"}`);
+
+  const norm = (s) => String(s ?? "").normalize("NFKD").replace(/[\u0591-\u05C7\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/['’`\u05F3\u05F4"]/g, "").replace(/[^\p{L}\p{N}#]+/gu, " ").trim();
+  const hayCache = new Map();
+  function haystack(song) {
+    if (!hayCache.has(song.id)) hayCache.set(song.id, norm([song.title, song.key, song.tuning, song.bpm, song.time, song.easyKey || ""].join(" ")));
+    return hayCache.get(song.id);
+  }
+  function filterTab(tab) {
+    if (tab === "appendix") return [];
+    const terms = norm(state.searchQuery).split(" ").filter(Boolean);
+    return SongbookStore.getByCategory(tab).filter((song) => {
+      const h = haystack(song), flat = h.replace(/ /g, "");
+      return terms.every((t) => h.includes(t) || flat.includes(t));
+    });
+  }
+
+  /* ---------- pulse (visual strum metronome) ---------- */
+  /* Look-ahead scheduler: audio is timed on the audio clock (no drift, no jitter);
+     the highlight is synced to it. Works silently if Web Audio is unavailable. */
+  const Pulse = (() => {
+    let ctx = null, iv = null, next = 0, n = 0, cfg = null; const ui = new Set();
+    const now = () => (ctx ? ctx.currentTime : performance.now() / 1000);
+    function click(t, step, accent) {
+      if (!ctx || !cfg.sound) return;
+      const o = ctx.createOscillator(), g = ctx.createGain(), up = step.dir === "up";
+      o.type = "triangle"; o.frequency.value = accent ? 1568 : up ? 1175 : 880;
+      const v = accent ? 0.7 : up ? 0.25 : 0.5;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.09);
+    }
+    function pump() {
+      while (next < now() + 0.12) {
+        const idx = n % cfg.steps.length, at = next;
+        click(at, cfg.steps[idx], idx === 0);
+        const id = setTimeout(() => { ui.delete(id); cfg.onStep(idx); }, Math.max(0, (at - now()) * 1000)); ui.add(id);
+        next += cfg.stepSec; n++;
+      }
+    }
+    return {
+      start(c) {
+        this.stop();
+        cfg = Object.assign({ stepSec: Math.max(0.09, 30 / (c.bpm || 90)) }, c);
+        try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); } catch (e) { ctx = null; }
+        n = 0; next = now() + 0.05; pump(); iv = setInterval(pump, 25);
+      },
+      stop() { clearInterval(iv); iv = null; ui.forEach(clearTimeout); ui.clear(); },
+      setSound(on) { if (cfg) cfg.sound = on; }
+    };
+  })();
+  function stopBeatStepper() { Pulse.stop(); state.beatTimer = null; state.activeBeatIndex = -1; }
+  function toggleBeatStepper(song) {
+    if (state.beatTimer) { stopBeatStepper(); renderStage(); return; }
+    const steps = MusicTheoryEngine.parseStrumPattern(song.strum);
+    if (!steps.length) return;
+    state.beatTimer = true; state.activeBeatIndex = 0;
+    renderStage();
+    Pulse.start({ steps, bpm: song.bpm, sound: state.soundOn, onStep(i) {
+      state.activeBeatIndex = i;
+      document.querySelectorAll(".strum-beat").forEach((el, k) => el.classList.toggle("active-step", k === i));
+    } });
+  }
+
+  /* ---------- sidebar ---------- */
+  function updateTabCounts() {
+    const counts = SongbookStore.getCounts();
+    const filtering = norm(state.searchQuery) !== "";
+    ["hebrew", "english"].forEach((t) => { $("count-" + t).textContent = filtering ? filterTab(t).length : counts[t]; });
+    $("count-appendix").textContent = counts.appendix;
+  }
+
+  function renderSidebar() {
+    dom.tabButtons.forEach((btn) => {
+      const on = btn.dataset.tab === state.activeTab;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", String(on));
+      btn.setAttribute("aria-controls", "sidebarScroll");
+      btn.tabIndex = on ? 0 : -1;
+    });
+    dom.sidebarScroll.setAttribute("role", "tabpanel");
+    dom.sidebarScroll.setAttribute("aria-labelledby", "tab-" + state.activeTab);
+
+    if (state.activeTab === "appendix") {
+      dom.sidebarSectionLabel.textContent = "Appendix";
+      dom.sidebarFilteredCount.textContent = "1";
+      dom.sidebarList.innerHTML = `<li><button type="button" class="sidebar-item-btn selected" aria-current="true" data-action="open-appendix"><span class="sidebar-song-title">Master Prompt</span><span class="sidebar-key-pill">DOCX</span></button></li>`;
+      return;
+    }
+    const songs = filterTab(state.activeTab);
+    dom.sidebarSectionLabel.textContent = state.activeTab === "hebrew" ? "Hebrew Songs" : "English Songs";
+    dom.sidebarFilteredCount.textContent = String(songs.length);
+    dom.sidebarList.innerHTML = songs.length ? songs.map((song) => {
+      const sel = state.selectedSongId === song.id;
+      return `<li><button type="button" class="sidebar-item-btn ${sel ? "selected" : ""}" ${sel ? 'aria-current="true"' : ""} data-song-id="${escapeHtml(song.id)}">
+        <span class="sidebar-song-title ${hebrewClass(song)}" ${langAttr(song)}>${escapeHtml(song.title)}</span>
+        <span class="sidebar-key-pill ltr-isolate">${escapeHtml(song.key)}</span></button></li>`;
+    }).join("") : `<li style="padding:14px 10px;font-size:.8rem;color:var(--ink-muted);text-align:center">No matching songs</li>`;
+  }
+
+  /* ---------- stage views ---------- */
+  function renderSongListView() {
+    const songs = filterTab(state.activeTab);
+    const label = state.activeTab === "hebrew" ? "Hebrew Songs" : "English Songs";
+    const q = state.searchQuery.trim();
+    const subtitle = q ? `${songs.length} match${songs.length === 1 ? "" : "es"} for “${q}”` : `${songs.length} songs. Pick one to see its chords.`;
+    let body;
+    if (songs.length) {
+      body = `<ul class="song-grid">${songs.map((song) => {
+        const [artist, ...rest] = song.title.split(" - ");
+        const name = rest.length ? rest.join(" - ") : song.title;
+        return `<li><button type="button" class="song-card" ${song.category === "hebrew" ? 'dir="rtl"' : ""} data-song-id="${escapeHtml(song.id)}">
+          <span class="song-card-top"><span class="song-card-title ${hebrewClass(song)}" ${langAttr(song)}>${escapeHtml(name)}</span><span class="song-card-key ltr-isolate">${escapeHtml(song.key)}</span></span>
+          ${rest.length ? `<span class="song-card-artist ${hebrewClass(song)}" ${langAttr(song)}>${escapeHtml(artist)}</span>` : ""}
+          <span class="song-card-meta ltr-isolate"><span>${escapeHtml(song.tuning)}</span><span>${escapeHtml(song.bpm)} BPM</span><span>${escapeHtml(song.time)}</span>${song.custom ? "<span>Added by you</span>" : ""}</span>
+          <span class="song-card-cta">Open chords &rarr;</span></button></li>`;
+      }).join("")}</ul>`;
+    } else {
+      const other = state.activeTab === "hebrew" ? "english" : "hebrew";
+      const otherN = filterTab(other).length;
+      body = `<div class="empty-state"><h3>No ${label.toLowerCase()} match “${escapeHtml(q)}”</h3>
+        <p>${otherN ? `${otherN} match${otherN === 1 ? "" : "es"} in ${other === "hebrew" ? "Hebrew" : "English"} songs.` : "Check the spelling, or clear the filter to see every song."}</p>
+        ${otherN ? `<button type="button" class="btn btn-primary" data-switch-tab="${other}">Show ${other === "hebrew" ? "Hebrew" : "English"} songs</button> ` : ""}
+        <button type="button" class="btn" id="emptyClearBtn">Clear filter</button></div>`;
+    }
+    dom.stageInner.innerHTML = `<div class="stage-bar"><div class="stage-heading-group"><h2 class="stage-title" id="stageHeading" tabindex="-1">${escapeHtml(label)}</h2><span class="stage-subtitle">${escapeHtml(subtitle)}</span></div></div>${body}`;
+  }
+
+  /** "Easy" part of a pentatonic note: "Fm | Pos 1 (Easy: Am)" -> "Am | Pos 1". */
+  const easyScale = (txt) => {
+    const m = String(txt).match(/^(.*?)\s*\|\s*(.*?)\s*\(Easy:\s*([^)]*)\)\s*$/);
+    return m ? `${m[3].trim()} | ${m[2].replace(/\s*->.*$/, "")}` : txt;
+  };
+
+  /** mode: "original" | "easy" (easy / standard-tuning version) | "both" (print + preview). */
+  function columnsFor(song, st, mode) {
+    const E = MusicTheoryEngine;
+    const flats = E.preferFlats(song.key, st);
+    const origKey = E.transposeKeyLabel(song.key, st);
+    const scale = (txt, stdFlats) => E.transposeScaleText(txt, st, flats, stdFlats);
+    if (song.layout === "easy") {
+      const orig = { head: `Original (Key: ${origKey})`, cell: (r) => E.transposeProgression(r.original, st, flats) };
+      const easy = { head: `Easy Version (Key: ${song.easyKey})`, cell: (r) => r.easy };
+      if (mode === "both") return { heads: ["Section", orig.head, easy.head, "Pentatonic"], cells: (r) => [orig.cell(r), easy.cell(r), scale(r.pentatonic)] };
+      if (mode === "easy") return { heads: ["Section", easy.head, "Pentatonic"], cells: (r) => [easy.cell(r), easyScale(r.pentatonic)] };
+      return { heads: ["Section", `Chords (Key: ${origKey})`, "Pentatonic"], cells: (r) => [orig.cell(r), scale(r.pentatonic)] };
+    }
+    if (song.layout === "alt") {
+      const stdKey = (song.stdHeader.match(/Key:\s*([A-G][#b]?m?)/) || [])[1];
+      const stdFlats = stdKey ? E.preferFlats(stdKey, st) : flats;
+      const orig = (r) => E.transposeProgression(r.original, st, flats), std = (r) => E.transposeProgression(r.standard, st, stdFlats);
+      const stdHead = E.transposeHeaderKey(song.stdHeader, st);
+      if (mode === "both") return { heads: ["Section", song.altHeader, stdHead, "Pentatonic"], cells: (r) => [orig(r), std(r), scale(r.pentatonic, stdFlats)] };
+      if (mode === "easy") return { heads: ["Section", stdHead, "Pentatonic"], cells: (r) => [std(r), scale(r.pentatonic, stdFlats)] };
+      return { heads: ["Section", song.altHeader, "Pentatonic"], cells: (r) => [orig(r), scale(r.pentatonic, stdFlats)] };
+    }
+    return { heads: ["Section", `Chords (Key: ${origKey})`, "Pentatonic"],
+      cells: (r) => [E.transposeProgression(r.original, st, flats), scale(r.pentatonic)] };
+  }
+
+  function songSheetHtml(song, st, mode) {
+    const E = MusicTheoryEngine;
+    const hasEasy = song.layout === "easy" || song.layout === "alt";
+    const m = mode || (hasEasy && state.easyOn ? "easy" : "original");
+    const lock = m === "easy" && song.layout === "easy";           // easy chords never transpose
+    const cols = columnsFor(song, st, m);
+    const rows = song.rows.map((r) => {
+      const c = cols.cells(r);
+      return `<tr><td class="section-cell">${escapeHtml(r.section)}</td>${c.map((v, i) => `<td class="${i === c.length - 1 ? "pentatonic-cell" : "chord-cell"} ltr-isolate" data-label="${escapeHtml(cols.heads[i + 1])}">${escapeHtml(v)}</td>`).join("")}</tr>`;
+    }).join("");
+    const steps = E.parseStrumPattern(song.strum);
+    const beats = steps.map((s, i) => `<div class="strum-beat ${s.dir} ${i === state.activeBeatIndex ? "active-step" : ""}"><span class="arrow" aria-hidden="true">${s.arrow}</span><span class="letter" aria-hidden="true">${s.letter}</span></div>`).join("");
+    const strumLabel = steps.map((s) => (s.dir === "up" ? "up" : "down")).join(", ");
+    const running = Boolean(state.beatTimer);
+    const dis = lock ? ' aria-disabled="true"' : "";
+    const label = song.layout === "alt" ? "Standard tuning" : "Easy chords";
+    const modeRow = hasEasy ? `<div class="mode-row ltr-isolate" dir="ltr"><label class="switch"><input type="checkbox" role="switch" id="easyToggle" ${m === "easy" ? "checked" : ""}><span class="switch-track" aria-hidden="true"></span><span>${label}</span></label>
+        <span class="mode-note" id="modeNote">${lock ? `Easy chords stay in ${escapeHtml(song.easyKey)}, so transposing is off.` : song.layout === "easy" ? "Showing the original chords." : "Showing the original tuning."}</span></div>` : "";
+    const activeKey = lock ? song.easyKey : E.transposeKeyLabel(song.key, st);
+    return `<article class="single-song-sheet" aria-labelledby="stageHeading" data-mode="${m}">
+      <div class="single-song-hero">
+        <h2 class="single-song-title ${hebrewClass(song)}" id="stageHeading" tabindex="-1" ${langAttr(song)}>${escapeHtml(song.title)}</h2>
+        <div class="transposer-box ltr-isolate" role="group" aria-label="Transpose chords">
+          <span class="transposer-label">Transpose</span>
+          <button type="button" class="step-btn" id="transposeDownBtn" aria-label="Transpose down one semitone"${dis}>&minus;</button>
+          <span class="step-readout" id="transposeReadout">${st === 0 || lock ? "Original" : (st > 0 ? "+" : "") + st}</span>
+          <button type="button" class="step-btn" id="transposeUpBtn" aria-label="Transpose up one semitone"${dis}>+</button>
+          <button type="button" class="reset-chip" id="transposeResetBtn" ${st === 0 || lock ? 'aria-disabled="true"' : ""}>Reset</button>
+        </div>
+      </div>
+      ${modeRow}
+      <div class="meta-strip ltr-isolate">
+        <div class="meta-card"><span class="meta-card-label">Active Key</span><span class="meta-card-value">${escapeHtml(activeKey)}</span></div>
+        <div class="meta-card"><span class="meta-card-label">Tuning</span><span class="meta-card-value">${escapeHtml(song.tuning)}</span></div>
+        <div class="meta-card"><span class="meta-card-label">Tempo</span><span class="meta-card-value">${escapeHtml(song.bpm)} BPM</span></div>
+        <div class="meta-card"><span class="meta-card-label">Time Signature</span><span class="meta-card-value">${escapeHtml(song.time)}</span></div>
+      </div>
+      <div class="strum-panel ltr-isolate">
+        <div class="strum-left"><span class="strum-title">Strumming Pattern</span>
+          <div class="strum-steps" role="img" aria-label="Strumming pattern: ${strumLabel}">${beats}</div></div>
+        <div class="strum-actions">
+          <label class="sound-opt"><input type="checkbox" id="soundToggle" ${state.soundOn ? "checked" : ""}><span>Sound</span></label>
+          <button type="button" class="btn" id="togglePulseBtn" aria-pressed="${running}"><span aria-hidden="true">${running ? "&#9724;" : "&#9654;"}</span><span>${running ? "Stop pulse" : "Pulse beats"}</span></button>
+        </div>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Chord progression table"><table class="chord-table">
+        <thead><tr>${cols.heads.map((h) => `<th scope="col">${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+    </article>`;
+  }
+
+  function renderSingleSongView(song) {
+    const filtered = filterTab(song.category);
+    const list = filtered.some((s) => s.id === song.id) ? filtered : SongbookStore.getByCategory(song.category);
+    const i = list.findIndex((s) => s.id === song.id);
+    const prev = i > 0 ? list[i - 1] : null, next = i < list.length - 1 ? list[i + 1] : null;
+    const navBtn = (id, s, label) => `<button type="button" class="btn" id="${id}" ${s ? `data-song-id="${escapeHtml(s.id)}" title="${escapeHtml(s.title)}"` : 'aria-disabled="true"'}>${label}</button>`;
+    dom.stageInner.innerHTML = `<div class="stage-bar">
+        <button type="button" class="btn" id="backToListBtn"><span aria-hidden="true">&larr;</span><span>Back to list</span></button>
+        <div class="stage-nav-group">${song.custom ? '<button type="button" class="btn" id="removeSongBtn">Remove song</button>' : ""}${navBtn("prevSongBtn", prev, "&lsaquo; Previous")}${navBtn("nextSongBtn", next, "Next &rsaquo;")}</div>
+      </div>${songSheetHtml(song, state.semitonesBySong[song.id] || 0)}`;
+  }
+
+  function renderAppendixView() {
+    dom.stageInner.innerHTML = `<div class="stage-bar"><div class="stage-heading-group"><h2 class="stage-title" id="stageHeading" tabindex="-1">Appendix</h2><span class="stage-subtitle">Songbook specification and master prompt</span></div></div>
+      <article class="appendix-card"><div class="appendix-head"><h2>Master Prompt</h2><button type="button" class="btn" id="copyPromptBtn">Copy prompt</button></div>
+      <pre class="appendix-pre">${escapeHtml(SongbookStore.getAppendixPrompt())}</pre></article>`;
+  }
+
+  function renderStage() {
+    const focusId = document.activeElement && document.activeElement.id;
+    if (state.activeTab === "appendix") renderAppendixView();
+    else {
+      const song = state.selectedSongId && SongbookStore.getById(state.selectedSongId);
+      if (song && song.category === state.activeTab) renderSingleSongView(song);
+      else { state.selectedSongId = null; renderSongListView(); }
+    }
+    // innerHTML replaces every node, so give keyboard focus back to the same control
+    const again = focusId && focusId !== "stageHeading" && $(focusId);
+    if (again && dom.stageInner.contains(again)) again.focus({ preventScroll: true });
+  }
+
+  function render() { updateTabCounts(); renderSidebar(); renderStage(); }
+
+  /* ---------- navigation + hash routing (plain #name only) ---------- */
+  function pageTitle() {
+    const song = state.selectedSongId && SongbookStore.getById(state.selectedSongId);
+    return song ? `${song.title} | Songbook | Aviv Malihi` : "Songbook | Aviv Malihi";
+  }
+  function pushHash(h) {
+    if (location.hash === "#" + h) return;
+    try { history.pushState(null, "", "#" + h); } catch (e) { try { location.hash = h; } catch (e2) { /* ignore */ } }
+  }
+  function navigate(tab, songId = null, opts = {}) {
+    const { push = true, focus = true } = opts;
+    stopBeatStepper();
+    state.activeTab = tab;
+    state.selectedSongId = songId;
+    setDrawer(false, false);
+    render();
+    document.title = pageTitle();
+    if (push) pushHash(songId || tab);
+    if (focus) {
+      window.scrollTo(0, 0);
+      const h = $("stageHeading");
+      if (h) h.focus({ preventScroll: true });
+      announce(songId ? `Opened ${SongbookStore.getById(songId).title}` : `Showing ${tab} ${tab === "appendix" ? "" : "songs"}`.trim());
+    }
+  }
+  function applyHash() {
+    const h = decodeURIComponent(location.hash.slice(1) || "");
+    const song = SongbookStore.getById(h);
+    if (song) navigate(song.category, song.id, { push: false, focus: false });
+    else navigate(TABS.includes(h) ? h : "hebrew", null, { push: false, focus: false });
+  }
+  function selectTab(tab) {
+    if (tab === state.activeTab && tab === "appendix") return;
+    navigate(tab);
+  }
+  function changeSemitones(song, delta) {
+    const cur = state.semitonesBySong[song.id] || 0;
+    let n = cur + delta;
+    if (n > 6) n -= 12;          // wrap so the control never dead-ends
+    if (n < -6) n += 12;
+    if (delta === 0) n = 0;
+    if (n === 0) delete state.semitonesBySong[song.id]; else state.semitonesBySong[song.id] = n;
+    saveSemitones();
+    renderStage();
+    announce(`${semitoneText(n)}. Key ${MusicTheoryEngine.transposeKeyLabel(song.key, n)}`);
+  }
+
+  /* ---------- mobile drawer ---------- */
+  function syncDrawerInert() { dom.sidebar.inert = mobileMQ.matches && !dom.sidebar.classList.contains("open"); }
+  function setDrawer(open, restoreFocus = true) {
+    if (open && !state.drawerReturnFocus) state.drawerReturnFocus = document.activeElement;
+    dom.sidebar.classList.toggle("open", open);
+    dom.sidebarBackdrop.classList.toggle("open", open);
+    dom.mobileMenuBtn.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open && mobileMQ.matches ? "hidden" : "";
+    syncDrawerInert();
+    if (open) { const t = dom.tabButtons.find((b) => b.tabIndex === 0); if (t) t.focus(); }
+    else if (restoreFocus && state.drawerReturnFocus && state.drawerReturnFocus.focus) dom.mobileMenuBtn.focus();
+    if (!open) state.drawerReturnFocus = null;
+  }
+
+  /* On phones the action buttons live in the side menu so the top bar stays uncrowded */
+  function placeActions() {
+    const actions = document.querySelector(".topbar-actions");
+    const target = mobileMQ.matches ? dom.sidebarTools : document.querySelector(".topbar");
+    if (actions && target && actions.parentElement !== target) target.appendChild(actions);
+  }
+
+  /* ---------- theme ---------- */
+  function applyTheme(t) { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
+  function toggleTheme() {
+    const cur = document.documentElement.dataset.theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const next = cur === "dark" ? "light" : "dark";
+    applyTheme(next); store.set(LS_THEME, next);
+    dom.themeBtn.setAttribute("aria-pressed", String(next === "dark"));
+  }
+
+  /* ---------- printing ---------- */
+  function printAll() {
+    stopBeatStepper();
+    const sec = (tab, n, label) => `<h2 class="print-h">${n}. ${label}</h2>` + SongbookStore.getByCategory(tab).map((s) => songSheetHtml(s, 0, "both").replace(/ id="[^"]*"/g, "").replace(/ tabindex="-1"/, "").replace(' aria-labelledby="stageHeading"', "")).join("");
+    dom.printAll.innerHTML = sec("hebrew", 1, "Hebrew Songs") + sec("english", 2, "English Songs");
+    document.body.classList.add("print-all");
+    window.print();
+  }
+  function copyPrompt(btn) {
+    const text = SongbookStore.getAppendixPrompt();
+    const done = (ok) => { btn.textContent = ok ? "Copied" : "Press Ctrl/Cmd+C to copy"; setTimeout(() => { btn.textContent = "Copy prompt"; }, 2000); };
+    const fallback = () => {
+      const pre = dom.stageInner.querySelector(".appendix-pre"); const r = document.createRange(); r.selectNodeContents(pre);
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); done(false);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(true), fallback); else fallback();
+  }
+
+  /* ---------- add song with AI ---------- */
+  const LS_CUSTOM = "songbook.custom.v1", LS_REMOVED = "songbook.removed.v1", LS_AI = "songbook.gemini.v1";
+  const dlg = $("addDialog");
+  const el = (id) => $(id);
+  let aiAbort = null, pending = null, cancelledByUser = false;
+
+  function loadCustom() {
+    const parse = (txt) => { try { const v = JSON.parse(txt || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+    const removed = parse(store.get(LS_REMOVED));
+    [].concat(parse($("customSongsData").textContent), parse(store.get(LS_CUSTOM))).forEach((s) => {
+      try {
+        if (!s || removed.includes(s.id) || SongbookStore.getById(s.id)) return;
+        SongbookStore.insertSong(SongAI.validate(s, { artist: s.artist, name: s.name || s.title, category: s.category, id: s.id }).song);
+      } catch (e) { console.warn("Skipped a saved song:", e.message); }
+    });
+  }
+  const saveCustom = () => store.set(LS_CUSTOM, JSON.stringify(SongbookStore.getCustom()));
+
+  function setStep(step) {
+    dlg.dataset.step = step;
+    const target = { form: "addArtist", wait: "cancelAiBtn", review: "confirmAddBtn" }[step];
+    if (target && el(target)) el(target).focus();
+  }
+  function showFormError(msg) { el("addError").textContent = msg || ""; el("addError").hidden = !msg; }
+
+  function renderManage() {
+    const list = SongbookStore.getCustom();
+    el("manageList").innerHTML = list.length ? list.map((s) => `<li><span ${langAttr(s)}>${escapeHtml(s.title)}</span>
+      <button type="button" class="btn" data-remove-id="${escapeHtml(s.id)}">Remove</button></li>`).join("") : `<li class="muted">Nothing added yet.</li>`;
+  }
+
+  function openAdd() {
+    let saved = {};
+    try { saved = JSON.parse(store.get(LS_AI) || "{}"); } catch (e) { /* ignore */ }
+    el("apiKeyInput").value = saved.key || "";
+    el("modelInput").value = saved.model || SongAI.DEFAULT_MODEL;
+    el("rememberKey").checked = saved.remember !== false;
+    el("aiSettings").open = false; el("manualBox").open = false; el("manualReply").value = "";
+    el("addPreview").innerHTML = ""; pending = null; showFormError("");
+    renderManage(); setDrawer(false, false);
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    setStep("form");
+  }
+  function closeAdd() { if (aiAbort) { cancelledByUser = true; aiAbort.abort(); } if (dlg.open) dlg.close(); }
+
+  const formCtx = () => ({ category: (dlg.querySelector("input[name='addLang']:checked") || {}).value || "english",
+    artist: el("addArtist").value.trim(), name: el("addName").value.trim(), notes: el("addNotes").value.trim().slice(0, 300) });
+  function showReview({ song, warnings }) {
+    pending = song;
+    el("reviewWarnings").innerHTML = warnings.length ? `<strong>Double-check these:</strong><ul>${warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join("")}</ul>` : "";
+    el("reviewWarnings").hidden = !warnings.length;
+    el("addPreview").innerHTML = songSheetHtml(song, 0, "both").replace(/ id="[^"]*"/g, "").replace(/ aria-labelledby="[^"]*"/, "");
+    setStep("review");
+  }
+
+  async function submitAdd(e) {
+    e.preventDefault();
+    const ctx = formCtx();
+    const apiKey = el("apiKeyInput").value.trim(), model = el("modelInput").value.trim().replace(/^models\//, "") || SongAI.DEFAULT_MODEL;
+    if (!ctx.name) return showFormError("Enter the song name."), el("addName").focus();
+    if (!ctx.artist) return showFormError("Enter the artist."), el("addArtist").focus();
+    if (apiKey && !/^[\w.\-]+$/.test(model)) { el("aiSettings").open = true; return showFormError("The model name can only contain letters, numbers, dots and dashes."), el("modelInput").focus(); }
+    const dup = norm(`${ctx.artist} - ${ctx.name}`);
+    if (SongbookStore.getAllSongs().some((s) => norm(s.title) === dup)) return showFormError("That song is already in the songbook."), el("addName").focus();
+    const remember = el("rememberKey").checked;
+    store.set(LS_AI, JSON.stringify(apiKey && remember ? { key: apiKey, model, remember } : { model, remember }));
+    showFormError("");
+    aiAbort = new AbortController(); cancelledByUser = false;
+    const timer = setTimeout(() => aiAbort.abort(), 150000);
+    setStep("wait");
+    try {
+      showReview(await SongAI.generate(Object.assign({}, ctx, { apiKey, model, signal: aiAbort.signal })));
+    } catch (err) {
+      if (!dlg.open) return;
+      setStep("form");
+      if (err.name === "AbortError") showFormError(cancelledByUser ? "Cancelled." : "That took too long. Try again.");
+      else { showFormError(err.message); el("manualBox").open = true; }
+    } finally { clearTimeout(timer); aiAbort = null; }
+  }
+  function copyRequest() {
+    const ctx = formCtx();
+    if (!ctx.name) return showFormError("Enter the song name first."), el("addName").focus();
+    showFormError("");
+    const btn = el("copyRequestBtn"), text = SongAI.manualPrompt(ctx);
+    const ok = () => { btn.textContent = "Copied"; setTimeout(() => { btn.textContent = "Copy request"; }, 2000); };
+    const fail = () => { el("manualReply").value = text; el("manualReply").select(); btn.textContent = "Copy it from the box below"; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fail); else fail();
+  }
+  function useReply() {
+    try { showReview(SongAI.fromReply(el("manualReply").value, formCtx())); showFormError(""); }
+    catch (err) { showFormError(err.message); }
+  }
+
+  function confirmAdd() {
+    if (!pending) return;
+    const song = SongbookStore.insertSong(pending);
+    saveCustom(); pending = null;
+    dlg.close();
+    navigate(song.category, song.id);
+    announce(`Added ${song.title}`);
+  }
+
+  function removeCustom(id) {
+    if (!SongbookStore.removeSong(id)) return;
+    let removed = []; try { removed = JSON.parse(store.get(LS_REMOVED) || "[]"); } catch (e) { /* ignore */ }
+    store.set(LS_REMOVED, JSON.stringify(removed.concat(id).slice(-200)));
+    saveCustom();
+    if (state.selectedSongId === id) { navigate(state.activeTab); } else render();
+    if (dlg.open) renderManage();
+  }
+  /** Two-click confirmation so a stray tap never deletes a song. */
+  function armRemove(btn, id) {
+    if (btn.dataset.armed) { removeCustom(id); return; }
+    const label = btn.textContent;
+    btn.dataset.armed = "1"; btn.textContent = "Tap again to remove";
+    setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = label; } }, 4000);
+  }
+
+  function downloadHtml() {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelector("#customSongsData").textContent = JSON.stringify(SongbookStore.getCustom()).replace(/</g, "\\u003c");
+    ["#stageInner", "#sidebarList", "#printAll", "#addPreview", "#manageList", "#liveRegion"].forEach((s) => { clone.querySelector(s).innerHTML = ""; });
+    clone.removeAttribute("data-theme");
+    clone.querySelector("body").removeAttribute("style");
+    clone.querySelector("body").classList.remove("print-all");
+    ["#sidebar", "#sidebarBackdrop"].forEach((s) => clone.querySelector(s).classList.remove("open"));
+    const d = clone.querySelector("#addDialog"); d.removeAttribute("open"); d.dataset.step = "form";
+    ["#apiKeyInput", "#searchInput", "#manualReply"].forEach((s) => clone.querySelector(s).removeAttribute("value"));
+    const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "songbook_aviv_malihi.html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  /* ---------- events ---------- */
+  const isTyping = (el) => el && (["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName) || el.isContentEditable);
+
+  function bindEvents() {
+    dom.tabButtons.forEach((btn) => btn.addEventListener("click", () => selectTab(btn.dataset.tab)));
+    $("tab-hebrew").parentElement.addEventListener("keydown", (e) => {
+      const i = dom.tabButtons.indexOf(document.activeElement);
+      if (i < 0) return;
+      const map = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: dom.tabButtons.length - 1 };
+      if (!(e.key in map)) return;
+      e.preventDefault();
+      const t = dom.tabButtons[(map[e.key] + dom.tabButtons.length) % dom.tabButtons.length];
+      selectTab(t.dataset.tab); t.focus();
+    });
+
+    dom.sidebarList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-song-id], [data-action='open-appendix']");
+      if (!btn) return;
+      if (btn.dataset.songId) { const s = SongbookStore.getById(btn.dataset.songId); if (s) navigate(s.category, s.id); }
+      else setDrawer(false);
+    });
+
+    dom.stageInner.addEventListener("click", (e) => {
+      const t = e.target;
+      const card = t.closest(".song-card[data-song-id]");
+      if (card) { const s = SongbookStore.getById(card.dataset.songId); if (s) navigate(s.category, s.id); return; }
+      if (t.closest("#backToListBtn")) { navigate(state.activeTab); return; }
+      const nav = t.closest("#prevSongBtn[data-song-id], #nextSongBtn[data-song-id]");
+      if (nav) { const s = SongbookStore.getById(nav.dataset.songId); if (s) navigate(s.category, s.id); return; }
+      if (t.closest("[aria-disabled='true']")) return;
+      const sw = t.closest("[data-switch-tab]");
+      if (sw) { navigate(sw.dataset.switchTab); return; }
+      if (t.closest("#emptyClearBtn")) { state.searchQuery = ""; dom.searchInput.value = ""; render(); return; }
+      if (t.closest("#copyPromptBtn")) { copyPrompt(t.closest("#copyPromptBtn")); return; }
+      const song = state.selectedSongId && SongbookStore.getById(state.selectedSongId);
+      if (!song) return;
+      if (t.closest("#removeSongBtn")) { armRemove(t.closest("#removeSongBtn"), song.id); return; }
+      if (t.closest("#transposeDownBtn")) changeSemitones(song, -1);
+      else if (t.closest("#transposeUpBtn")) changeSemitones(song, 1);
+      else if (t.closest("#transposeResetBtn")) { if ((state.semitonesBySong[song.id] || 0) !== 0) changeSemitones(song, 0); }
+      else if (t.closest("#togglePulseBtn")) toggleBeatStepper(song);
+    });
+
+    dom.stageInner.addEventListener("change", (e) => {
+      if (e.target.id === "easyToggle") {
+        state.easyOn = e.target.checked; store.set(LS_EASY, state.easyOn ? "1" : "0"); renderStage();
+        announce(state.easyOn ? "Showing the easy version" : "Showing the original version");
+      } else if (e.target.id === "soundToggle") {
+        state.soundOn = e.target.checked; store.set(LS_SOUND, state.soundOn ? "1" : "0"); Pulse.setSound(state.soundOn);
+      }
+    });
+
+    dom.searchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      if (state.activeTab === "appendix") { state.activeTab = "hebrew"; state.selectedSongId = null; }
+      updateTabCounts(); renderSidebar(); renderStage();
+    });
+
+    dom.allSongsBtn.addEventListener("click", () => navigate(state.activeTab === "appendix" ? "hebrew" : state.activeTab));
+    dom.printBtn.addEventListener("click", () => { stopBeatStepper(); renderStage(); window.print(); });
+    dom.printAllBtn.addEventListener("click", printAll);
+    dom.themeBtn.addEventListener("click", toggleTheme);
+    el("addSongBtn").addEventListener("click", openAdd);
+    el("addForm").addEventListener("submit", submitAdd);
+    el("closeAddBtn").addEventListener("click", closeAdd);
+    el("cancelAiBtn").addEventListener("click", () => { cancelledByUser = true; if (aiAbort) aiAbort.abort(); });
+    el("retryBtn").addEventListener("click", () => { pending = null; setStep("form"); });
+    el("confirmAddBtn").addEventListener("click", confirmAdd);
+    el("copyRequestBtn").addEventListener("click", copyRequest);
+    el("useReplyBtn").addEventListener("click", useReply);
+    el("downloadBtn").addEventListener("click", downloadHtml);
+    el("manageList").addEventListener("click", (e) => { const b = e.target.closest("[data-remove-id]"); if (b) armRemove(b, b.dataset.removeId); });
+    dlg.addEventListener("close", () => { if (aiAbort) { cancelledByUser = true; aiAbort.abort(); } });
+    dom.mobileMenuBtn.addEventListener("click", () => setDrawer(!dom.sidebar.classList.contains("open")));
+    dom.sidebarBackdrop.addEventListener("click", () => setDrawer(false));
+    dom.closeDrawerBtn.addEventListener("click", () => setDrawer(false));
+    mobileMQ.addEventListener("change", () => { placeActions(); if (!mobileMQ.matches) setDrawer(false, false); else syncDrawerInert(); });
+
+    window.addEventListener("popstate", applyHash);
+    window.addEventListener("hashchange", applyHash);
+    window.addEventListener("afterprint", () => { document.body.classList.remove("print-all"); dom.printAll.innerHTML = ""; });
+    window.addEventListener("beforeprint", () => { if (state.beatTimer) { stopBeatStepper(); renderStage(); } });
+    document.addEventListener("visibilitychange", () => { if (document.hidden && state.beatTimer) { stopBeatStepper(); renderStage(); } });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || dlg.open) return;
+      if (e.key === "/" && !isTyping(document.activeElement)) {
+        e.preventDefault(); dom.searchInput.focus(); dom.searchInput.select();
+      } else if (e.key === "Escape") {
+        if (document.activeElement === dom.searchInput) {
+          state.searchQuery = ""; dom.searchInput.value = ""; render(); dom.searchInput.blur();
+        } else if (dom.sidebar.classList.contains("open")) setDrawer(false);
+        else if (state.selectedSongId) navigate(state.activeTab);
+      } else if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && state.selectedSongId && !isTyping(document.activeElement) && !e.target.closest("[role='tablist'], .table-wrap")) {
+        const b = $(e.key === "ArrowLeft" ? "prevSongBtn" : "nextSongBtn");
+        if (b && b.dataset.songId) { const s = SongbookStore.getById(b.dataset.songId); if (s) navigate(s.category, s.id); }
+      }
+    });
+  }
+
+  function init() {
+    loadCustom();
+    loadSemitones();
+    state.easyOn = store.get(LS_EASY) === "1"; state.soundOn = store.get(LS_SOUND) !== "0";
+    const saved = store.get(LS_THEME);
+    if (saved === "dark" || saved === "light") applyTheme(saved);
+    dom.themeBtn.setAttribute("aria-pressed", String((document.documentElement.dataset.theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark"));
+    bindEvents();
+    placeActions();
+    syncDrawerInert();
+    applyHash();
+  }
+  return { init };
+})();
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", SongbookController.init);
+else SongbookController.init();
+</script>
+
+</body>
+</html>
