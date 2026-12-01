@@ -19,6 +19,7 @@ const safePrefs = (prefs) => {
   if (["original", "easy", "both"].includes(prefs.displayMode)) result.displayMode = prefs.displayMode;
   if (Array.isArray(prefs.recent)) result.recent = uniq(prefs.recent).slice(0, 6);
   if (typeof prefs.sound === "boolean") result.sound = prefs.sound;
+  if (typeof prefs.lyricsOpen === "boolean") result.lyricsOpen = prefs.lyricsOpen;
   if (Number.isFinite(Number(prefs.stageFont))) result.stageFont = Math.max(12, Math.min(72, Number(prefs.stageFont)));
   if (Number.isFinite(Number(prefs.autoscrollSpeed))) result.autoscrollSpeed = Math.max(1, Math.min(10, Number(prefs.autoscrollSpeed)));
   if (prefs.transposeBySong && typeof prefs.transposeBySong === "object" && !Array.isArray(prefs.transposeBySong)) {

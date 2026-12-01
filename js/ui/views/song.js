@@ -8,6 +8,18 @@ import { emptyState } from "./shared.js";
 
 const chordMarkup = (value) => raw(String(value ?? "").split(" - ").map((part) => html`${part}`).join(" -<wbr> "));
 const songPath = (id) => `#/song/${encodeURIComponent(id)}`;
+const youtubeSearch = (song, suffix = "") => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${song.artist} ${song.name}${suffix ? ` ${suffix}` : ""}`.trim())}`;
+
+export function mountLyricsPreference(root, ctx) {
+  const onToggle = (event) => {
+    const panel = event.target;
+    if (!panel.matches?.(".lyrics-panel") || Boolean(ctx.repo.getPrefs().lyricsOpen) === panel.open) return;
+    ctx.repo.setPrefs({ lyricsOpen: panel.open })
+      .catch((error) => ctx.toast?.(error.message || "Could not save lyrics preference."));
+  };
+  root.addEventListener("toggle", onToggle, true);
+  return () => root.removeEventListener("toggle", onToggle, true);
+}
 
 export function renderTable(song, st, mode) {
   const columns = columnsFor(song, st, mode);
@@ -57,6 +69,7 @@ export function renderSongSheet(ctx, song, route = ctx.route, play = null) {
   const favorite = ctx.repo.isFav(song.id);
   const steps = parseStrum(song.strum);
   const sound = ctx.repo.getPrefs().sound !== false;
+  const lyricsOpen = ctx.repo.getPrefs().lyricsOpen === true;
   const practice = ctx.ui.practice?.[song.id] || 100;
   const nav = play ? { ids: play.ids, index: play.index } : navigation(ctx, song);
   const previous = nav.index > 0 ? nav.ids[nav.index - 1] : null;
@@ -125,6 +138,16 @@ export function renderSongSheet(ctx, song, route = ctx.route, play = null) {
         </span>
       </div>
       ${renderTable(song, st, mode)}
+      <div class="song-links">
+        <a class="button" href="${song.videoUrl || youtubeSearch(song)}" target="_blank" rel="noopener noreferrer">${song.videoUrl ? "▶ Official video" : "⌕ Find video on YouTube"}</a>
+        <a class="button" href="${song.backingUrl || youtubeSearch(song, "backing track")}" target="_blank" rel="noopener noreferrer">${song.backingUrl ? "♫ Backing track" : "⌕ Find backing track"}</a>
+      </div>
+      <details class="lyrics-panel" ${lyricsOpen ? "open" : ""}>
+        <summary>Lyrics</summary>
+        ${song.lyrics
+          ? html`<div class="lyrics-text ${song.category === "hebrew" ? "hebrew-text" : ""}" dir="auto">${song.lyrics}</div>`
+          : html`<p class="muted">No lyrics yet. <a href="${songPath(song.id)}/edit">Add them in the editor</a>.</p>`}
+      </details>
       <nav class="sheet-navigation" aria-label="Song navigation">
         ${previous ? html`<a class="button" href="${navPath(previous, nav.index - 1)}" data-song-id="${previous}">‹ Previous</a>` : html`<span></span>`}
         <span class="sheet-position">${setlistLabel ? `${setlistLabel} · ` : ""}${nav.index >= 0 ? `${nav.index + 1} / ${nav.ids.length}` : ""}</span>
@@ -152,7 +175,7 @@ export function render(ctx, route) {
 
 export const view = {
   render,
-  mount() { return () => {}; },
+  mount: mountLyricsPreference,
   actions: { ...commonSongActions(), ...songViewActions },
   input() {},
   change() {}

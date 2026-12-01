@@ -90,3 +90,47 @@ test("validateSong reports each field validation rule", () => {
     .errors.some((error) => error.field === "rows"));
   assert.deepEqual(validateSong(validSong({ id: "existing" }), { existingIds: ["existing"] }).errors, []);
 });
+
+test("optional YouTube links are trimmed, restricted, and omitted when empty", () => {
+  const accepted = validateSong(validSong({
+    videoUrl: "  https://youtube.com/watch?v=x  ",
+    backingUrl: "https://youtu.be/x"
+  }));
+  assert.deepEqual(accepted.errors, []);
+  assert.equal(accepted.song.videoUrl, "https://youtube.com/watch?v=x");
+  assert.equal(accepted.song.backingUrl, "https://youtu.be/x");
+
+  const empty = validateSong(validSong({ videoUrl: "  ", backingUrl: "" }));
+  assert.equal(Object.hasOwn(empty.song, "videoUrl"), false);
+  assert.equal(Object.hasOwn(empty.song, "backingUrl"), false);
+
+  for (const videoUrl of ["http://youtube.com", "https://evil.com", "javascript:alert(1)", `https://youtube.com/${"x".repeat(301)}`]) {
+    const result = validateSong(validSong({ videoUrl }));
+    assert.deepEqual(result.errors.filter((error) => error.field === "videoUrl"), [
+      { field: "videoUrl", msg: "Use a YouTube link (https://…)" }
+    ]);
+  }
+  assert.deepEqual(validateSong(validSong({ backingUrl: "https://evil.com" })).errors.filter((error) => error.field === "backingUrl"), [
+    { field: "backingUrl", msg: "Use a YouTube link (https://…)" }
+  ]);
+});
+
+test("lyrics preserve lines, normalize line endings, and participate in sameContent", () => {
+  const result = validateSong(validSong({
+    lyrics: "First line  \r\nSecond line\t\r\n\r\n\r\nThird line  \r\n"
+  }));
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.song.lyrics, "First line\nSecond line\n\nThird line");
+
+  const empty = validateSong(validSong({ lyrics: " \r\n\t " }));
+  assert.equal(Object.hasOwn(empty.song, "lyrics"), false);
+  assert.deepEqual(validateSong(validSong({ lyrics: "x".repeat(10001) })).errors.filter((error) => error.field === "lyrics"), [
+    { field: "lyrics", msg: "Lyrics must be 10,000 characters or fewer." }
+  ]);
+
+  const original = validateSong(validSong()).song;
+  for (const field of ["videoUrl", "backingUrl", "lyrics"]) {
+    const updated = validateSong(validSong({ [field]: field === "lyrics" ? "Line one\nLine two" : "https://youtu.be/x" })).song;
+    assert.equal(sameContent(original, updated), false, `${field} should affect sameContent`);
+  }
+});

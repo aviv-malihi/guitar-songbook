@@ -101,6 +101,7 @@ export function updateShell(ctx) {
 
 export function setDrawerOpen(open) {
   const sidebar = document.querySelector("#sidebar");
+  const wasOpen = sidebar?.classList.contains("open");
   const backdrop = document.querySelector("#sidebarBackdrop");
   const menu = document.querySelector("[data-action='drawer-open']");
   sidebar?.classList.toggle("open", open);
@@ -109,8 +110,9 @@ export function setDrawerOpen(open) {
   if (sidebar) sidebar.inert = matchMedia("(max-width: 899px)").matches && !open;
   const stage = document.querySelector("#stage");
   if (stage) stage.inert = matchMedia("(max-width: 899px)").matches && open;
+  if (wasOpen === open) return;
   if (open) sidebar?.querySelector(".sidebar-tab")?.focus();
-  else menu?.focus();
+  else if (wasOpen) menu?.focus();
 }
 
 export function closeDrawer() {

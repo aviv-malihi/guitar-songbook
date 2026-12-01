@@ -1,5 +1,5 @@
 import { html } from "../html.js";
-import { renderSongSheet } from "./song.js";
+import { mountLyricsPreference, renderSongSheet } from "./song.js";
 import { emptyState } from "./shared.js";
 import { reorder } from "../shared-actions.js";
 import { toast } from "../toasts.js";
@@ -48,7 +48,8 @@ export function render(ctx, route) {
 export const view = {
   render,
   mount(root, ctx, route) {
-    if (route.playing) return () => {};
+    const cleanupLyrics = mountLyricsPreference(root, ctx);
+    if (route.playing) return cleanupLyrics;
     let from = null;
     const start = (event) => {
       const row = event.target.closest("[data-setlist-index]");
@@ -71,6 +72,7 @@ export const view = {
     root.addEventListener("dragover", over);
     root.addEventListener("drop", drop);
     return () => {
+      cleanupLyrics();
       root.removeEventListener("dragstart", start);
       root.removeEventListener("dragover", over);
       root.removeEventListener("drop", drop);

@@ -1,6 +1,6 @@
 # Songbook v2 — agent notes
 
-Static PWA for GitHub Pages: native ES modules, no build step, no npm dependencies. v1 is kept untouched in `legacy/index.html`.
+Static PWA for GitHub Pages: native ES modules, no build step, no npm dependencies. v1 lives in `legacy/index.html` and is the catalogue source: chord fixes are made in its `RAW_SONGS` and then `data/songs.json` + the golden fixture are regenerated with the two tools.
 
 ## Commands
 - Unit tests (includes v1 parity golden test, release blocker): `npm test` (= `node --test tests/`)

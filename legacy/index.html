@@ -1444,33 +1444,29 @@ const SongbookStore = (() => {
       layout: "easy",
       easyKey: "Am",
       rows: [
-        { section: "Intro", original: "C7 - Ab - Db - Fm x2", easy: "E7 - C - F - Am x2", pentatonic: "Fm | Pos 1, 4 (Easy: Am)" },
-        { section: "Verse (Part A)", original: "Fm - Db - Ab - C x2", easy: "Am - F - C - E x2", pentatonic: "Fm | Pos 4, 5 (Easy: Am)" },
-        { section: "Verse (Part B)", original: "Db - Ab - Eb - C7 x2", easy: "F - C - G - E7 x2", pentatonic: "Ab Maj (Fm) | Pos 2 (Easy: C Maj)" },
-        { section: "Chorus", original: "Fm - Db - Ab - Eb x2", easy: "Am - F - C - G x2", pentatonic: "Fm | Pos 1, 2 (Easy: Am)" },
-        { section: "Bridge 1", original: "C7 - Ab - Db - Fm x2", easy: "E7 - C - F - Am x2", pentatonic: "Fm | Pos 5 (Easy: Am)" },
-        { section: "Bridge 2", original: "Fm - Db - Eb - Cm7 x2", easy: "Am - F - G - Em7 x2", pentatonic: "Fm | Pos 3, 4 (Easy: Am)" },
-        { section: "Outro", original: "C7 - Ab - Db - Fm x2 -> Fm", easy: "E7 - C - F - Am x2 -> Am", pentatonic: "Fm | Pos 1 -> F (Easy: Am)" }
+        { section: "Intro", original: "Fm - Db - Ab - C7 x2", easy: "Am - F - C - E7 x2", pentatonic: "Fm | Pos 1, 4 (Easy: Am)" },
+        { section: "Verse (Part A)", original: "Ab - Db - Fm - C7 x2", easy: "C - F - Am - E7 x2", pentatonic: "Fm | Pos 4, 5 (Easy: Am)" },
+        { section: "Verse (Part B)", original: "Eb - Ab - Db - C7 / C7 - Eb - Ab", easy: "G - C - F - E7 / E7 - G - C", pentatonic: "Ab Maj (Fm) | Pos 2 (Easy: C Maj)" },
+        { section: "Chorus", original: "Ab - Db - Fm - Eb x2", easy: "C - F - Am - G x2", pentatonic: "Fm | Pos 1, 2 (Easy: Am)" },
+        { section: "Bridge 1", original: "Db - Fm - C7 - Ab x2", easy: "F - Am - E7 - C x2", pentatonic: "Fm | Pos 5 (Easy: Am)" },
+        { section: "Bridge 2", original: "C7 - Eb - Db - Fm x2", easy: "E7 - G - F - Am x2", pentatonic: "Fm | Pos 3, 4 (Easy: Am)" },
+        { section: "Outro", original: "Fm - Db - Ab - C7 x2 -> Fm", easy: "Am - F - C - E7 x2 -> Am", pentatonic: "Fm | Pos 1 -> F (Easy: Am)" }
       ]
     },
     {
       id: "udi-davidi-tachshov-tov",
       category: "hebrew",
       title: "אודי דוידי - תחשוב טוב",
-      key: "F#",
+      key: "C",
       tuning: "Standard",
       bpm: 135,
       time: "4/4",
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
-      layout: "easy",
-      easyKey: "G",
+      layout: "open",
       rows: [
-        { section: "Intro", original: "F# - D#m - B - C# x2", easy: "G - Em - C - D x2", pentatonic: "F# Maj (D#m) | Pos 1, 2 (Easy: G Maj)" },
-        { section: "Verse (Part A)", original: "F# - D#m - B - C# / F# - B - G#m - C#", easy: "G - Em - C - D / G - C - Am - D", pentatonic: "F# Maj (D#m) | Pos 4, 5 (Easy: G Maj)" },
-        { section: "Verse (Part B)", original: "D#m - B - D#m - B - F# / B - G#m - C#", easy: "Em - C - Em - C - G / C - Am - D", pentatonic: "D#m | Pos 3, 4 (Easy: Em)" },
-        { section: "Chorus", original: "F# - D#m - B - C# x2", easy: "G - Em - C - D x2", pentatonic: "F# Maj (D#m) | Pos 1, 2 (Easy: G Maj)" },
-        { section: "Bridge / Solo", original: "F# - D#m - B - C# x2", easy: "G - Em - C - D x2", pentatonic: "F# Maj (D#m) | Pos 1, 2, 4 (Easy: G Maj)" },
-        { section: "Outro", original: "F# - D#m - B - C# x2 -> F#", easy: "G - Em - C - D x2 -> G", pentatonic: "F# Maj (D#m) | Pos 1 (Easy: G Maj)" }
+        { section: "Verse", original: "G - F - Am - C / G - Dm - F - C / C - F - Am - F - Am / G - Dm - F", pentatonic: "C Maj (Am) | Pos 1, 2" },
+        { section: "Chorus", original: "Am - C - G - F / C - F - G - Dm", pentatonic: "C Maj (Am) | Pos 4, 5" },
+        { section: "Outro", original: "G - Dm - F / G - Dm - F - C / C - F - Am - F - Am / G - Dm - F", pentatonic: "C Maj (Am) | Pos 3, 4" }
       ]
     },
     {
@@ -1485,10 +1481,12 @@ const SongbookStore = (() => {
       layout: "easy",
       easyKey: "Am",
       rows: [
-        { section: "Intro", original: "F#m - D - A - E x2", easy: "Am - F - C - G x2", pentatonic: "F#m | Pos 1 (Easy: Am)" },
-        { section: "Verse", original: "F#m - C#m - D - A / Bm - F#m - C#7 - F#m", easy: "Am - Em - F - C / Dm - Am - E7 - Am", pentatonic: "F#m | Pos 4, 5 (Easy: Am)" },
-        { section: "Chorus", original: "D - E - C#m - F#m / Bm - E - A - C#7", easy: "F - G - Em - Am / Dm - G - C - E7", pentatonic: "A Maj (F#m) | Pos 2 (Easy: C Maj)" },
-        { section: "Outro", original: "D - E - F#m", easy: "F - G - Am", pentatonic: "F#m | Pos 1 (Easy: Am)" }
+        { section: "Verse", original: "F#m - E - D - F#m / E - Esus4 - Bm - A / Bm - A - D - F#m / F#m - E - D", easy: "Am - G - F - Am / G - Gsus4 - Dm - C / Dm - C - F - Am / Am - G - F", pentatonic: "F#m | Pos 4, 5 (Easy: Am)" },
+        { section: "Chorus", original: "A - D / F#m - Bm / A - D / C# - C#sus4 - Bm", easy: "C - F / Am - Dm / C - F / E - Esus4 - Dm", pentatonic: "A Maj (F#m) | Pos 2 (Easy: C Maj)" },
+        { section: "Interlude", original: "D - A - E - Bm - D - A - Bm - C# - F#m", easy: "F - C - G - Dm - F - C - Dm - E - Am", pentatonic: "F#m | Pos 2 (Easy: Am)" },
+        { section: "Bridge", original: "F#m - A - G#m - C#m / F# - C#m / E - A / F#m - C#m - D", easy: "Am - C - Bm - Em / A - Em / G - C / Am - Em - F", pentatonic: "F#m | Pos 1 (Easy: Am)" },
+        { section: "Interlude 2", original: "Bm - F#m - F#m - E x4", easy: "Dm - Am - Am - G x4", pentatonic: "F#m | Pos 1 (Easy: Am)" },
+        { section: "Outro", original: "F#m - A - E - Bm - D - A - Bm - C#sus4 / D - A - C#m - G#m - Bm - C#m - F#m", easy: "Am - C - G - Dm - F - C - Dm - Esus4 / F - C - Em - Bm - Dm - Em - Am", pentatonic: "F#m | Pos 1 (Easy: Am)" }
       ]
     },
     {
@@ -1502,70 +1500,81 @@ const SongbookStore = (() => {
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
       layout: "open",
       rows: [
-        { section: "Intro", original: "Am - F - C - G x2", pentatonic: "Am | Pos 1" },
-        { section: "Verse", original: "Am - Em - F - C / Dm - Am - E7 - Am", pentatonic: "Am | Pos 4, 5" },
-        { section: "Chorus", original: "F - G - C - Am / Dm - E7 - Am x2", pentatonic: "C Maj (Am) | Pos 2 -> Am Pos 1" },
-        { section: "Outro", original: "F - G - Am", pentatonic: "Am | Pos 1" }
+        { section: "Intro", original: "Am - C - G - F - G", pentatonic: "Am | Pos 1" },
+        { section: "Verse", original: "Am - C - G - F x2", pentatonic: "Am | Pos 4, 5" },
+        { section: "Pre-Chorus", original: "F - Am - C - E7", pentatonic: "Am | Pos 2" },
+        { section: "Interlude", original: "Am - C - G - Dm - Em", pentatonic: "Am | Pos 1" },
+        { section: "Chorus", original: "C - Am - G - Em - Dm / C - Am - Em - Dm - G", pentatonic: "C Maj (Am) | Pos 2 -> Am Pos 1" },
+        { section: "Verse 2", original: "Am - C - G - Em - Dm x2", pentatonic: "Am | Pos 1" },
+        { section: "Outro", original: "Am - C - G - Dm - Em x2 / Am - C - G - Dm", pentatonic: "Am | Pos 1" }
       ]
     },
     {
       id: "yonatan-razel-katonti",
       category: "hebrew",
       title: "יונתן רזאל - קטנתי",
-      key: "Em",
+      key: "Bm",
       tuning: "Standard",
       bpm: 72,
       time: "4/4",
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
-      layout: "open",
+      layout: "easy",
+      easyKey: "Am",
       rows: [
-        { section: "Intro", original: "Em - C - G - D x2", pentatonic: "Em | Pos 1" },
-        { section: "Verse", original: "Em - Bm - C - G / Am - Em - B7 - Em", pentatonic: "Em | Pos 4, 5" },
-        { section: "Chorus", original: "C - D - G - Em / Am - B7 - Em x2", pentatonic: "G Maj (Em) | Pos 2 -> Em Pos 1" },
-        { section: "Outro", original: "C - D - Em", pentatonic: "Em | Pos 1" }
+        { section: "Intro", original: "Bm - Bm/A - E/G# - A - G - G/F# - Em - F#m - Bm / G - D - F#m - G - Em - Bm - D - Em - C - Bm - A - G - A - Bm", easy: "Am - Am/G - D/F# - G - F - F/E - Dm - Em - Am / F - C - Em - F - Dm - Am - C - Dm - Bb - Am - G - F - G - Am", pentatonic: "Bm | Pos 1 (Easy: Am)" },
+        { section: "Verse", original: "Bm - A - D - Bm / F# - F#sus4 - E - D / C - A - D - Bm / Bm - F#m - G x2", easy: "Am - G - C - Am / E - Esus4 - D - C / Bb - G - C - Am / Am - Em - F x2", pentatonic: "Bm | Pos 4, 5 (Easy: Am)" },
+        { section: "Chorus", original: "Bm/A - Bm / A - E/G# / F#m - G / F# - F#sus4 - Em / Bm/A - Bm / A - E/G# / Bm - F#m - Em - F#m - G", easy: "Am/G - Am / G - D/F# / Em - F / E - Esus4 - Dm / Am/G - Am / G - D/F# / Am - Em - Dm - Em - F", pentatonic: "Bm | Pos 2 (Easy: Am)" },
+        { section: "Interlude", original: "G - D - F#m - G - Em - Bm - D - Em - C - Bm - A - G - A - Bm", easy: "F - C - Em - F - Dm - Am - C - Dm - Bb - Am - G - F - G - Am", pentatonic: "Bm | Pos 1 (Easy: Am)" },
+        { section: "Bridge", original: "D - G - F#m x2 / Bm - G - Bm / F# - F#sus4 - Em", easy: "C - F - Em x2 / Am - F - Am / E - Esus4 - Dm", pentatonic: "Bm | Pos 1 (Easy: Am)" },
+        { section: "Interlude 2", original: "Bm - F# - Bm - G x4", easy: "Am - E - Am - F x4", pentatonic: "Bm | Pos 1 (Easy: Am)" },
+        { section: "Outro", original: "Bm - G - Bm - F# x4", easy: "Am - F - Am - E x4", pentatonic: "Bm | Pos 1 (Easy: Am)" }
       ]
     },
     {
       id: "yonatan-razel-ten-li-et-hayom-haze",
       category: "hebrew",
       title: "יונתן רזאל - תן לי את היום הזה",
-      key: "Dm",
+      key: "F",
       tuning: "Standard",
       bpm: 80,
       time: "4/4",
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
       layout: "easy",
-      easyKey: "Am",
+      easyKey: "C",
       rows: [
-        { section: "Intro", original: "Dm - Bb - F - C x2", easy: "Am - F - C - G x2", pentatonic: "Dm | Pos 1 (Easy: Am)" },
-        { section: "Verse", original: "Dm - Am - Bb - F / Gm - Dm - A7 - Dm", easy: "Am - Em - F - C / Dm - Am - E7 - Am", pentatonic: "Dm | Pos 4, 5 (Easy: Am)" },
-        { section: "Chorus", original: "Bb - C - F - Dm / Gm - A7 - Dm x2", easy: "F - G - C - Am / Dm - E7 - Am x2", pentatonic: "F Maj (Dm) | Pos 2 (Easy: C Maj)" },
-        { section: "Outro", original: "Bb - C - Dm", easy: "F - G - Am", pentatonic: "Dm | Pos 1 (Easy: Am)" }
+        { section: "Intro", original: "F - Am - Bb", easy: "C - Em - F", pentatonic: "F Maj (Dm) | Pos 1 (Easy: C Maj)" },
+        { section: "Verse", original: "F - Bb - F / F - Bb x3", easy: "C - F - C / C - F x3", pentatonic: "F Maj (Dm) | Pos 4, 5 (Easy: C Maj)" },
+        { section: "Chorus", original: "Bb - Am - Dm / F - Am - Dm / F - C - Gm", easy: "F - Em - Am / C - Em - Am / C - G - Dm", pentatonic: "F Maj (Dm) | Pos 2 (Easy: C Maj)" },
+        { section: "Interlude", original: "Bb - F - Bb", easy: "F - C - F", pentatonic: "F Maj (Dm) | Pos 1 (Easy: C Maj)" },
+        { section: "Verse 2 (Key Shift)", original: "G - C/G - G / G - C/G x3", easy: "D - G/D - D / D - G/D x3", pentatonic: "F Maj (Dm) | Pos 1 (Easy: C Maj)" },
+        { section: "Chorus 2", original: "C - Bm - Em / G - Bm - Em / G - D - Am x2", easy: "G - F#m - Bm / D - F#m - Bm / D - A - Em x2", pentatonic: "F Maj (Dm) | Pos 1 (Easy: C Maj)" },
+        { section: "Bridge", original: "Ebmaj7 - Gm x3 / C - Gm / Gm - Dm - Gm - Dm - Gm / Bb - F - C / F - Cm / Bb", easy: "Bbmaj7 - Dm x3 / G - Dm / Dm - Am - Dm - Am - Dm / F - C - G / C - Gm / F", pentatonic: "F Maj (Dm) | Pos 1 (Easy: C Maj)" },
+        { section: "Interlude 2", original: "Eb/Bb - Bb - Eb/Bb / F x4", easy: "Bb/F - F - Bb/F / C x4", pentatonic: "F Maj (Dm) | Pos 1 (Easy: C Maj)" },
+        { section: "Outro", original: "C - Bm - Em / G - Bm - Em / G - D - Am x4 / F x4", easy: "G - F#m - Bm / D - F#m - Bm / D - A - Em x4 / C x4", pentatonic: "F Maj (Dm) | Pos 1 (Easy: C Maj)" }
       ]
     },
     {
       id: "yaakov-shwekey-im-eshkachech",
       category: "hebrew",
       title: "יעקב שוואקי - אם אשכחך",
-      key: "Cm",
+      key: "Am",
       tuning: "Standard",
       bpm: 76,
       time: "4/4",
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
-      layout: "easy",
-      easyKey: "Am",
+      layout: "open",
       rows: [
-        { section: "Intro", original: "Cm - Ab - Eb - Bb x2", easy: "Am - F - C - G x2", pentatonic: "Cm | Pos 1 (Easy: Am)" },
-        { section: "Verse", original: "Cm - Gm - Ab - Eb / Fm - Cm - G7 - Cm", easy: "Am - Em - F - C / Dm - Am - E7 - Am", pentatonic: "Cm | Pos 4, 5 (Easy: Am)" },
-        { section: "Chorus", original: "Ab - Bb - Eb - Cm / Fm - G7 - Cm x2", easy: "F - G - C - Am / Dm - E7 - Am x2", pentatonic: "Eb Maj (Cm) | Pos 2 (Easy: C Maj)" },
-        { section: "Outro", original: "Ab - Bb - Cm", easy: "F - G - Am", pentatonic: "Cm | Pos 1 (Easy: Am)" }
+        { section: "Intro", original: "F - G - Am - Am/G - F - G - C / Em - Dm / F - G - Am - F - G - Am", pentatonic: "Am | Pos 1" },
+        { section: "Verse (Part A)", original: "Em - Am x2 / Dm - C - Am - G - F - Em - Dm", pentatonic: "Am | Pos 4, 5" },
+        { section: "Verse (Part B)", original: "Em - Am x2 / G - C - Am - G - F - Em - Dm", pentatonic: "Am | Pos 2" },
+        { section: "Verse (Part C)", original: "G - F - Dm - G - Am / Am - G - F - Dm - F - Em - Am", pentatonic: "Am | Pos 1" }
       ]
     },
     {
       id: "yaakov-shwekey-esh",
       category: "hebrew",
       title: "יעקב שוואקי - אש",
-      key: "Bm",
+      key: "F#m",
       tuning: "Standard",
       bpm: 128,
       time: "4/4",
@@ -1573,27 +1582,34 @@ const SongbookStore = (() => {
       layout: "easy",
       easyKey: "Am",
       rows: [
-        { section: "Intro", original: "Bm - G - D - A x2", easy: "Am - F - C - G x2", pentatonic: "Bm | Pos 1 (Easy: Am)" },
-        { section: "Verse", original: "Bm - F#m - G - D / Em - Bm - F#7 - Bm", easy: "Am - Em - F - C / Dm - Am - E7 - Am", pentatonic: "Bm | Pos 4, 5 (Easy: Am)" },
-        { section: "Chorus", original: "G - A - D - Bm / Em - F#7 - Bm x2", easy: "F - G - C - Am / Dm - E7 - Am x2", pentatonic: "D Maj (Bm) | Pos 2 (Easy: C Maj)" },
-        { section: "Outro", original: "G - A - Bm -> Bm", easy: "F - G - Am -> Am", pentatonic: "Bm | Pos 1 (Easy: Am)" }
+        { section: "Intro", original: "E - A - D - F#m / F#m - D - A - E", easy: "G - C - F - Am / Am - F - C - G", pentatonic: "F#m | Pos 1 (Easy: Am)" },
+        { section: "Verse", original: "F#m - E - Esus4 - D - Bm - E - F#m x2", easy: "Am - G - Gsus4 - F - Dm - G - Am x2", pentatonic: "F#m | Pos 4, 5 (Easy: Am)" },
+        { section: "Pre-Chorus", original: "F#m - C#m - E - D / D - E - D", easy: "Am - Em - G - F / F - G - F", pentatonic: "F#m | Pos 2 (Easy: Am)" },
+        { section: "Chorus", original: "D - F#m - E - A x2 / E - A - D - F#m x2", easy: "F - Am - G - C x2 / G - C - F - Am x2", pentatonic: "F#m | Pos 1 (Easy: Am)" },
+        { section: "Interlude", original: "F#m - D - A - E - F#m - D - A - F#m", easy: "Am - F - C - G - Am - F - C - Am", pentatonic: "F#m | Pos 1 (Easy: Am)" },
+        { section: "Bridge", original: "D - E - F#m - E - D - E - F#m / F#m - E - E - F#m x4", easy: "F - G - Am - G - F - G - Am / Am - G - G - Am x4", pentatonic: "F#m | Pos 1 (Easy: Am)" },
+        { section: "Outro", original: "F#m - D - A - E - F#m - D - A - E -> F#m", easy: "Am - F - C - G - Am - F - C - G -> Am", pentatonic: "F#m | Pos 1 (Easy: Am)" }
       ]
     },
     {
       id: "yaakov-shwekey-eshet-chayil",
       category: "hebrew",
       title: "יעקב שוואקי - אשת חיל",
-      key: "G",
+      key: "F#",
       tuning: "Standard",
       bpm: 82,
       time: "4/4",
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
       layout: "open",
       rows: [
-        { section: "Intro", original: "G - D - Em - C x2", pentatonic: "G Maj (Em) | Pos 2" },
-        { section: "Verse", original: "G - D - Em - Bm / C - G - Am - D", pentatonic: "G Maj (Em) | Pos 4, 5" },
-        { section: "Chorus", original: "G - D - Em - C / G - D - G x2", pentatonic: "G Maj (Em) | Pos 1, 2" },
-        { section: "Outro", original: "C - D - G", pentatonic: "G Maj (Em) | Pos 2" }
+        { section: "Intro", original: "F# - F#sus4 x2 / F# - G#m7b5 - G - F# x2", pentatonic: "F# Maj (D#m) | Pos 2" },
+        { section: "Verse", original: "F# - C#/F - F# - B - C# - F# / F# - C# - C#sus4 - G#m - D#m/C# - D#m - C#/F x2", pentatonic: "F# Maj (D#m) | Pos 4, 5" },
+        { section: "Chorus", original: "C# - B/D# - C#/F - F# - B - B/D# - C#/F - F# x2 / F# - C# - B/D# - C#/F - F# - B/D - B/D# - C#/F - F#", pentatonic: "F# Maj (D#m) | Pos 1, 2" },
+        { section: "Interlude", original: "Bm - F# - G#m7 - G#m7b5 - F#", pentatonic: "F# Maj (D#m) | Pos 2" },
+        { section: "Verse 2", original: "F# - C# - F# - B - C# - F# / C#/F - F# - C# - C#sus4 - G#m - C# - D#m - C#/F / G - B/D - D#m", pentatonic: "F# Maj (D#m) | Pos 2" },
+        { section: "Chorus (Key Shift)", original: "D - Am - Em/D - Em - D/F# / D - C - Em - D/F# - G - C - C/E - D/F# - G / G - D - Em - D/F# - G - C - C/E - D/F# - G", pentatonic: "F# Maj (D#m) | Pos 2" },
+        { section: "Interlude 2", original: "G - Em - Am - Dsus4 - D - G - D/F# - Em - Em/D - Am - Dsus4 - D - G", pentatonic: "F# Maj (D#m) | Pos 2" },
+        { section: "Outro", original: "G - D/F# - G - C - D/F# - G", pentatonic: "F# Maj (D#m) | Pos 2" }
       ]
     },
     {
@@ -1608,10 +1624,13 @@ const SongbookStore = (() => {
       layout: "easy",
       easyKey: "C",
       rows: [
-        { section: "Intro", original: "F - C - Dm - Bb x2", easy: "C - G - Am - F x2", pentatonic: "F Maj (Dm) | Pos 1 (Easy: C Maj)" },
-        { section: "Verse", original: "F - C - Dm - Am / Bb - F - Gm - C", easy: "C - G - Am - Em / F - C - Dm - G", pentatonic: "F Maj (Dm) | Pos 4, 5 (Easy: C Maj)" },
-        { section: "Chorus", original: "F - C - Dm - Bb / F - C - F x2", easy: "C - G - Am - F / C - G - C x2", pentatonic: "F Maj (Dm) | Pos 2 (Easy: C Maj)" },
-        { section: "Outro", original: "Bb - C - F", easy: "F - G - C", pentatonic: "F Maj (Dm) | Pos 1 (Easy: C Maj)" }
+        { section: "Intro", original: "F - Fadd9 x2 / F - Bb - F - Bb - Gm - C - F x2", easy: "C - Cadd9 x2 / C - F - C - F - Dm - G - C x2", pentatonic: "F Maj (Dm) | Pos 1 (Easy: C Maj)" },
+        { section: "Verse", original: "Bb - Am - Dm - C - F / F - C - Csus4 - Gm - F x2", easy: "F - Em - Am - G - C / C - G - Gsus4 - Dm - C x2", pentatonic: "F Maj (Dm) | Pos 4, 5 (Easy: C Maj)" },
+        { section: "Chorus", original: "Bb - Am - Dm / Dm - Am - Gm / Gm - Am - Dm / Dm - C - Csus4 - Bb", easy: "F - Em - Am / Am - Em - Dm / Dm - Em - Am / Am - G - Gsus4 - F", pentatonic: "F Maj (Dm) | Pos 2 (Easy: C Maj)" },
+        { section: "Interlude", original: "F - Bb - F - Bb - Gm - C - F", easy: "C - F - C - F - Dm - G - C", pentatonic: "F Maj (Dm) | Pos 1 (Easy: C Maj)" },
+        { section: "Bridge", original: "Bb - Am - Bb - Csus4 - C - Am - Bb - Gm - Csus4 - C - F", easy: "F - Em - F - Gsus4 - G - Em - F - Dm - Gsus4 - G - C", pentatonic: "F Maj (Dm) | Pos 1 (Easy: C Maj)" },
+        { section: "Final Chorus (Key Shift)", original: "B - Bbm - Ebm / Ebm - Bbm - Abm / Abm - Bbm - Ebm / Ebm - Db - B", easy: "Gb - Fm - Bbm / Bbm - Fm - Ebm / Ebm - Fm - Bbm / Bbm - Ab - Gb", pentatonic: "F Maj (Dm) | Pos 1 (Easy: C Maj)" },
+        { section: "Outro", original: "Gb - B x2 -> F", easy: "Db - Gb x2 -> C", pentatonic: "F Maj (Dm) | Pos 1 (Easy: C Maj)" }
       ]
     },
     {
@@ -1643,17 +1662,19 @@ const SongbookStore = (() => {
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
       layout: "open",
       rows: [
-        { section: "Intro", original: "Am - F - C - G x2", pentatonic: "Am | Pos 1" },
-        { section: "Verse", original: "Am - Dm - G - C / F - Dm - E7 - Am", pentatonic: "Am | Pos 4, 5" },
-        { section: "Chorus", original: "Am - F - C - G / Am - Dm - E7 - Am x2", pentatonic: "C Maj (Am) | Pos 2 -> Am Pos 1" },
-        { section: "Outro", original: "F - G - Am -> Am", pentatonic: "Am | Pos 1" }
+        { section: "Verse (Part A)", original: "C - F - Am / Am - G - C - F - Am - G", pentatonic: "Am | Pos 1" },
+        { section: "Verse (Part B)", original: "Am - G - F - Am / Am - G - F / Am - G - F - Am / F - G - Am / G - F - E", pentatonic: "Am | Pos 4, 5" },
+        { section: "Chorus", original: "Am x2 / Am - E - Dm - F / Am / Dm - F - E - F", pentatonic: "C Maj (Am) | Pos 2 -> Am Pos 1" },
+        { section: "Interlude", original: "Am - C - Am x2", pentatonic: "Am | Pos 1" },
+        { section: "Bridge", original: "F - Am / Am - E - G - F / Am x3 / Am - E - Dm - F / Am / Em - Dm - F - Am", pentatonic: "Am | Pos 1" },
+        { section: "Outro", original: "C - Am x2 -> Am", pentatonic: "Am | Pos 1" }
       ]
     },
     {
       id: "yaakov-shwekey-ledavid",
       category: "hebrew",
       title: "יעקב שוואקי - לדוד",
-      key: "Bm",
+      key: "F#m",
       tuning: "Standard",
       bpm: 76,
       time: "4/4",
@@ -1661,28 +1682,32 @@ const SongbookStore = (() => {
       layout: "easy",
       easyKey: "Am",
       rows: [
-        { section: "Intro", original: "Bm - G - D - A x2", easy: "Am - F - C - G x2", pentatonic: "Bm | Pos 1 (Easy: Am)" },
-        { section: "Verse", original: "Bm - F#m - G - D / Em - Bm - F#7 - Bm", easy: "Am - Em - F - C / Dm - Am - E7 - Am", pentatonic: "Bm | Pos 4, 5 (Easy: Am)" },
-        { section: "Chorus", original: "G - A - D - Bm / Em - F#7 - Bm x2", easy: "F - G - C - Am / Dm - E7 - Am x2", pentatonic: "D Maj (Bm) | Pos 2 (Easy: C Maj)" },
-        { section: "Bridge", original: "Em - A - D - G / Em - F#7 - Bm", easy: "Dm - G - C - F / Dm - E7 - Am", pentatonic: "Bm | Pos 3, 4 (Easy: Am)" },
-        { section: "Outro", original: "G - A - Bm -> Bm", easy: "F - G - Am -> Am", pentatonic: "Bm | Pos 1 (Easy: Am)" }
+        { section: "Intro", original: "F#m - E - Bm x2 / Bm - E - F#m x2", easy: "Am - G - Dm x2 / Dm - G - Am x2", pentatonic: "F#m | Pos 1 (Easy: Am)" },
+        { section: "Verse", original: "F#m - Bm - E - F#m / F#m - E - Esus4 - Bm - A / F#m - Bm - E - F#m / C#m - E - Esus4 - Bm - D", easy: "Am - Dm - G - Am / Am - G - Gsus4 - Dm - C / Am - Dm - G - Am / Em - G - Gsus4 - Dm - F", pentatonic: "F#m | Pos 4, 5 (Easy: Am)" },
+        { section: "Chorus", original: "E - F#m - E - D / F#m - E - D / E - Bm - F#m x2", easy: "G - Am - G - F / Am - G - F / G - Dm - Am x2", pentatonic: "F#m | Pos 2 (Easy: Am)" },
+        { section: "Interlude", original: "D - E - F#m x2", easy: "F - G - Am x2", pentatonic: "F#m | Pos 3, 4 (Easy: Am)" },
+        { section: "Outro", original: "F#m - Bm - F#m x2 -> F#m", easy: "Am - Dm - Am x2 -> Am", pentatonic: "F#m | Pos 1 (Easy: Am)" }
       ]
     },
     {
       id: "yaakov-shwekey-mah-mah-mah",
       category: "hebrew",
       title: "יעקב שוואקי - מה מה מה",
-      key: "C",
+      key: "Am",
       tuning: "Standard",
       bpm: 132,
       time: "4/4",
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
       layout: "open",
       rows: [
-        { section: "Intro", original: "C - G - Am - F x2", pentatonic: "C Maj (Am) | Pos 1" },
-        { section: "Verse", original: "C - G - Am - Em / F - C - Dm - G", pentatonic: "C Maj (Am) | Pos 4, 5" },
-        { section: "Chorus", original: "C - G - Am - F / C - G - C x2", pentatonic: "C Maj (Am) | Pos 2" },
-        { section: "Outro", original: "F - G - C -> C", pentatonic: "C Maj (Am) | Pos 2" }
+        { section: "Intro", original: "Am - G - Em - G - Am x2", pentatonic: "Am | Pos 1" },
+        { section: "Verse", original: "Em - G - Am / Am - G - F - Am / F - G - Am / Am - G/G# - G", pentatonic: "Am | Pos 4, 5" },
+        { section: "Chorus", original: "Dm - G - C / C - G/B - Am / Dm - G - C / Em - Dm", pentatonic: "Am | Pos 2" },
+        { section: "Chorus (Ending)", original: "Dm - G - C / C - G/B - Am / F - G - C / Am - G - F", pentatonic: "Am | Pos 2" },
+        { section: "Bridge (Key Shift)", original: "F - G - Em - Am - F - Bbm / Ebm - Ab - Bbm / Bbm - Ab - Gb - Bbm / Gb - Ab - Bbm", pentatonic: "Am | Pos 2" },
+        { section: "Interlude", original: "Em - Am x2", pentatonic: "Am | Pos 2" },
+        { section: "Verse (Key Shift)", original: "Ebm - Ab - Db / Ab - Bbm / Ebm - Ab - Db / Ab - Gb - Fm - Ebm", pentatonic: "Am | Pos 2" },
+        { section: "Outro", original: "Bbm - Ab - Gb - Ab - Bbm", pentatonic: "Am | Pos 2" }
       ]
     },
     {
@@ -1707,41 +1732,46 @@ const SongbookStore = (() => {
       id: "shuli-rand-hamelech-basade",
       category: "hebrew",
       title: "שולי רנד - המלך בשדה",
-      key: "Am",
+      key: "Em",
       tuning: "Standard",
       bpm: 84,
       time: "4/4",
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
       layout: "open",
       rows: [
-        { section: "Intro", original: "Am - Dm - G - C / F - Dm - E7 - Am", pentatonic: "Am | Pos 1" },
-        { section: "Verse", original: "Am - G - F - E7 / Am - Dm - E7 - Am", pentatonic: "Am | Pos 4, 5" },
-        { section: "Chorus", original: "Dm - G - C - Am / Dm - E7 - Am x2", pentatonic: "Am | Pos 1, 2" },
-        { section: "Outro", original: "F - E7 - Am", pentatonic: "Am | Pos 1" }
+        { section: "Intro", original: "Am - C - Em - D", pentatonic: "Em | Pos 1" },
+        { section: "Verse", original: "C - Am - D - Em x2", pentatonic: "Em | Pos 4, 5" },
+        { section: "Chorus", original: "Em - Am - G - D / Em - Am - G - D - Am", pentatonic: "Em | Pos 1, 2" },
+        { section: "Bridge", original: "Am - Em - G - D / Am - Em - D - G", pentatonic: "Em | Pos 1" },
+        { section: "Outro", original: "Am - C - Em - D", pentatonic: "Em | Pos 1" }
       ]
     },
     {
       id: "shuli-rand-lev-lavan",
       category: "hebrew",
       title: "שולי רנד - לב לבן",
-      key: "Em",
+      key: "Cm",
       tuning: "Standard",
       bpm: 88,
       time: "4/4",
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
-      layout: "open",
+      layout: "easy",
+      easyKey: "Am",
       rows: [
-        { section: "Intro", original: "Em - C - G - D x2", pentatonic: "Em | Pos 1" },
-        { section: "Verse", original: "Em - Am - D - G / C - Am - B7 - Em", pentatonic: "Em | Pos 4, 5" },
-        { section: "Chorus", original: "C - D - G - Em / Am - B7 - Em x2", pentatonic: "G Maj (Em) | Pos 2 -> Em Pos 1" },
-        { section: "Outro", original: "C - B7 - Em", pentatonic: "Em | Pos 1" }
+        { section: "Intro", original: "Cm", easy: "Am", pentatonic: "Cm | Pos 1 (Easy: Am)" },
+        { section: "Verse", original: "Bb - Eb - Bb - Cm / Gm - Bb - Cm / Bb - Eb - Bb - Cm x2", easy: "G - C - G - Am / Em - G - Am / G - C - G - Am x2", pentatonic: "Cm | Pos 4, 5 (Easy: Am)" },
+        { section: "Pre-Chorus", original: "Gm - Bb - Cm - Fm / Bb - Eb - Bb - Cm - Fm / Gm - Bb - Cm - Fm / Cm - Bb - Ab - Bb - Ab", easy: "Em - G - Am - Dm / G - C - G - Am - Dm / Em - G - Am - Dm / Am - G - F - G - F", pentatonic: "Cm | Pos 2 (Easy: Am)" },
+        { section: "Chorus", original: "Eb - Cm - Gm - Eb - Ab - Bb x2 / Cm - Bb - Cm", easy: "C - Am - Em - C - F - G x2 / Am - G - Am", pentatonic: "Cm | Pos 1 (Easy: Am)" },
+        { section: "Interlude", original: "Gm - Bb - Cm - Bb x2", easy: "Em - G - Am - G x2", pentatonic: "Cm | Pos 1 (Easy: Am)" },
+        { section: "Bridge", original: "Em - F - C/E / Dm - Em - F - G / Cm - Gm - Ab - Eb/G / Fm - G - Ab - Bb", easy: "C#m - D - A/C# / Bm - C#m - D - E / Am - Em - F - C/E / Dm - E - F - G", pentatonic: "Cm | Pos 1 (Easy: Am)" },
+        { section: "Outro", original: "Cm - Bb - Gm - Bb x2", easy: "Am - G - Em - G x2", pentatonic: "Cm | Pos 1 (Easy: Am)" }
       ]
     },
     {
       id: "shuli-rand-oneg-shabbat",
       category: "hebrew",
       title: "שולי רנד - עונג שבת",
-      key: "Dm",
+      key: "C#m",
       tuning: "Standard",
       bpm: 92,
       time: "4/4",
@@ -1749,10 +1779,14 @@ const SongbookStore = (() => {
       layout: "easy",
       easyKey: "Am",
       rows: [
-        { section: "Intro", original: "Dm - Gm - C - F / Bb - Gm - A7 - Dm", easy: "Am - Dm - G - C / F - Dm - E7 - Am", pentatonic: "Dm | Pos 1 (Easy: Am)" },
-        { section: "Verse", original: "Dm - C - Bb - A7 / Dm - Gm - A7 - Dm", easy: "Am - G - F - E7 / Am - Dm - E7 - Am", pentatonic: "Dm | Pos 4, 5 (Easy: Am)" },
-        { section: "Chorus", original: "Gm - C - F - Dm / Gm - A7 - Dm x2", easy: "Dm - G - C - Am / Dm - E7 - Am x2", pentatonic: "Dm | Pos 2 (Easy: Am)" },
-        { section: "Outro", original: "Bb - A7 - Dm", easy: "F - E7 - Am", pentatonic: "Dm | Pos 1 (Easy: Am)" }
+        { section: "Intro", original: "C#m - Emaj7 - F# - G#m / C#m - Emaj7 - D#", easy: "Am - Cmaj7 - D - Em / Am - Cmaj7 - B", pentatonic: "C#m | Pos 1 (Easy: Am)" },
+        { section: "Verse", original: "C#m - G#m x2 / D# - C#m - Emaj7 / C#m - G#m x2 / G#m - D#m - C#m / C#m - G#m x3 / D#m - Emaj7", easy: "Am - Em x2 / B - Am - Cmaj7 / Am - Em x2 / Em - Bm - Am / Am - Em x3 / Bm - Cmaj7", pentatonic: "C#m | Pos 4, 5 (Easy: Am)" },
+        { section: "Pre-Chorus", original: "C#m - G#m / G#m - C#m - G#m / C#m / G#m - D#m - Emaj7", easy: "Am - Em / Em - Am - Em / Am / Em - Bm - Cmaj7", pentatonic: "C#m | Pos 2 (Easy: Am)" },
+        { section: "Chorus", original: "B - F# - C#m x2 / G#m - D#m - F# - E / G#m - D#m - C#m x2", easy: "G - D - Am x2 / Em - Bm - D - C / Em - Bm - Am x2", pentatonic: "C#m | Pos 1 (Easy: Am)" },
+        { section: "Bridge", original: "B/D# - Emaj7 / D#m - C#m - G#m / D#m - E / G#m - D# - A#m7b5 - C#m/B - C#m", easy: "G/B - Cmaj7 / Bm - Am - Em / Bm - C / Em - B - F#m7b5 - Am/G - Am", pentatonic: "C#m | Pos 1 (Easy: Am)" },
+        { section: "Verse 2", original: "G#m - C#m x2 / D#m - Emaj7 - C#m x2", easy: "Em - Am x2 / Bm - Cmaj7 - Am x2", pentatonic: "C#m | Pos 1 (Easy: Am)" },
+        { section: "Interlude", original: "C#m - D# - C#m - C#m x4", easy: "Am - B - Am - Am x4", pentatonic: "C#m | Pos 1 (Easy: Am)" },
+        { section: "Outro", original: "C#m - C#m - C#m - D# x4", easy: "Am - Am - Am - B x4", pentatonic: "C#m | Pos 1 (Easy: Am)" }
       ]
     },
     {
@@ -1766,11 +1800,12 @@ const SongbookStore = (() => {
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
       layout: "open",
       rows: [
-        { section: "Intro", original: "G - D - Em - C x2", pentatonic: "G Maj (Em) | Pos 2" },
-        { section: "Verse", original: "G - D - Em - C x2", pentatonic: "G Maj (Em) | Pos 4" },
-        { section: "Pre-Chorus", original: "Am - Em - C - D", pentatonic: "Em | Pos 3, 4" },
-        { section: "Chorus", original: "G - D - Em - C x2", pentatonic: "G Maj (Em) | Pos 1, 2" },
-        { section: "Outro", original: "G - D - Em - C -> G", pentatonic: "G Maj (Em) | Pos 2" }
+        { section: "Verse", original: "G - C - Em - C - G - D x2", pentatonic: "G Maj (Em) | Pos 4" },
+        { section: "Pre-Chorus", original: "D - C - Em - Am / Em - Am - D - F x2 / C - Eb", pentatonic: "Em | Pos 3, 4" },
+        { section: "Chorus", original: "C - G - Em - C - G - D x2", pentatonic: "G Maj (Em) | Pos 1, 2" },
+        { section: "Interlude", original: "C - Em - C - D - G", pentatonic: "G Maj (Em) | Pos 1, 2" },
+        { section: "Bridge", original: "C - Em - D - C - Bm - Am / Em - B7 / Cm - C", pentatonic: "G Maj (Em) | Pos 2" },
+        { section: "Outro", original: "G - C - Em - C x2", pentatonic: "G Maj (Em) | Pos 2" }
       ]
     },
     {
@@ -1784,11 +1819,10 @@ const SongbookStore = (() => {
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
       layout: "open",
       rows: [
-        { section: "Intro", original: "Em - C - G - D x2", pentatonic: "Em | Pos 1" },
-        { section: "Verse", original: "G - D - Em - C x2", pentatonic: "G Maj (Em) | Pos 2" },
-        { section: "Chorus", original: "Em - C - G - D x2", pentatonic: "Em | Pos 1, 2" },
-        { section: "Bridge", original: "Am - Em - C - D", pentatonic: "Em | Pos 4" },
-        { section: "Outro", original: "Em - C - G - D -> G", pentatonic: "G Maj (Em) | Pos 2" }
+        { section: "Verse", original: "G - D - C - D x2", pentatonic: "G Maj (Em) | Pos 2" },
+        { section: "Chorus", original: "D - G - C - G / D - Em - C - G - D / Em - C - D - G", pentatonic: "Em | Pos 1, 2" },
+        { section: "Bridge", original: "D - C - D", pentatonic: "Em | Pos 4" },
+        { section: "Final Chorus", original: "D - G - C - G / D - Em - C - G - D / Em - C - G / D - G - C - G / D - Em - C - G - D - Em / C - D - G", pentatonic: "G Maj (Em) | Pos 4" }
       ]
     },
     {
@@ -1803,11 +1837,10 @@ const SongbookStore = (() => {
       layout: "easy",
       easyKey: "G",
       rows: [
-        { section: "Intro", original: "E - B - C#m - A x2", easy: "G - D - Em - C x2", pentatonic: "E Maj (C#m) | Pos 1 (Easy: G Maj)" },
-        { section: "Verse", original: "E - B - C#m - A x2", easy: "G - D - Em - C x2", pentatonic: "E Maj (C#m) | Pos 4 (Easy: G Maj)" },
-        { section: "Pre-Chorus", original: "F#m - C#m - A - B", easy: "Am - Em - C - D", pentatonic: "C#m | Pos 3 (Easy: Em)" },
-        { section: "Chorus", original: "E - B - C#m - A x2", easy: "G - D - Em - C x2", pentatonic: "E Maj (C#m) | Pos 1, 2 (Easy: G Maj)" },
-        { section: "Outro", original: "E - B - C#m - A -> E", easy: "G - D - Em - C -> G", pentatonic: "E Maj (C#m) | Pos 1 (Easy: G Maj)" }
+        { section: "Verse", original: "B - E / A - B - C#m / E - B / A - B - C#m / A - G#m - F#m x2 / G#m - F#m - A - B", easy: "D - G / C - D - Em / G - D / C - D - Em / C - Bm - Am x2 / Bm - Am - C - D", pentatonic: "E Maj (C#m) | Pos 4 (Easy: G Maj)" },
+        { section: "Chorus", original: "B - E / B - C#m - A / B - E / C#m - A - B / A - F#m", easy: "D - G / D - Em - C / D - G / Em - C - D / C - Am", pentatonic: "E Maj (C#m) | Pos 1, 2 (Easy: G Maj)" },
+        { section: "Bridge", original: "G#m - F#m - A x2 / B - A", easy: "Bm - Am - C x2 / D - C", pentatonic: "E Maj (C#m) | Pos 3 (Easy: G Maj)" },
+        { section: "Outro", original: "B - E / B - C#m - A / B - E / C#m - A - B / A - F#m -> E", easy: "D - G / D - Em - C / D - G / Em - C - D / C - Am -> G", pentatonic: "E Maj (C#m) | Pos 1 (Easy: G Maj)" }
       ]
     },
 
@@ -1842,11 +1875,11 @@ const SongbookStore = (() => {
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
       layout: "open",
       rows: [
-        { section: "Intro", original: "G - C - G - D - G", pentatonic: "G Maj (Em) | Pos 2" },
+        { section: "Intro", original: "G - C - G - C - G - D / G - D - G - D", pentatonic: "G Maj (Em) | Pos 2" },
         { section: "Verse", original: "G - C - G - D x4", pentatonic: "G Maj/Min Hybrid | Pos 2" },
-        { section: "Chorus", original: "G - C - G - D x4", pentatonic: "G Maj (Em) | Pos 2" },
-        { section: "Solo", original: "C - G - D - G x2", pentatonic: "Gm + G Maj | Pos 1, 2" },
-        { section: "Outro", original: "G - C - G - D x4 -> G", pentatonic: "Gm | Pos 1 -> G Maj" }
+        { section: "Chorus", original: "G - Cadd9 - G/B - D - Cadd9 - G/B x2", pentatonic: "G Maj (Em) | Pos 2" },
+        { section: "Solo", original: "G - C - G/B - D - C - G/B x4", pentatonic: "Gm + G Maj | Pos 1, 2" },
+        { section: "Outro", original: "G - Cadd9 - G/B - D x4 -> D", pentatonic: "Gm | Pos 1 -> G Maj" }
       ]
     },
     {
@@ -1860,8 +1893,8 @@ const SongbookStore = (() => {
       strum: "↓ ↓ ↑ ↓ ↑ (D D U D U)",
       layout: "open",
       rows: [
-        { section: "Intro", original: "A - F#m - D - E x2", pentatonic: "A Maj (F#m) | Pos 1" },
-        { section: "Verse", original: "A - F#m - D - Dm", pentatonic: "A Maj (F#m) | Pos 2 (F on Dm)" },
+        { section: "Intro", original: "A - F#m - D - Dm / A - F#m - D - E", pentatonic: "A Maj (F#m) | Pos 1" },
+        { section: "Verse", original: "A - D - F#m - D x2", pentatonic: "A Maj (F#m) | Pos 2 (F on Dm)" },
         { section: "Pre-Chorus", original: "E - F#m - G - D - E", pentatonic: "A Maj (F#m) | Pos 2" },
         { section: "Chorus", original: "A - F#m - D - Dm / A - F#m - D - E / A - F#m - D - Dm / Bm - E - C#m - F#m - E - D - Dm", pentatonic: "A Maj (F#m) | Pos 1, 2 (F on Dm)" },
         { section: "Bridge", original: "F#m - E - D x2", pentatonic: "F#m | Pos 4" },
@@ -1882,8 +1915,9 @@ const SongbookStore = (() => {
       rows: [
         { section: "Intro", original: "E - A - C#m - B - A", easy: "G - C - Em - D - C", pentatonic: "C#m | Pos 1 (Easy: Em)" },
         { section: "Verse", original: "C#m - B - A - G#m - A - B", easy: "Em - D - C - Bm - C - D", pentatonic: "E Maj (C#m) | Pos 4 (Easy: G Maj)" },
+        { section: "Pre-Chorus", original: "C#m - B - A - B", easy: "Em - D - C - D", pentatonic: "E Maj (C#m) | Pos 1, 2 (Easy: G Maj)" },
         { section: "Chorus", original: "E - B - F#m - C#m - B / E - B - A - C#m - B", easy: "G - D - Am - Em - D / G - D - C - Em - D", pentatonic: "E Maj (C#m) | Pos 1, 2 (Easy: G Maj)" },
-        { section: "Bridge", original: "D - G - A / B - A - B", easy: "F - Bb - C / D - C - D", pentatonic: "E Maj (C#m) | Pos 3 (Easy: G Maj)" },
+        { section: "Bridge", original: "D - G - A / D - G - A - Bm / A - G - D/F# - A", easy: "F - Bb - C / F - Bb - C - Dm / C - Bb - F/A - C", pentatonic: "E Maj (C#m) | Pos 3 (Easy: G Maj)" },
         { section: "Outro", original: "E - B - C#m - B - A x4", easy: "G - D - Em - D - C x4", pentatonic: "E Maj (C#m) | Pos 1 (Easy: G Maj)" }
       ]
     },
@@ -1900,8 +1934,9 @@ const SongbookStore = (() => {
       easyKey: "G",
       rows: [
         { section: "Intro", original: "Bb - F - Bb - F x2", easy: "C - G - C - G x2", pentatonic: "F Maj (Dm) | Pos 1 (Easy: G Maj)" },
-        { section: "Verse", original: "Bb - F - Bb - F x2 / Bb - C - F", easy: "C - G - C - G x2 / C - D - G", pentatonic: "F Maj (Dm) | Pos 4 (Easy: G Maj)" },
-        { section: "Chorus", original: "Dm - C - Bb - F x2 / Bb - F - Bb - F / Dm - C - Bb - F", easy: "Em - D - C - G x2 / C - G - C - G / Em - D - C - G", pentatonic: "F Maj (Dm) | Pos 2 (Easy: G Maj)" },
+        { section: "Verse", original: "Bb - F - Bb - F / Am - Bb - F - Bb / Bb - C - F", easy: "C - G - C - G / Bm - C - G - C / C - D - G", pentatonic: "F Maj (Dm) | Pos 4 (Easy: G Maj)" },
+        { section: "Chorus", original: "Dm - C - Bb - F x2 / Bb - F - Bb - F / Dm - C - Bb / Bb - F", easy: "Em - D - C - G x2 / C - G - C - G / Em - D - C / C - G", pentatonic: "F Maj (Dm) | Pos 2 (Easy: G Maj)" },
+        { section: "Bridge", original: "Bb - C - F x2", easy: "C - D - G x2", pentatonic: "F Maj (Dm) | Pos 1 (Easy: G Maj)" },
         { section: "Outro", original: "Dm - C - Bb - F -> F", easy: "Em - D - C - G -> G", pentatonic: "F Maj (Dm) | Pos 1 (Easy: G Maj)" }
       ]
     },
@@ -1917,11 +1952,12 @@ const SongbookStore = (() => {
       layout: "easy",
       easyKey: "Am",
       rows: [
-        { section: "Intro", original: "Cm x4", easy: "Am x4", pentatonic: "Cm | Pos 1 (Easy: Am)" },
-        { section: "Verse", original: "Cm x4 / Cm - F", easy: "Am x4 / Am - D", pentatonic: "Cm | Pos 4 (Easy: Am)" },
-        { section: "Chorus", original: "Cm - Ab - Eb - Bb / Cm - Ab - Bb", easy: "Am - F - C - G / Am - F - G", pentatonic: "Cm | Pos 1, 2 (Easy: Am)" },
-        { section: "Bridge", original: "Ab - Bb x2 / Cm", easy: "F - G x2 / Am", pentatonic: "Cm | Pos 1 (Easy: Am)" },
-        { section: "Outro", original: "Cm - Ab - Eb - Bb / Cm - Ab - Bb -> Cm", easy: "Am - F - C - G / Am - F - G -> Am", pentatonic: "Cm | Pos 1 (Easy: Am)" }
+        { section: "Intro", original: "Cm - Ab - Fm x2", easy: "Am - F - Dm x2", pentatonic: "Cm | Pos 1 (Easy: Am)" },
+        { section: "Verse", original: "Cm - Ab - Bb/F - Fm x2", easy: "Am - F - G/D - Dm x2", pentatonic: "Cm | Pos 4 (Easy: Am)" },
+        { section: "Pre-Chorus", original: "Cm - Bb/D - Eb - F", easy: "Am - G/B - C - D", pentatonic: "Cm | Pos 1, 2 (Easy: Am)" },
+        { section: "Chorus", original: "G - Cm - Ab - Eb / Bb/D - Cm - Ab - Bb / Eb - Ab - Cm - Bb - Eb / Ab - Bb - Fm - G - Cm", easy: "E - Am - F - C / G/B - Am - F - G / C - F - Am - G - C / F - G - Dm - E - Am", pentatonic: "Cm | Pos 1, 2 (Easy: Am)" },
+        { section: "Bridge", original: "Cm - Bb/D - Eb - Fsus4 - F", easy: "Am - G/B - C - Dsus4 - D", pentatonic: "Cm | Pos 1 (Easy: Am)" },
+        { section: "Outro", original: "Ab - Bb - Fm - G - Cm", easy: "F - G - Dm - E - Am", pentatonic: "Cm | Pos 1 (Easy: Am)" }
       ]
     },
     {
@@ -1958,8 +1994,8 @@ const SongbookStore = (() => {
         { section: "Intro", original: "Db - Ab - Gb - Ab x2", easy: "C - G - F - G x2", pentatonic: "Db Maj (Bbm) | Pos 1 (Easy: C Maj)" },
         { section: "Verse", original: "Db - Ab - Gb - Ab / Db - Ab - Gb - Db - Ab", easy: "C - G - F - G / C - G - F - C - G", pentatonic: "Db Maj (Bbm) | Pos 2 (Easy: C Maj)" },
         { section: "Chorus", original: "Ebm - Db - Ebm / Db - Ebm / Db - Ab - Db", easy: "Dm - C - Dm / C - Dm / C - G - C", pentatonic: "Db Maj (Bbm) | Pos 1, 2 (Easy: C Maj)" },
-        { section: "Bridge", original: "B - E - B - Gb / Gb - Gbm - Db", easy: "Bb - Eb - Bb - F / F - Fm - C", pentatonic: "Db Maj (Bbm) | Pos 1 (Easy: C Maj)" },
-        { section: "Outro", original: "Gb - Ebm - Db -> Db", easy: "F - Dm - C -> C", pentatonic: "Db Maj (Bbm) | Pos 1 (Easy: C Maj)" }
+        { section: "Bridge", original: "B - E - B - Gb / Db - Ab - Eb - Ab", easy: "Bb - Eb - Bb - F / C - G - D - G", pentatonic: "Db Maj (Bbm) | Pos 1 (Easy: C Maj)" },
+        { section: "Outro", original: "Gb - Gbm - Db / Ab - Gb - Ebm - Db -> Db", easy: "F - Fm - C / G - F - Dm - C -> C", pentatonic: "Db Maj (Bbm) | Pos 1 (Easy: C Maj)" }
       ]
     },
     {
@@ -1973,11 +2009,11 @@ const SongbookStore = (() => {
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
       layout: "open",
       rows: [
-        { section: "Intro", original: "C - Am - G - F x2", pentatonic: "C Maj (Am) | Pos 1" },
-        { section: "Verse", original: "C - Am - G / Dm - Am / Bb - G - C / F - G - Am - G", pentatonic: "C Maj (Am) | Pos 2" },
+        { section: "Intro", original: "C - Am7 - Gsus4 - F x2", pentatonic: "C Maj (Am) | Pos 1" },
+        { section: "Verse", original: "C - Am - G / Dm - Am / Bb - Gsus4 - G x2", pentatonic: "C Maj (Am) | Pos 2" },
         { section: "Chorus", original: "F - G - Am / C - F / F - G - Am - G", pentatonic: "C Maj (Am) | Pos 1, 2" },
-        { section: "Bridge", original: "Dm - F - Am - Bb - G / Dm - F - C - G", pentatonic: "Am | Pos 4" },
-        { section: "Outro", original: "C - Am - G - F -> C", pentatonic: "C Maj (Am) | Pos 2" }
+        { section: "Bridge", original: "Dm - Em7 - F - G - Am - G / Dm - Em7 - F - G - C - G", pentatonic: "Am | Pos 4" },
+        { section: "Outro", original: "F - G - Am - C - G - F / F - G - Am - G - F - G -> C", pentatonic: "C Maj (Am) | Pos 2" }
       ]
     },
     {
@@ -2033,7 +2069,8 @@ const SongbookStore = (() => {
         { section: "Verse", original: "Am - Dm - G - C - G/B x4", standard: "Abm - Dbm - Gb - B - Gb/Bb x4", pentatonic: "Am | Pos 4 (Std: Abm)" },
         { section: "Chorus", original: "F - G - Am / F - G - C - G/B - Am / F - G - Am / F - G - C", standard: "E - Gb - Abm / E - Gb - B - Gb/Bb - Abm / E - Gb - Abm / E - Gb - B", pentatonic: "C Maj (Am) | Pos 2 (Std: B Maj)" },
         { section: "Solo", original: "F - G - Am x3 / F - G - C", standard: "E - Gb - Abm x3 / E - Gb - B", pentatonic: "Am | Pos 1, 2 (Std: Abm)" },
-        { section: "Outro", original: "F - G - C - G/B - Am / F - G - A", standard: "E - Gb - B - Gb/Bb - Abm / E - Gb - Ab", pentatonic: "Am | Pos 1 (Std: Abm)" }
+        { section: "Bridge", original: "Dm - G - C - G/B - Am x4", standard: "Dbm - Gb - B - Gb/Bb - Abm x4", pentatonic: "Am | Pos 1 (Std: Abm)" },
+        { section: "Outro", original: "F - G - Am - F - G - Am / F - G - E - F / F - G - C", standard: "E - Gb - Abm - E - Gb - Abm / E - Gb - Eb - E / E - Gb - B", pentatonic: "Am | Pos 1 (Std: Abm)" }
       ]
     },
     {
@@ -2049,10 +2086,10 @@ const SongbookStore = (() => {
       altHeader: "Original (Eb Tuning - Shapes)",
       stdHeader: "Standard Tuning (Key: Gb)",
       rows: [
-        { section: "Intro", original: "G - D - Am7 / G - D - C x2", standard: "Gb - Db - Abm7 / Gb - Db - B x2", pentatonic: "G Maj (Em) | Pos 2 (Std: Gb Maj)" },
+        { section: "Intro", original: "G - D - C x2", standard: "Gb - Db - B x2", pentatonic: "G Maj (Em) | Pos 2 (Std: Gb Maj)" },
         { section: "Verse", original: "G - D - Am7 / G - D - C x2", standard: "Gb - Db - Abm7 / Gb - Db - B x2", pentatonic: "G Maj (Em) | Pos 5 (Std: Gb Maj)" },
-        { section: "Chorus", original: "G - D - Am7 / G - D - C x2", standard: "Gb - Db - Abm7 / Gb - Db - B x2", pentatonic: "G Maj (Em) | Pos 1 (Std: Gb Maj)" },
-        { section: "Solo", original: "G - D - Am7 / G - D - C x4", standard: "Gb - Db - Abm7 / Gb - Db - B x4", pentatonic: "G Maj + Em | Pos 1, 2 (Std: Ebm)" },
+        { section: "Chorus", original: "G - D - C x4", standard: "Gb - Db - B x4", pentatonic: "G Maj (Em) | Pos 1 (Std: Gb Maj)" },
+        { section: "Solo", original: "G - D - C x4", standard: "Gb - Db - B x4", pentatonic: "G Maj + Em | Pos 1, 2 (Std: Ebm)" },
         { section: "Outro", original: "G - D - C -> G", standard: "Gb - Db - B -> Gb", pentatonic: "G Maj (Em) | Pos 2 (Std: Gb Maj)" }
       ]
     },
@@ -2090,9 +2127,9 @@ const SongbookStore = (() => {
       rows: [
         { section: "Intro", original: "G - C - F - C - G x2", standard: "Gb - B - E - B - Gb x2", pentatonic: "G Maj (Em) | Pos 2 (Std: Gb Maj)" },
         { section: "Chorus", original: "G - C - F - C - G x2", standard: "Gb - B - E - B - Gb x2", pentatonic: "G Maj (Em) | Pos 2 (Std: Gb Maj)" },
-        { section: "Verse", original: "G5 - F5 - C5 - G5 x4", standard: "Gb5 - E5 - B5 - Gb5 x4", pentatonic: "Gm | Pos 1 (Std: F#m)" },
-        { section: "Pre-Chorus", original: "D5 - C5 - G5 x2", standard: "Db5 - B5 - Gb5 x2", pentatonic: "Gm | Pos 4 (Std: F#m)" },
-        { section: "Outro", original: "G5 - F5 - C5 - G5 x8 -> G5", standard: "Gb5 - E5 - B5 - Gb5 x8 -> Gb5", pentatonic: "Gm | Pos 1, 2 (Std: F#m)" }
+        { section: "Verse", original: "G5 - Bb5 x3 / G5 - C5 - G5", standard: "Gb5 - A5 x3 / Gb5 - B5 - Gb5", pentatonic: "Gm | Pos 1 (Std: F#m)" },
+        { section: "Bridge", original: "D5 - C5 x4 / Bb5", standard: "Db5 - B5 x4 / A5", pentatonic: "G Maj (Em) | Pos 4 (Std: Gb Maj)" },
+        { section: "Outro", original: "G - C - F - C - G x4 -> G", standard: "Gb - B - E - B - Gb x4 -> Gb", pentatonic: "Gm | Pos 1, 2 (Std: F#m)" }
       ]
     },
     {
@@ -2165,7 +2202,7 @@ const SongbookStore = (() => {
       rows: [
         { section: "Intro", original: "Em - Am - C - D - Em x2", pentatonic: "Em | Pos 1" },
         { section: "Verse", original: "Em - D - C x3 / G - B7 - Em", pentatonic: "Em | Pos 4" },
-        { section: "Chorus", original: "C - A - D x2 / Em - D - C / G - B7 - Em", pentatonic: "Em | Pos 2 (C# on A)" },
+        { section: "Chorus", original: "C - A - D x2 / Em", pentatonic: "Em | Pos 2 (C# on A)" },
         { section: "Bridge / Solo", original: "Em - D - C x4 / G - B7 - Em", pentatonic: "Em | Pos 1" },
         { section: "Outro", original: "Em - Am - C - D - Em x2 -> Em", pentatonic: "Em | Pos 1" }
       ]
@@ -2174,17 +2211,19 @@ const SongbookStore = (() => {
       id: "michael-bolton-when-a-man-loves-a-woman",
       category: "english",
       title: "Michael Bolton - When a Man Loves a Woman",
-      key: "C",
+      key: "Db",
       tuning: "Standard",
       bpm: 66,
       time: "6/8",
       strum: "↓ ↓ ↑ ↓ ↑ (D D U D U)",
-      layout: "open",
+      layout: "easy",
+      easyKey: "C",
       rows: [
-        { section: "Intro", original: "C - G/B - Am - Am/G - F - G - C", pentatonic: "C Maj (Am) | Pos 2" },
-        { section: "Verse", original: "C - G/B - Am - Am/G / F - G - C - G", pentatonic: "C Maj (Am) | Pos 1" },
-        { section: "Chorus", original: "C - G - Am - Em / F - C - D7 - G", pentatonic: "C Maj + Am | Pos 1, 2" },
-        { section: "Outro", original: "C - G/B - Am - F - G - C", pentatonic: "C Maj (Am) | Pos 2" }
+        { section: "Intro", original: "Db - Ab - Bbm - Db / Gb - Db - Gb - Db - Ab", easy: "C - G - Am - C / F - C - F - C - G", pentatonic: "Db Maj (Bbm) | Pos 2 (Easy: C Maj)" },
+        { section: "Verse", original: "Db - Ab - Bbm - Ab / Gb - Ab - Db - Ab x2", easy: "C - G - Am - G / F - G - C - G x2", pentatonic: "Db Maj (Bbm) | Pos 1 (Easy: C Maj)" },
+        { section: "Chorus", original: "Gb - Db x2 / Gb - Db - Ab - Bbm / Eb - Cm - Ab", easy: "F - C x2 / F - C - G - Am / D - Bm - G", pentatonic: "Db Maj (Bbm) | Pos 1, 2 (Easy: C Maj)" },
+        { section: "Verse (Key Shift)", original: "D - A - Bm - D / G - A - D - A x2", easy: "Db - Ab - Bbm - Db / Gb - Ab - Db - Ab x2", pentatonic: "Db Maj (Bbm) | Pos 2 (Easy: C Maj)" },
+        { section: "Outro", original: "D - A - Bm - A x4 -> D", easy: "Db - Ab - Bbm - Ab x4 -> Db", pentatonic: "Db Maj (Bbm) | Pos 2 (Easy: C Maj)" }
       ]
     },
     {
@@ -2225,18 +2264,17 @@ const SongbookStore = (() => {
       id: "westlife-flying-without-wings",
       category: "english",
       title: "Westlife - Flying Without Wings",
-      key: "Bb",
+      key: "G",
       tuning: "Standard",
       bpm: 74,
       time: "4/4",
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
-      layout: "easy",
-      easyKey: "C",
+      layout: "open",
       rows: [
-        { section: "Intro", original: "Bb - F - Gm - Eb x2", easy: "C - G - Am - F x2", pentatonic: "Bb Maj (Gm) | Pos 1 (Easy: C Maj)" },
-        { section: "Verse", original: "Bb - F - Gm - Eb / Cm - F - Bb", easy: "C - G - Am - F / Dm - G - C", pentatonic: "Bb Maj (Gm) | Pos 2 (Easy: C Maj)" },
-        { section: "Chorus", original: "Bb - F - Gm - Eb / Bb - F - Bb x2", easy: "C - G - Am - F / C - G - C x2", pentatonic: "Bb Maj (Gm) | Pos 1, 2 (Easy: C Maj)" },
-        { section: "Outro", original: "Bb - F - Gm - Eb -> Bb", easy: "C - G - Am - F -> C", pentatonic: "Bb Maj (Gm) | Pos 2 (Easy: C Maj)" }
+        { section: "Verse", original: "G - Em - C - D x2 / G", pentatonic: "G Maj (Em) | Pos 1" },
+        { section: "Chorus", original: "C - D / Em - D - G / C - Cm / D", pentatonic: "G Maj (Em) | Pos 2" },
+        { section: "Refrain", original: "C - D - C - D - G", pentatonic: "G Maj (Em) | Pos 1, 2" },
+        { section: "Outro", original: "G - Em - C - D -> G", pentatonic: "G Maj (Em) | Pos 2" }
       ]
     },
     {
@@ -2250,27 +2288,29 @@ const SongbookStore = (() => {
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
       layout: "open",
       rows: [
-        { section: "Intro", original: "C - G - Am - F x2", pentatonic: "C Maj (Am) | Pos 2" },
-        { section: "Verse", original: "C - G - Am - Em / F - C - Dm - G", pentatonic: "C Maj (Am) | Pos 1" },
-        { section: "Chorus", original: "C - G - Am - F / C - G - C x2", pentatonic: "C Maj (Am) | Pos 2" },
-        { section: "Outro", original: "D - A - Bm - G -> D (Key Shift)", pentatonic: "D Maj (Bm) | Pos 2 (Key Shift +2)" }
+        { section: "Intro", original: "C - G - Em - Am - F - G", pentatonic: "C Maj (Am) | Pos 2" },
+        { section: "Verse", original: "C - G - Em - Am - F - G x2 / F - G - C - Am - Dm - F - G", pentatonic: "C Maj (Am) | Pos 1" },
+        { section: "Chorus", original: "F - C x2 / F - C - Am7 - D - G x2", pentatonic: "C Maj (Am) | Pos 2" },
+        { section: "Bridge", original: "E - Am - D - G x2", pentatonic: "C Maj (Am) | Pos 2" },
+        { section: "Outro", original: "G - D x2 / G - D - Bm - E - A x2 -> D (Key Shift)", pentatonic: "D Maj (Bm) | Pos 2 (Key Shift +2)" }
       ]
     },
     {
       id: "westlife-swear-it-again",
       category: "english",
       title: "Westlife - Swear It Again",
-      key: "G",
+      key: "A",
       tuning: "Standard",
       bpm: 82,
       time: "4/4",
       strum: "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
-      layout: "open",
+      layout: "easy",
+      easyKey: "G",
       rows: [
-        { section: "Intro", original: "G - D - Em - C x2", pentatonic: "G Maj (Em) | Pos 2" },
-        { section: "Verse", original: "G - D - Em - Bm / C - G - Am - D", pentatonic: "G Maj (Em) | Pos 4" },
-        { section: "Chorus", original: "G - D - Em - C / G - D - G x2", pentatonic: "G Maj (Em) | Pos 1" },
-        { section: "Outro", original: "C - D - G", pentatonic: "G Maj (Em) | Pos 2" }
+        { section: "Intro", original: "A - E - D", easy: "G - D - C", pentatonic: "A Maj (F#m) | Pos 2 (Easy: G Maj)" },
+        { section: "Verse", original: "A - E - G - D x2 / Bm - A - E x2 / D - E - A", easy: "G - D - F - C x2 / Am - G - D x2 / C - D - G", pentatonic: "A Maj (F#m) | Pos 4 (Easy: G Maj)" },
+        { section: "Chorus", original: "F#m - D - G - E - A x2", easy: "Em - C - F - D - G x2", pentatonic: "A Maj (F#m) | Pos 1 (Easy: G Maj)" },
+        { section: "Outro", original: "F#m - D - G - E - A / E - D - A -> A", easy: "Em - C - F - D - G / D - C - G -> G", pentatonic: "A Maj (F#m) | Pos 2 (Easy: G Maj)" }
       ]
     },
     {
@@ -2285,10 +2325,10 @@ const SongbookStore = (() => {
       layout: "easy",
       easyKey: "C",
       rows: [
-        { section: "Intro", original: "Eb - Ab - Eb - Bb x2", easy: "C - F - C - G x2", pentatonic: "Eb Maj (Cm) | Pos 1 (Easy: C Maj)" },
-        { section: "Verse", original: "Eb - Ab - Eb - Bb / Cm - Ab - Eb - Bb", easy: "C - F - C - G / Am - F - C - G", pentatonic: "Eb Maj (Cm) | Pos 2 (Easy: C Maj)" },
-        { section: "Chorus", original: "Cm - Ab - Eb - Bb / Cm - Ab - Eb - Bb - Eb", easy: "Am - F - C - G / Am - F - C - G - C", pentatonic: "Eb Maj (Cm) | Pos 1, 2 (Easy: C Maj)" },
-        { section: "Outro", original: "F - Bb - F - C -> F (Key Shift)", easy: "D - G - D - A -> D (Key Shift)", pentatonic: "F Maj (Dm) | Pos 1 (Easy: D Maj)" }
+        { section: "Intro", original: "Eb", easy: "C", pentatonic: "Eb Maj (Cm) | Pos 1 (Easy: C Maj)" },
+        { section: "Verse", original: "Eb - Ab - Eb / Eb - Ab - Bb / Cm - Ab - Eb - Ab / Eb - Bb - Eb", easy: "C - F - C / C - F - G / Am - F - C - F / C - G - C", pentatonic: "Eb Maj (Cm) | Pos 2 (Easy: C Maj)" },
+        { section: "Chorus", original: "Cm - Ab - Eb - Bb x2 / Cm - Ab - Eb - Ab / Eb - Bb - Eb", easy: "Am - F - C - G x2 / Am - F - C - F / C - G - C", pentatonic: "Eb Maj (Cm) | Pos 1, 2 (Easy: C Maj)" },
+        { section: "Outro", original: "F - Bb - F - C / Dm - Bb - C / Dm - Bb - C - Dm / Bb - C - F (Key Shift)", easy: "D - G - D - A / Bm - G - A / Bm - G - A - Bm / G - A - D (Key Shift)", pentatonic: "F Maj (Dm) | Pos 1 (Easy: D Maj)" }
       ]
     }
   ];

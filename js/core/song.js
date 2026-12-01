@@ -5,6 +5,23 @@ import { parseStrum } from "./strum.js";
 const KEY_RE = /^[A-G][#b]?m?( \(Shapes\))?$/;
 const clean = (value) => typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
 const idSet = (ids) => ids instanceof Set ? ids : new Set(ids || []);
+const YOUTUBE_HOSTS = new Set(["youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be"]);
+
+function optionalYouTubeUrl(value, field, fail) {
+  const url = String(value ?? "").trim();
+  if (!url) return "";
+  let valid = url.length <= 300;
+  if (valid) {
+    try {
+      const parsed = new URL(url);
+      valid = parsed.protocol === "https:" && YOUTUBE_HOSTS.has(parsed.hostname);
+    } catch {
+      valid = false;
+    }
+  }
+  if (!valid) fail(field, "Use a YouTube link (https://…)");
+  return url;
+}
 
 export function titleOf(song) {
   return song?.artist ? `${song.artist} - ${song.name}` : (song?.name || "");
@@ -53,7 +70,7 @@ export function normalizeSong(song = {}) {
 export function sameContent(a = {}, b = {}) {
   const fields = [
     "id", "category", "artist", "name", "key", "tuning", "bpm", "time", "strum",
-    "layout", "easyKey", "altHeader", "stdHeader", "capo", "notes"
+    "layout", "easyKey", "altHeader", "stdHeader", "capo", "notes", "videoUrl", "backingUrl", "lyrics"
   ];
   if (fields.some((field) => a[field] !== b[field])) return false;
   const rowFields = ["section", "original", "easy", "standard", "pentatonic"];
@@ -99,6 +116,12 @@ export function validateSong(input, { existingIds = [] } = {}) {
   }
   const notes = clean(raw.notes);
   if (notes.length > 500) fail("notes", "Notes must be 500 characters or fewer.");
+  const videoUrl = optionalYouTubeUrl(raw.videoUrl, "videoUrl", fail);
+  const backingUrl = optionalYouTubeUrl(raw.backingUrl, "backingUrl", fail);
+  const lyrics = String(raw.lyrics ?? "").replace(/\r\n?/g, "\n")
+    .split("\n").map((line) => line.replace(/\s+$/u, "")).join("\n")
+    .replace(/\n{3,}/g, "\n\n").trim();
+  if (lyrics.length > 10000) fail("lyrics", "Lyrics must be 10,000 characters or fewer.");
   const source = ["builtin", "user", "ai"].includes(raw.source) ? raw.source : "user";
   const rows = Array.isArray(raw.rows) ? raw.rows : [];
   if (!Array.isArray(raw.rows) || rows.length < 1 || rows.length > 24) fail("rows", "The chart must have 1–24 rows.");
@@ -141,7 +164,10 @@ export function validateSong(input, { existingIds = [] } = {}) {
     ...(Number.isFinite(Number(raw.createdAt)) ? { createdAt: Number(raw.createdAt) } : {}),
     ...(Number.isFinite(Number(raw.updatedAt)) ? { updatedAt: Number(raw.updatedAt) } : {}),
     ...(capo !== undefined ? { capo } : {}),
-    ...(notes ? { notes } : {})
+    ...(notes ? { notes } : {}),
+    ...(videoUrl ? { videoUrl } : {}),
+    ...(backingUrl ? { backingUrl } : {}),
+    ...(lyrics ? { lyrics } : {})
   };
   return { song, errors, warnings: warnings.slice(0, 6) };
 }

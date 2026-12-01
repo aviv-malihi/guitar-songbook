@@ -14,7 +14,6 @@ export function render(ctx) {
       <p class="eyebrow">Aviv Malihi · Guitar chord archive</p>
       <h1>Your songbook, ready to play.</h1>
       <p>Find chords, transpose to your key, and make a setlist for tonight.</p>
-      <div class="hero-search-hint"><span aria-hidden="true">⌕</span> Search any song, artist or key in the bar above <kbd>/</kbd></div>
     </section>
     <section>
       <div class="section-heading"><h2>★ Favorites</h2><span class="list-count">${favorites.length} saved</span></div>
