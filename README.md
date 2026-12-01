@@ -2,9 +2,9 @@
 
 A private, single-user guitar chord archive for Hebrew and English songs. Songbook is a static web app: songs stay in the browser, and the app can be hosted from any GitHub Pages sub-path.
 
-![Songbook screenshot placeholder](screenshots/songbook.png)
+https://aviv-malihi.github.io/guitar-songbook/
 
-**Live app:** [Add the GitHub Pages URL here](#)
+**Live app:** [Go to App](https://aviv-malihi.github.io/guitar-songbook/)
 
 ## Features
 
