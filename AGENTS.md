@@ -12,3 +12,8 @@ Static PWA for GitHub Pages: native ES modules, no build step, no npm dependenci
 - When changing any shipped file, keep `sw.js` PRECACHE in sync, and bump `VERSION` in `sw.js` together with `APP_VERSION` in `js/config.js` (enforced by tests/static.test.js).
 - `innerHTML` only via `js/ui/html.js` (`html``` auto-escapes); no `style=` attributes or inline scripts (CSP).
 - Process docs live in `docs/` (01 requirements → 02 review → 03 design → 04 architect review → 06 test plan → 07 SQA report).
+
+## Adding song links & lyrics
+- **YouTube links (`videoUrl`, `backingUrl`):** edit directly in `data/songs.json` under the song object (must be `https://` YouTube URLs). Bump `VERSION` in `sw.js` and `APP_VERSION` in `js/config.js`. Preserved automatically if `tools/extract-v1.mjs` runs.
+- **Built-in lyrics:** create `data/lyrics/<song-id>.txt` (plain text, one line per lyric line), add `"./data/lyrics/<song-id>.txt"` to `sw.js` PRECACHE, set `"hasLyrics": true` on that song in `data/songs.json`, and bump `VERSION`/`APP_VERSION`. Run `npm test` to verify sync.
+- **User overrides:** users can add custom lyrics or links via the song editor; custom values override built-in ones on that device only. Reverting brings the built-in versions back.

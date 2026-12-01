@@ -76,7 +76,7 @@ export function render(ctx, route) {
         <label class="form-field">Notes<textarea data-field="notes" maxlength="500">${draft.notes || ""}</textarea></label>
         ${field(draft, "videoUrl", "Official video (YouTube link, optional)", "url", { max: 300 })}
         ${field(draft, "backingUrl", "Backing track (YouTube link, optional)", "url", { max: 300 })}
-        <label class="form-field">Lyrics (optional)<textarea data-field="lyrics" maxlength="10000" dir="auto" rows="10">${draft.lyrics || ""}</textarea></label>
+        <label class="form-field">Lyrics (optional)<textarea data-field="lyrics" maxlength="10000" dir="auto" rows="10" placeholder="Optional custom lyrics. Leave empty to use built-in lyrics if available.">${draft.lyrics || ""}</textarea></label>
         ${draft.source === "ai" ? html`<label class="verified-check"><input type="checkbox" data-field="verified" ${draft.verified ? "checked" : ""}> Mark this AI chart as verified</label>` : ""}
         ${ctx.ui.pasteMode ? html`
           <label class="form-field">Paste chart, one section per line

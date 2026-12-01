@@ -1,6 +1,6 @@
 // One-off: legacy/index.html → data/songs.json + js/core/master-prompt.js
 // Run: node tools/extract-v1.mjs
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { loadV1 } from "./v1-source.mjs";
 
 const v1 = loadV1();
@@ -8,14 +8,31 @@ const FIELDS = ["id", "category", "artist", "name", "key", "tuning", "bpm", "tim
 const ROW_FIELDS = ["section", "original", "easy", "standard", "pentatonic"];
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 
-const songs = v1.SONGS.map((s) => ({
-  ...pick(s, FIELDS),
-  rows: s.rows.map((r) => pick(r, ROW_FIELDS)),
-  source: "builtin",
-  createdAt: 0,
-  updatedAt: 0
-}));
-writeFileSync(new URL("../data/songs.json", import.meta.url),
+const catalogUrl = new URL("../data/songs.json", import.meta.url);
+let existingSongs = new Map();
+if (existsSync(catalogUrl)) {
+  try {
+    const prev = JSON.parse(readFileSync(catalogUrl, "utf8"));
+    if (Array.isArray(prev.songs)) {
+      existingSongs = new Map(prev.songs.map((s) => [s.id, s]));
+    }
+  } catch {}
+}
+
+const songs = v1.SONGS.map((s) => {
+  const prev = existingSongs.get(s.id) || {};
+  return {
+    ...pick(s, FIELDS),
+    rows: s.rows.map((r) => pick(r, ROW_FIELDS)),
+    ...(prev.videoUrl ? { videoUrl: prev.videoUrl } : {}),
+    ...(prev.backingUrl ? { backingUrl: prev.backingUrl } : {}),
+    ...(prev.hasLyrics ? { hasLyrics: true } : {}),
+    source: "builtin",
+    createdAt: 0,
+    updatedAt: 0
+  };
+});
+writeFileSync(catalogUrl,
   JSON.stringify({ format: "songbook-catalog", version: 1, songs }, null, 1) + "\n");
 
 // Fix the v1 glue bug: the pentatonic paragraph was appended to the placeholder line.
