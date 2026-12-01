@@ -9,9 +9,12 @@ import { pathToFileURL } from "node:url";
 const ROOT = resolve(new URL("../..", import.meta.url).pathname);
 const BASE = "http://localhost:8765/sb/";
 const SHOTS = "/tmp/sb-qa";
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const appVersion = readFileSync(join(ROOT, "js/config.js"), "utf8").match(/APP_VERSION\s*=\s*"([^"]+)"/)?.[1];
 if (!appVersion) throw new Error("APP_VERSION not found in js/config.js");
-const appVersionPattern = new RegExp(`Songbook ${appVersion.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}.*idb`);
+const appVersionPattern = new RegExp(`Songbook ${escapeRegex(appVersion)}.*idb`);
+const serviceWorkerVersion = readFileSync(join(ROOT, "sw.js"), "utf8").match(/const VERSION\s*=\s*"([^"]+)"/)?.[1];
+if (!serviceWorkerVersion) throw new Error("VERSION not found in sw.js");
 const catalog = JSON.parse(readFileSync(join(ROOT, "data/songs.json"), "utf8")).songs;
 const byId = (id) => catalog.find((song) => song.id === id);
 const pollResponse = {
@@ -62,9 +65,9 @@ async function globalChecks(page, { expectBanner = false } = {}) {
   await page.setViewportSize(original);
 }
 
-async function testCase(id, run, { serviceWorkers = "block", initScript = null, viewport = 1440, expectBanner = false } = {}) {
+async function testCase(id, run, { serviceWorkers = "block", initScript = null, viewport = 1440, height = 900, isMobile = false, hasTouch = false, expectBanner = false } = {}) {
   if (selectedCases && !selectedCases.has(id)) return;
-  const context = await browser.newContext({ viewport: { width: viewport, height: 900 }, serviceWorkers });
+  const context = await browser.newContext({ viewport: { width: viewport, height }, serviceWorkers, isMobile, hasTouch });
   const page = await context.newPage();
   page.setDefaultTimeout(7000);
   page.setDefaultNavigationTimeout(9000);
@@ -134,9 +137,21 @@ for (const id of ["U-1", "U-2", "U-3"]) {
   console.log(`${id} ${ok ? "PASS" : "FAIL"} ${ok ? "node --test tests/ passed." : unitRun.stderr.slice(-300)}`);
 }
 
+await testCase("U-4", async (page) => {
+  await load(page);
+  await page.locator(".mobile-search-button").tap();
+  await page.keyboard.type("a");
+  await page.waitForFunction(() => location.hash === "#/hebrew");
+  assert.equal(await page.evaluate(() => document.activeElement.id), "searchInput");
+  await page.keyboard.type("b");
+  assert.equal(await page.evaluate(() => document.activeElement.id), "searchInput");
+  assert.equal(await page.locator("#searchInput").inputValue(), "ab");
+}, { viewport: 390, height: 844, isMobile: true, hasTouch: true });
+
 await testCase("L-1", async (page) => {
   await load(page);
   assert.match(await text(page.locator("#view h1").first()), /Your songbook/);
+  assert.equal(await page.locator(".hero-search-hint").count(), 0);
   assert.equal(await page.locator(".language-count").nth(0).textContent(), "21");
   assert.equal(await page.locator(".language-count").nth(1).textContent(), "26");
   assert.equal(await page.locator(".empty-state").count(), 3);
@@ -424,6 +439,57 @@ await testCase("S-13", async (page) => {
   await page.waitForTimeout(400);
   await page.screenshot({ path: join(SHOTS, "song-he-1440.png"), fullPage: false });
 });
+
+await testCase("S-14", async (page) => {
+  const songId = "the-beatles-let-it-be";
+  const videoUrl = "https://www.youtube.com/watch?v=video";
+  const backingUrl = "https://youtu.be/backing";
+  await pickSong(page, songId);
+  await page.locator("[data-action=edit-song]").click();
+  await page.locator("[data-field=videoUrl]").fill(videoUrl);
+  await page.locator("[data-field=backingUrl]").fill(backingUrl);
+  const lyricsInput = page.locator("[data-field=lyrics]");
+  await lyricsInput.fill("First lyric line\nSecond lyric line");
+  assert.equal(await lyricsInput.evaluate((el) => document.activeElement === el), true);
+  assert.equal(await lyricsInput.evaluate((el) => el.selectionStart), "First lyric line\nSecond lyric line".length);
+  await page.locator("[data-action=save-song]").click();
+  const lyricsPanel = page.locator(".lyrics-panel");
+  await lyricsPanel.waitFor();
+  assert.equal(await lyricsPanel.evaluate((el) => el.open), false);
+  const videoLink = page.locator(".song-links a").nth(0);
+  assert.equal(await videoLink.getAttribute("href"), videoUrl);
+  assert.equal(await videoLink.getAttribute("target"), "_blank");
+  assert.equal(await videoLink.getAttribute("rel"), "noopener noreferrer");
+  assert.equal(await text(videoLink), "▶ Official video");
+  const backingLink = page.locator(".song-links a").nth(1);
+  assert.equal(await backingLink.getAttribute("href"), backingUrl);
+  assert.equal(await text(backingLink), "♫ Backing track");
+  await page.locator("[data-toast-close]").click();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await lyricsPanel.locator("summary").click();
+  await page.waitForFunction(() => document.querySelector(".lyrics-panel")?.open === true);
+  assert.equal(await text(page.locator(".lyrics-text")), "First lyric line\nSecond lyric line");
+  await page.waitForTimeout(300);
+  await lyricsPanel.evaluate((el) => window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 360)));
+  await page.screenshot({ path: join(SHOTS, "song-links-lyrics-390.png"), fullPage: false });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.waitForTimeout(300);
+  await lyricsPanel.evaluate((el) => window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 360)));
+  await page.screenshot({ path: join(SHOTS, "song-links-lyrics-1440.png"), fullPage: false });
+
+  await page.reload();
+  await lyricsPanel.waitFor();
+  await page.waitForFunction(() => document.querySelector(".lyrics-panel")?.open === true);
+  assert.equal(await text(page.locator(".lyrics-text")), "First lyric line\nSecond lyric line");
+  await pickSong(page, "acdc-highway-to-hell");
+  const unlinkedSong = byId("acdc-highway-to-hell");
+  const findVideo = page.locator(".song-links a").nth(0);
+  const videoQuery = `${unlinkedSong.artist} ${unlinkedSong.name}`.trim();
+  assert.equal(await text(findVideo), "⌕ Find video on YouTube");
+  assert.equal(await findVideo.getAttribute("href"), `https://www.youtube.com/results?search_query=${encodeURIComponent(videoQuery)}`);
+  assert.equal(await text(page.locator(".song-links a").nth(1)), "⌕ Find backing track");
+}, { viewport: 1440 });
 
 await testCase("E-1", async (page) => {
   await load(page);
@@ -1067,11 +1133,15 @@ await testCase("X-2", async (page, context) => {
       navigator.serviceWorker.addEventListener("controllerchange", () => snapshot("controllerchange"));
       snapshot("initial");
     });
-    writeFileSync(workerFile, `${readFileSync(workerFile, "utf8").replace('const VERSION = "2.0.0"', 'const VERSION = "2.0.1"')}\n `);
+    const sourceWorker = readFileSync(workerFile, "utf8");
+    const updatedVersion = `${serviceWorkerVersion}-e2e`;
+    const updatedWorker = sourceWorker.replace(`const VERSION = "${serviceWorkerVersion}"`, `const VERSION = "${updatedVersion}"`);
+    assert.notEqual(updatedWorker, sourceWorker, "service worker version marker was not replaced");
+    writeFileSync(workerFile, `${updatedWorker}\n `);
     const updatedAt = new Date(Date.now() + 3000);
     utimesSync(workerFile, updatedAt, updatedAt);
     const servedWorker = await fetch(`${tempBase}sw.js`, { cache: "no-store" }).then((response) => response.text());
-    assert.match(servedWorker, /const VERSION = "2\.0\.1"/);
+    assert.match(servedWorker, new RegExp(`const VERSION = "${escapeRegex(updatedVersion)}"`));
     serverLogs.length = 0;
     await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
     await page.locator("#banner").getByText(/new version is ready/i).waitFor({ timeout: 20000 }).catch(async (error) => {

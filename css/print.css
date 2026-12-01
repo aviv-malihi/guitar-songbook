@@ -15,6 +15,7 @@
   body { background: #fff !important; color: #111 !important; font-size: 10pt; }
   body > :not(#printHost) { display: none !important; }
   #printHost { display: block !important; color: #111 !important; background: #fff !important; }
+  .song-links { display: none !important; }
   .print-cover { display: grid; align-content: center; min-height: 250mm; text-align: center; page-break-after: always; }
   .print-cover h1 { font-size: 40pt; letter-spacing: .12em; }
   .print-toc { page-break-after: always; }

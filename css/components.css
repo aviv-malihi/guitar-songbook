@@ -115,8 +115,6 @@
 .home-hero .eyebrow { color: #dfb873; }
 .home-hero h1 { max-width: 640px; margin: 0 0 10px; font-size: clamp(32px, 6vw, 52px); }
 .home-hero > p:not(.eyebrow) { max-width: 520px; color: rgba(255, 255, 255, .8); }
-.hero-search-hint { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; padding: 10px 13px; color: var(--ink-primary); background: var(--bg-surface); border-radius: var(--radius-sm); font-size: 13px; }
-.hero-search-hint > span { font-size: 22px; }
 kbd { padding: 2px 6px; color: var(--ink-secondary); background: var(--bg-subtle); border: 1px solid var(--border-strong); border-radius: 4px; font: 12px var(--font-mono); }
 .language-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .language-card { display: flex; align-items: center; gap: 14px; min-height: 100px; padding: 18px; color: var(--ink-primary); background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); text-decoration: none; }

@@ -11,6 +11,7 @@ A private, single-user guitar chord archive for Hebrew and English songs. Songbo
 - Search by song, artist, key or tuning; filter and sort the library.
 - Transpose chords, compare original/easy/standard-tuning versions, and use a capo helper.
 - Edit built-in songs, add songs manually, or ask a free AI provider after reviewing its consent prompt.
+- Add YouTube video and backing-track links, plus optional lyrics, to songs.
 - Create setlists, play through them, use stage mode, and print songs or the full archive.
 - Export and import a validated JSON backup.
 - Offline use after the first visit through the service worker.
