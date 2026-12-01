@@ -681,7 +681,8 @@
    ],
    "source": "builtin",
    "createdAt": 0,
-   "updatedAt": 0
+   "updatedAt": 0,
+   "hasLyrics": true
   },
   {
    "id": "yaakov-shwekey-mah-mah-mah",
