@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$ROOT"
+cd "$(dirname "$0")/.."
 
 echo "=== Add / Update Lyrics ==="
 echo "Examples: the-beatles-let-it-be, eagles-hotel-california, metallica-nothing-else-matters"
@@ -14,11 +13,10 @@ if [ -z "$SONG_ID" ]; then
   exit 1
 fi
 
-EXISTS="$(node -e "const d=require('./data/songs.json'); console.log(d.songs.some(s => s.id === '$SONG_ID') ? 'yes' : 'no');")"
-if [ "$EXISTS" != "yes" ]; then
+if ! grep -q "\"id\": \"$SONG_ID\"" data/songs.json; then
   echo "Error: song ID '$SONG_ID' not found in data/songs.json."
   echo "Matching songs:"
-  node -e "const d=require('./data/songs.json'); const q='$SONG_ID'.toLowerCase(); d.songs.filter(s => s.id.includes(q)).forEach(s => console.log('  ' + s.id));"
+  grep '"id":' data/songs.json | grep "$SONG_ID" || true
   exit 1
 fi
 
@@ -26,53 +24,55 @@ echo ""
 echo "Paste the lyrics for '$SONG_ID' below."
 echo "When finished, press Enter, then Ctrl+D (EOF):"
 echo "------------------------------------------------"
-LYRICS="$(cat)"
+mkdir -p data/lyrics
+cat > "data/lyrics/${SONG_ID}.txt"
 echo "------------------------------------------------"
 
-if [ -z "$(echo "$LYRICS" | tr -d '[:space:]')" ]; then
+if [ ! -s "data/lyrics/${SONG_ID}.txt" ]; then
   echo "Error: no lyrics provided."
+  rm -f "data/lyrics/${SONG_ID}.txt"
   exit 1
 fi
-
-mkdir -p data/lyrics
-echo "$LYRICS" > "data/lyrics/${SONG_ID}.txt"
 echo "Saved to data/lyrics/${SONG_ID}.txt"
 
-node -e "
-const fs = require('fs');
-const id = '$SONG_ID';
+python3 - <<EOF
+import json, re
 
-// 1. Update data/songs.json
-const catPath = 'data/songs.json';
-const cat = JSON.parse(fs.readFileSync(catPath, 'utf8'));
-const song = cat.songs.find(s => s.id === id);
-song.hasLyrics = true;
-fs.writeFileSync(catPath, JSON.stringify(cat, null, 1) + '\n');
+# 1. Update data/songs.json
+with open("data/songs.json", "r", encoding="utf-8") as f:
+    cat = json.load(f)
+for s in cat["songs"]:
+    if s["id"] == "$SONG_ID":
+        s["hasLyrics"] = True
+with open("data/songs.json", "w", encoding="utf-8") as f:
+    json.dump(cat, f, indent=1, ensure_ascii=False)
+    f.write("\n")
 
-// 2. Update sw.js PRECACHE
-const swPath = 'sw.js';
-let sw = fs.readFileSync(swPath, 'utf8');
-const entry = '  \"./data/lyrics/' + id + '.txt\",';
-if (!sw.includes(entry)) {
-  sw = sw.replace(/(\n\s*\"\.\/data\/songs\.json\",)/, '\n' + entry + '\$1');
-}
+# 2. Update sw.js PRECACHE
+entry = '  "./data/lyrics/$SONG_ID.txt",\n'
+with open("sw.js", "r", encoding="utf-8") as f:
+    sw = f.read()
+if entry not in sw:
+    sw = sw.replace('  "./data/songs.json",\n', entry + '  "./data/songs.json",\n')
 
-// 3. Bump version (patch)
-const cfgPath = 'js/config.js';
-let cfg = fs.readFileSync(cfgPath, 'utf8');
-const curV = cfg.match(/APP_VERSION = \"([^\"]+)\"/)[1];
-const parts = curV.split('.').map(Number);
-parts[2] = (parts[2] || 0) + 1;
-const nextV = parts.join('.');
-cfg = cfg.replace('APP_VERSION = \"' + curV + '\"', 'APP_VERSION = \"' + nextV + '\"');
-sw = sw.replace('VERSION = \"' + curV + '\"', 'VERSION = \"' + nextV + '\"');
+# 3. Bump version
+with open("js/config.js", "r", encoding="utf-8") as f:
+    cfg = f.read()
+cur_v = re.search(r'APP_VERSION = "([^"]+)"', cfg).group(1)
+parts = [int(p) for p in cur_v.split(".")]
+parts[2] += 1
+next_v = ".".join(str(p) for p in parts)
 
-fs.writeFileSync(cfgPath, cfg);
-fs.writeFileSync(swPath, sw);
-console.log('Bumped app version: ' + curV + ' -> ' + nextV);
-"
+cfg = cfg.replace(f'APP_VERSION = "{cur_v}"', f'APP_VERSION = "{next_v}"')
+sw = sw.replace(f'VERSION = "{cur_v}"', f'VERSION = "{next_v}"')
 
-echo "Running tests..."
+with open("js/config.js", "w", encoding="utf-8") as f:
+    f.write(cfg)
+with open("sw.js", "w", encoding="utf-8") as f:
+    f.write(sw)
+print(f"Bumped version: {cur_v} -> {next_v}")
+EOF
+
 npm test
 
 echo ""
