@@ -31,8 +31,10 @@ export async function registerServiceWorker({ ui, onUpdate, onWarning }) {
     watchInstall(registration.installing);
     notifyUpdate();
     navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (ui.reloadWhenControlled) return location.reload();
-      notifyUpdate();
+      if (controlled) {
+        location.reload();
+        return;
+      }
       controlled = true;
       if (registration.active) activeWorker = registration.active;
     });
