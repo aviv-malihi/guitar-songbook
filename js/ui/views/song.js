@@ -3,12 +3,28 @@ import { capoSuggestion, transposeKeyLabel } from "../../core/theory.js";
 import { parseStrum } from "../../core/strum.js";
 import { commonSongActions } from "../shared-actions.js";
 import { songViewActions } from "./song-actions.js";
-import { html, raw } from "../html.js";
+import { html, raw, setHtml } from "../html.js";
 import { emptyState } from "./shared.js";
 
 const chordMarkup = (value) => raw(String(value ?? "").split(" - ").map((part) => html`${part}`).join(" -<wbr> "));
 const songPath = (id) => `#/song/${encodeURIComponent(id)}`;
 const youtubeSearch = (song, suffix = "") => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${song.artist} ${song.name}${suffix ? ` ${suffix}` : ""}`.trim())}`;
+
+export const builtinLyrics = new Map();
+
+export async function fetchBuiltinLyrics(id) {
+  if (builtinLyrics.has(id)) return builtinLyrics.get(id);
+  try {
+    const res = await fetch(new URL(`../../../data/lyrics/${encodeURIComponent(id)}.txt`, import.meta.url));
+    if (res.ok) {
+      const text = (await res.text()).trim();
+      builtinLyrics.set(id, text);
+      return text;
+    }
+  } catch {}
+  builtinLyrics.set(id, "");
+  return "";
+}
 
 export function mountLyricsPreference(root, ctx) {
   const onToggle = (event) => {
@@ -18,6 +34,20 @@ export function mountLyricsPreference(root, ctx) {
       .catch((error) => ctx.toast?.(error.message || "Could not save lyrics preference."));
   };
   root.addEventListener("toggle", onToggle, true);
+
+  const activeEl = root.querySelector(".song-sheet[data-song]");
+  const songId = activeEl?.dataset?.song || ctx.route?.id;
+  const currentSong = songId ? ctx.repo.get(songId) : null;
+  if (currentSong && !currentSong.lyrics && currentSong.hasLyrics && !builtinLyrics.has(currentSong.id)) {
+    fetchBuiltinLyrics(currentSong.id).then((text) => {
+      if (!text) return;
+      const content = root.querySelector(`.song-sheet[data-song="${currentSong.id}"] .lyrics-content`);
+      if (content) {
+        setHtml(content, html`<div class="lyrics-text ${currentSong.category === "hebrew" ? "hebrew-text" : ""}" dir="auto">${text}</div>`);
+      }
+    });
+  }
+
   return () => root.removeEventListener("toggle", onToggle, true);
 }
 
@@ -144,9 +174,11 @@ export function renderSongSheet(ctx, song, route = ctx.route, play = null) {
       </div>
       <details class="lyrics-panel" ${lyricsOpen ? "open" : ""}>
         <summary>Lyrics</summary>
-        ${song.lyrics
-          ? html`<div class="lyrics-text ${song.category === "hebrew" ? "hebrew-text" : ""}" dir="auto">${song.lyrics}</div>`
-          : html`<p class="muted">No lyrics yet. <a href="${songPath(song.id)}/edit">Add them in the editor</a>.</p>`}
+        <div class="lyrics-content">
+          ${song.lyrics || builtinLyrics.get(song.id)
+            ? html`<div class="lyrics-text ${song.category === "hebrew" ? "hebrew-text" : ""}" dir="auto">${song.lyrics || builtinLyrics.get(song.id)}</div>`
+            : html`<p class="muted">No lyrics yet. <a href="${songPath(song.id)}/edit">Add them in the editor</a>.</p>`}
+        </div>
       </details>
       <nav class="sheet-navigation" aria-label="Song navigation">
         ${previous ? html`<a class="button" href="${navPath(previous, nav.index - 1)}" data-song-id="${previous}">‹ Previous</a>` : html`<span></span>`}

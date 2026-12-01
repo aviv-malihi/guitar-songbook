@@ -70,7 +70,7 @@ export function normalizeSong(song = {}) {
 export function sameContent(a = {}, b = {}) {
   const fields = [
     "id", "category", "artist", "name", "key", "tuning", "bpm", "time", "strum",
-    "layout", "easyKey", "altHeader", "stdHeader", "capo", "notes", "videoUrl", "backingUrl", "lyrics"
+    "layout", "easyKey", "altHeader", "stdHeader", "capo", "notes", "videoUrl", "backingUrl", "lyrics", "hasLyrics"
   ];
   if (fields.some((field) => a[field] !== b[field])) return false;
   const rowFields = ["section", "original", "easy", "standard", "pentatonic"];
@@ -167,7 +167,8 @@ export function validateSong(input, { existingIds = [] } = {}) {
     ...(notes ? { notes } : {}),
     ...(videoUrl ? { videoUrl } : {}),
     ...(backingUrl ? { backingUrl } : {}),
-    ...(lyrics ? { lyrics } : {})
+    ...(lyrics ? { lyrics } : {}),
+    ...(raw.hasLyrics ? { hasLyrics: true } : {})
   };
   return { song, errors, warnings: warnings.slice(0, 6) };
 }

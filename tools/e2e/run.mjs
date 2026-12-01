@@ -489,6 +489,17 @@ await testCase("S-14", async (page) => {
   assert.equal(await text(findVideo), "⌕ Find video on YouTube");
   assert.equal(await findVideo.getAttribute("href"), `https://www.youtube.com/results?search_query=${encodeURIComponent(videoQuery)}`);
   assert.equal(await text(page.locator(".song-links a").nth(1)), "⌕ Find backing track");
+
+  await pickSong(page, "eagles-hotel-california");
+  const hotel = byId("eagles-hotel-california");
+  const hotelVideo = page.locator(".song-links a").nth(0);
+  assert.equal(await hotelVideo.getAttribute("href"), hotel.videoUrl);
+  assert.equal(await text(hotelVideo), "▶ Official video");
+  const hotelBacking = page.locator(".song-links a").nth(1);
+  assert.equal(await hotelBacking.getAttribute("href"), hotel.backingUrl);
+  assert.equal(await text(hotelBacking), "♫ Backing track");
+  await page.waitForSelector(".lyrics-text");
+  assert.match(await text(page.locator(".lyrics-text")), /dark desert highway/);
 }, { viewport: 1440 });
 
 await testCase("E-1", async (page) => {

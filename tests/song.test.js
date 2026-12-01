@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { newId, normalizeSong, sameContent, splitTitle, titleOf, validateSong } from "../js/core/song.js";
 
 const validSong = (patch = {}) => ({
@@ -132,5 +133,32 @@ test("lyrics preserve lines, normalize line endings, and participate in sameCont
   for (const field of ["videoUrl", "backingUrl", "lyrics"]) {
     const updated = validateSong(validSong({ [field]: field === "lyrics" ? "Line one\nLine two" : "https://youtu.be/x" })).song;
     assert.equal(sameContent(original, updated), false, `${field} should affect sameContent`);
+  }
+});
+
+test("catalog links and lyrics files are valid and match catalog song IDs", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../data/songs.json", import.meta.url), "utf8"));
+  const songMap = new Map(catalog.songs.map((s) => [s.id, s]));
+  const lyricsDir = new URL("../data/lyrics/", import.meta.url);
+  const files = readdirSync(lyricsDir);
+  assert.ok(files.length > 0, "at least one lyrics file exists");
+  const lyricsIds = new Set();
+  for (const file of files) {
+    assert.ok(file.endsWith(".txt"), `lyrics file ${file} has .txt extension`);
+    const id = file.slice(0, -4);
+    assert.ok(songMap.has(id), `lyrics file ${file} matches a catalog song id`);
+    assert.equal(songMap.get(id).hasLyrics, true, `song ${id} has hasLyrics flag`);
+    const content = readFileSync(new URL(file, lyricsDir), "utf8");
+    assert.ok(content.trim().length > 0, `lyrics file ${file} is not empty`);
+    lyricsIds.add(id);
+  }
+  for (const song of catalog.songs) {
+    if (song.hasLyrics) {
+      assert.ok(lyricsIds.has(song.id), `song ${song.id} with hasLyrics flag has a .txt file`);
+    }
+    if (song.videoUrl || song.backingUrl) {
+      const res = validateSong(song);
+      assert.deepEqual(res.errors, [], `song ${song.id} has valid links`);
+    }
   }
 });

@@ -47,8 +47,8 @@
 .lyrics-panel summary { padding: 12px 0; cursor: pointer; font-weight: 700; }
 .lyrics-panel[open] summary { border-bottom: 1px solid var(--border-hairline); }
 .lyrics-text { padding: 14px 0; color: var(--ink-primary); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
-.lyrics-panel > p { margin: 0; padding: 0 0 14px; }
-.lyrics-panel > .muted { color: var(--ink-secondary); }
+.lyrics-panel p { margin: 0; padding: 0 0 14px; }
+.lyrics-panel .muted { color: var(--ink-secondary); }
 .sheet-navigation { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 20px; }
 .sheet-position { color: var(--ink-muted); font-size: 13px; }
 .stage-mode-active .topbar, .stage-mode-active .sidebar, .stage-mode-active .banner-area { display: none; }
