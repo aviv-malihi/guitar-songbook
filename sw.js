@@ -1,4 +1,4 @@
-const VERSION = "2.2.3";
+const VERSION = "2.2.5";
 const CACHE = `songbook-${VERSION}`;
 const PRECACHE = [
   "./",
@@ -15,6 +15,7 @@ const PRECACHE = [
   "./data/lyrics/metallica-nothing-else-matters.txt",
   "./data/lyrics/the-beatles-let-it-be.txt",
   "./data/lyrics/yaakov-shwekey-ledavid.txt",
+  "./data/lyrics/shuli-rand-hamelech-basade.txt",
   "./data/songs.json",
   "./js/config.js",
   "./js/app.js",
