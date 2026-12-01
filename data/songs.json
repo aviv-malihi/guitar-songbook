@@ -825,7 +825,10 @@
    ],
    "source": "builtin",
    "createdAt": 0,
-   "updatedAt": 0
+   "updatedAt": 0,
+   "hasLyrics": true,
+   "videoUrl": "https://www.youtube.com/watch?v=pW5eR8nevO8",
+   "backingUrl": "https://www.youtube.com/watch?v=XCt4OSXlBCg"
   },
   {
    "id": "shuli-rand-lev-lavan",
