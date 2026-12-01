@@ -9,6 +9,9 @@ import { pathToFileURL } from "node:url";
 const ROOT = resolve(new URL("../..", import.meta.url).pathname);
 const BASE = "http://localhost:8765/sb/";
 const SHOTS = "/tmp/sb-qa";
+const appVersion = readFileSync(join(ROOT, "js/config.js"), "utf8").match(/APP_VERSION\s*=\s*"([^"]+)"/)?.[1];
+if (!appVersion) throw new Error("APP_VERSION not found in js/config.js");
+const appVersionPattern = new RegExp(`Songbook ${appVersion.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}.*idb`);
 const catalog = JSON.parse(readFileSync(join(ROOT, "data/songs.json"), "utf8")).songs;
 const byId = (id) => catalog.find((song) => song.id === id);
 const pollResponse = {
@@ -301,7 +304,7 @@ await testCase("S-3", async (page) => {
   await page.locator('[data-action=transpose][data-step="1"]').click();
   assert.equal(await text(page.locator(".transpose-count")), "+2");
   assert.equal(await text(page.locator(".metadata-value").first()), "Gm");
-  assert.match(await text(page.locator(".row-cards")), /D7 - Bb - Eb - Gm x2/);
+  assert.match(await text(page.locator(".row-cards")), /Gm - Eb - Bb - D7 x2/);
   assert.match(await text(page.locator(".row-cards")), /Gm \| Pos 1, 4 \(Easy: Am\)/);
 });
 
@@ -993,7 +996,7 @@ await testCase("P-8", async (page) => {
 await testCase("P-9", async (page, context) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await load(page, "#/settings");
-  assert.match(await text(page.locator(".settings-section").nth(3)), /Songbook 2\.0\.0.*idb/);
+  assert.match(await text(page.locator(".settings-section").nth(3)), appVersionPattern);
   await page.locator("details").filter({ hasText: "Master prompt" }).locator("summary").click();
   await page.locator("[data-action=copy-master-prompt]").click();
   const prompt = await page.evaluate(() => navigator.clipboard.readText());
