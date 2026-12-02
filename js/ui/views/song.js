@@ -73,7 +73,7 @@ export function renderTable(song, st, mode) {
       ${song.rows.map((row) => {
         const cells = columns.cells(row);
         return html`<section class="row-card">
-          <h3>${row.section}</h3>
+          <h3>${displaySectionLabel(row.section)}</h3>
           <dl>${cells.map((cell, index) => html`
             <dt>${columns.heads[index + 1]}</dt>
             <dd>${chordMarkup(cell)}</dd>`)}
