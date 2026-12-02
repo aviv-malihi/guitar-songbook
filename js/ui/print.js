@@ -1,5 +1,6 @@
 import { columnsFor } from "../core/columns.js";
 import { sortSongs } from "../core/search.js";
+import { chordMarkup } from "./chord-markup.js";
 import { html, setHtml } from "./html.js";
 
 function songBlock(song, mode = "both", index = null) {
@@ -11,7 +12,7 @@ function songBlock(song, mode = "both", index = null) {
       <thead><tr>${columns.heads.map((head) => html`<th scope="col">${head}</th>`)}</tr></thead>
       <tbody>${song.rows.map((row) => html`<tr>
         <th scope="row">${row.section}</th>
-        ${columns.cells(row).map((cell) => html`<td>${cell}</td>`)}
+        ${columns.cells(row).map((cell) => html`<td>${chordMarkup(cell)}</td>`)}
       </tr>`)}</tbody>
     </table>
     ${song.tabs ? html`<section class="print-tabs"><h3>Guitar tabs</h3><pre>${song.tabs}</pre></section>` : ""}

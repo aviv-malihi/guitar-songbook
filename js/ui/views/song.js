@@ -2,21 +2,11 @@ import { columnsFor } from "../../core/columns.js";
 import { capoSuggestion, transposeKeyLabel } from "../../core/theory.js";
 import { parseStrum } from "../../core/strum.js";
 import { commonSongActions } from "../shared-actions.js";
+import { chordMarkup } from "../chord-markup.js";
 import { songViewActions } from "./song-actions.js";
-import { html, raw } from "../html.js";
+import { html } from "../html.js";
 import { emptyState } from "./shared.js";
 
-const chordPhraseMarkup = (value) => String(value).split(" - ").map((part) => html`${part}`).join(" -<wbr> ");
-const chordMarkup = (value) => {
-  const parts = String(value ?? "").split(/ ([/|]) /);
-  if (parts.length === 1) return raw(chordPhraseMarkup(parts[0]));
-  const phrases = [];
-  for (let index = 0; index < parts.length; index += 2) {
-    phrases.push(html`<span class="chord-phrase">${raw(chordPhraseMarkup(parts[index]))}${parts[index + 1]
-      ? html` <span class="chord-phrase-separator">${parts[index + 1]} </span>` : ""}</span>`);
-  }
-  return raw(html`<span class="chord-phrases">${phrases}</span>`);
-};
 const songPath = (id) => `#/song/${encodeURIComponent(id)}`;
 const displaySectionLabel = (section) => String(section || "")
   .replace(/\s+\(Part ([A-Z])\)/g, " $1")

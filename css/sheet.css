@@ -38,7 +38,7 @@
 .song-sheet-artist { margin: 7px 0 0; color: var(--ink-secondary); font-size: 17px; }
 .song-sheet-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
 .more-menu { position: relative; }
-.more-menu > summary { list-style: none; }
+.more-menu > summary { list-style: none; cursor: pointer; }
 .more-menu > summary::-webkit-details-marker { display: none; }
 .more-menu-content {
   position: absolute;

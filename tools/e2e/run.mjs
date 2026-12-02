@@ -680,6 +680,7 @@ await testCase("E-11", async (page) => {
 await testCase("E-12", async (page) => {
   await pickSong(page, "udi-davidi-reu-beori");
   const menu = page.locator("details.more-menu");
+  assert.equal(await menu.locator("summary").evaluate((el) => getComputedStyle(el).cursor), "pointer");
   await page.setViewportSize({ width: 390, height: 844 });
   await menu.locator("summary").click();
   assert.equal(await menu.locator(".more-menu-content").evaluate((el) => getComputedStyle(el).position), "absolute");
