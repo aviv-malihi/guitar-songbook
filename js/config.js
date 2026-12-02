@@ -1,4 +1,4 @@
-export const APP_VERSION = "2.2.49";
+export const APP_VERSION = "2.2.50";
 export const REPO_URL = "";
 
 export const PROVIDERS = [

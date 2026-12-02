@@ -2275,6 +2275,57 @@
    "source": "builtin",
    "createdAt": 0,
    "updatedAt": 0
+  },
+  {
+   "id": "guns-n-roses-november-rain",
+   "category": "english",
+   "artist": "Guns N' Roses",
+   "name": "November Rain",
+   "key": "B",
+   "tuning": "Eb Standard (Eb Ab Db Gb Bb Eb) — or Standard (E A D G B E)",
+   "bpm": 78,
+   "time": "4/4",
+   "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
+   "layout": "open",
+   "rows": [
+    {
+     "section": "Intro",
+     "original": "Fmaj7 Dm C G C x2",
+     "pentatonic": "—"
+    },
+    {
+     "section": "Verse",
+     "original": "Fmaj7 Dm C G C x2",
+     "pentatonic": "—"
+    },
+    {
+     "section": "Pre-Chorus (\"And it's hard to hold...)",
+     "original": "F G C Am",
+     "pentatonic": "—"
+    },
+    {
+     "section": "CHORUS",
+     "original": "F G C Am / F G C Am / F G E7 Am / F G C",
+     "pentatonic": "—"
+    },
+    {
+     "section": "BRIDGE / FIRST GUITAR SOLO",
+     "original": "C Am G F G / C Am G F G / C Am G F G C",
+     "pentatonic": "—"
+    },
+    {
+     "section": "OUTRO (Fast / Heavy Section)",
+     "original": "Am G F (Repeats throughout the outro solo and ending)",
+     "pentatonic": "—"
+    }
+   ],
+   "source": "builtin",
+   "createdAt": 0,
+   "updatedAt": 0,
+   "videoUrl": "https://www.youtube.com/watch?v=8SbUC-UaAxE",
+   "backingUrl": "https://www.youtube.com/watch?v=LQpCzsTg1zE",
+   "lyrics": "When I look into your eyes\nI can see a love restrained\nBut, darlin', when I hold you\nDon't you know I feel the same? Yeah\n\n'Cause nothing lasts forever\nAnd we both know hearts can change\nAnd it's hard to hold a candle\nIn the cold November rain\n\nWe've been through this such a long, long time\nJust tryna kill the pain, ooh yeah\nBut lovers always come and lovers always go\nAnd no one's really sure who's lettin' go today, walkin' away\nIf we could take the time to lay it on the line\nI could rest my head, just knowin' that you were mine, all mine\n\nSo, if you want to love me\nThen, darlin', don't refrain\nOr I'll just end up walkin'\nIn the cold November rain\n\nDo you need some time on your own?\nDo you need some time all alone?\nOoh, everybody needs some time on their own\nOoh, don't you know you need some time all alone?\n\nI know it's hard to keep an open heart\nWhen even friends seem out to harm you\nBut if you could heal a broken heart\nWouldn't time be out to charm you, whoa-whoa\n\nSometimes, I need some time on my own\nSometimes, I need some time all alone\nOoh, everybody needs some time on their own\nOoh, don't you know you need some time all alone?\n\nAnd when your fears subside\nAnd shadows still remain, ooh yeah\nI know that you can love me\nWhen there's no one left to blame\n\nSo, never mind the darkness\nWe still can find a way\n'Cause nothin' lasts forever\nEven cold November rain\n\nDon't ya think that you need somebody?\nDon't ya think that you need someone?\nEverybody needs somebody\nYou're not the only one, you're not the only one\nDon't ya think that you need somebody?\nDon't ya think that you need someone?\nEverybody needs somebody\nYou're not the only one, you're not the only one\nDon't ya think that you need somebody?\nDon't ya think that you need someone?\nEverybody needs somebody\nYou're not the only one, you're not the only one\nDon't ya think that you need somebody?\nDon't ya think that you need someone?\nEverybody needs somebody",
+   "tabs": "NOVEMBER RAIN - GUITAR SOLOS (Slash)\nShapes: C Major / A Minor (Sounds as B Major / G# Minor in Eb Standard)\nLegend: b = bend, r = release, / = slide up, \\ = slide down, h = hammer-on, p = pull-off, ~ = vibrato\n\n================================================================================\nFIRST SOLO (Mid-Song Melodic Solo)\n================================================================================\n\nPhrase 1 (Over C - Am - G)\n    C                                 Am\ne|----------------------------------------------------------------------|\nB|--13b15~---13b15r13--12--13--12~----10--12--13--12h13p12--10----------|\nG|--------------------------------------------------------------12--9~--|\nD|----------------------------------------------------------------------|\nA|----------------------------------------------------------------------|\nE|----------------------------------------------------------------------|\n\nPhrase 2 (Over F - G - C)\n    F                                 G                 C\ne|----------------------------------------------------------------------|\nB|--10--12--13--13b15~--13r12--10-----12--13--15--15b17~--15r13--12--13~|\nG|----------------------------------------------------------------------|\nD|----------------------------------------------------------------------|\nA|----------------------------------------------------------------------|\nE|----------------------------------------------------------------------|\n\nPhrase 3 (High Register Climb over C - Am - G - F - G - C)\n    C                                 Am                G\ne|----------15--17--17b19~--17r15-----15--17--19--20----20b22~----------|\nB|--15/17---------------------------------------------------------------|\nG|----------------------------------------------------------------------|\nD|----------------------------------------------------------------------|\nA|----------------------------------------------------------------------|\nE|----------------------------------------------------------------------|\n\n    F                                 G                 C\ne|--20b22r20--19--20--19h20p19--17----19--17--15------------------------|\nB|------------------------------------------------17--15--13~-----------|\nG|----------------------------------------------------------------------|\nD|----------------------------------------------------------------------|\nA|----------------------------------------------------------------------|\nE|----------------------------------------------------------------------|\n\n\n================================================================================\nSECOND SOLO (Pre-Outro Build-Up Solo)\n================================================================================\n\nPhrase 1 (Over C - Am - G)\n    C                                 Am                G\ne|----------------------------------------------------------------------|\nB|--13b15~---13--12--13--15--15b17~---15--13--12--13----12b13r12--10----|\nG|--------------------------------------------------------------------12|\nD|----------------------------------------------------------------------|\nA|----------------------------------------------------------------------|\nE|----------------------------------------------------------------------|\n\nPhrase 2 (High Octave Climax over F - G - C)\n    F                                 G                 C\ne|----------17--19--20--20b22~--20r19-17--19--20--22b24~--22r20--19--20~|\nB|--17/19---------------------------------------------------------------|\nG|----------------------------------------------------------------------|\nD|----------------------------------------------------------------------|\nA|----------------------------------------------------------------------|\nE|----------------------------------------------------------------------|\n\n\n================================================================================\nOUTRO SOLO (Fast / Heavy Ending over Am - G - F)\n================================================================================\n\nPhrase 1 (Signature Repeating Pull-Off Lick)\n    Am                  G                   F\ne|--15p12----12---------------------------------------------------------|\nB|--------15----15p13---15p13----13-------------------------------------|\nG|----------------------------14----14p12---14b16r14--12--14~-----------|\nD|----------------------------------------------------------------------|\nA|----------------------------------------------------------------------|\nE|----------------------------------------------------------------------|\n\nPhrase 2 (Ascending Run & High Bends)\n    Am                  G                   F\ne|----------12--15--17--17b19~--17r15-------15--17--19--20--20b22~------|\nB|--13--15------------------------------17------------------------------|\nG|----------------------------------------------------------------------|\nD|----------------------------------------------------------------------|\nA|----------------------------------------------------------------------|\nE|----------------------------------------------------------------------|\n\nPhrase 3 (Final Closing Run & Resolution on F)\n    Am                  G                   F\ne|--20--19--17----------------------------------------------------------|\nB|--------------20--18--17--18--17--15----------------------------------|\nG|--------------------------------------17--16--14--16b17r16--14--14~---|\nD|----------------------------------------------------------------------|\nA|----------------------------------------------------------------------|\nE|----------------------------------------------------------------------|\n"
   }
  ]
 }
