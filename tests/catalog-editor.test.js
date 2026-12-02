@@ -5,12 +5,32 @@ import {
   bumpAppVersion,
   CatalogEditorError,
   parseCatalog,
+  prepareSongCreate,
   prepareSongUpdate,
   serializeCatalog
 } from "../tools/catalog-editor/catalog.mjs";
 import { normalizeClientLogEntry } from "../tools/catalog-editor/server.mjs";
 
 const catalog = JSON.parse(await readFile(new URL("../data/songs.json", import.meta.url), "utf8"));
+
+function newSong(id = "") {
+  return {
+    id,
+    category: "english",
+    artist: "Sample Artist",
+    name: "New Tune",
+    key: "C",
+    tuning: "Standard",
+    bpm: 100,
+    time: "4/4",
+    strum: "↓ ↓ ↑ ↑ (D D U U)",
+    layout: "open",
+    rows: [{ section: "Verse", original: "C - G", pentatonic: "—" }],
+    source: "builtin",
+    createdAt: 0,
+    updatedAt: 0
+  };
+}
 
 test("catalogue editor updates only the selected song and preserves its fields", () => {
   const original = catalog.songs[0];
@@ -30,6 +50,29 @@ test("catalogue editor updates only the selected song and preserves its fields",
   assert.equal(updated.catalog.songs[0].id, original.id);
   assert.deepEqual(updated.catalog.songs[1], otherSong);
   assert.equal(updated.catalog.songs.length, catalog.songs.length);
+});
+
+test("catalogue editor creates songs and generates unique IDs when blank", () => {
+  const originalCount = catalog.songs.length;
+  const first = prepareSongCreate(serializeCatalog(catalog), newSong());
+  assert.equal(first.song.id, "sample-artist-new-tune");
+  assert.equal(first.catalog.songs.length, originalCount + 1);
+  assert.deepEqual(first.catalog.songs[first.catalog.songs.length - 1], first.song);
+  assert.equal(catalog.songs.length, originalCount);
+
+  const second = prepareSongCreate(serializeCatalog(first.catalog), newSong());
+  assert.equal(second.song.id, "sample-artist-new-tune-2");
+});
+
+test("catalogue editor rejects duplicate IDs and invalid new songs", () => {
+  assert.throws(
+    () => prepareSongCreate(serializeCatalog(catalog), newSong(catalog.songs[0].id)),
+    (error) => error.status === 422 && error.details.errors.some((item) => item.field === "id")
+  );
+  assert.throws(
+    () => prepareSongCreate(serializeCatalog(catalog), { ...newSong(), name: "" }),
+    (error) => error.status === 422 && error.details.errors.some((item) => item.field === "name")
+  );
 });
 
 test("catalogue editor rejects missing songs, duplicate IDs, and invalid song fields", () => {

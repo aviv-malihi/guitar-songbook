@@ -1,4 +1,4 @@
-import { validateSong } from "../../js/core/song.js";
+import { slugify, validateSong } from "../../js/core/song.js";
 
 const SONG_FIELDS = new Set([
   "id", "category", "artist", "name", "key", "tuning", "bpm", "time", "strum",
@@ -40,18 +40,7 @@ export function serializeCatalog(catalog) {
   return `${JSON.stringify(catalog, null, 1)}\n`;
 }
 
-export function prepareSongUpdate(catalogText, originalId, candidate) {
-  const catalog = parseCatalog(catalogText);
-  const index = catalog.songs.findIndex((song) => song.id === originalId);
-  if (index < 0) throw new CatalogEditorError("That song no longer exists in the catalogue.", 409);
-  if (!String(candidate?.id || "").trim()) {
-    throw new CatalogEditorError("Song ID is required.", 422, {
-      errors: [{ field: "id", msg: "Song ID is required." }],
-      warnings: []
-    });
-  }
-
-  const existingIds = catalog.songs.filter((song) => song.id !== originalId).map((song) => song.id);
+function prepareSong(candidate, existingIds) {
   const result = validateSong(candidate, { existingIds });
   if (result.errors.length) {
     throw new CatalogEditorError("Fix the song validation errors before saving.", 422, {
@@ -83,8 +72,39 @@ export function prepareSongUpdate(catalogText, originalId, candidate) {
     return normalized;
   });
   const song = { ...extraSongFields, ...result.song, rows };
-  catalog.songs[index] = song;
-  return { catalog, song, warnings: result.warnings };
+  return { song, warnings: result.warnings };
+}
+
+export function prepareSongUpdate(catalogText, originalId, candidate) {
+  const catalog = parseCatalog(catalogText);
+  const index = catalog.songs.findIndex((song) => song.id === originalId);
+  if (index < 0) throw new CatalogEditorError("That song no longer exists in the catalogue.", 409);
+  if (!String(candidate?.id || "").trim()) {
+    throw new CatalogEditorError("Song ID is required.", 422, {
+      errors: [{ field: "id", msg: "Song ID is required." }],
+      warnings: []
+    });
+  }
+
+  const existingIds = catalog.songs.filter((song) => song.id !== originalId).map((song) => song.id);
+  const prepared = prepareSong(candidate, existingIds);
+  catalog.songs[index] = prepared.song;
+  return { catalog, ...prepared };
+}
+
+export function prepareSongCreate(catalogText, candidate) {
+  const catalog = parseCatalog(catalogText);
+  const existingIds = catalog.songs.map((song) => song.id);
+  const input = candidate && typeof candidate === "object" && !Array.isArray(candidate) ? candidate : {};
+  const requestedId = String(input.id || "").trim();
+  const baseId = slugify(`${input.artist || ""} ${input.name || ""}`) || "new-song";
+  let id = requestedId || baseId;
+  const existing = new Set(existingIds);
+  let suffix = 2;
+  while (!requestedId && existing.has(id)) id = `${baseId}-${suffix++}`;
+  const prepared = prepareSong({ ...input, id }, existingIds);
+  catalog.songs.push(prepared.song);
+  return { catalog, ...prepared };
 }
 
 export function bumpAppVersion(configText, serviceWorkerText) {

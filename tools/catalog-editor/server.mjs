@@ -5,7 +5,14 @@ import { appendFile, mkdir, readFile, rename, stat, unlink, writeFile } from "no
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { bumpAppVersion, CatalogEditorError, parseCatalog, prepareSongUpdate, serializeCatalog } from "./catalog.mjs";
+import {
+  bumpAppVersion,
+  CatalogEditorError,
+  parseCatalog,
+  prepareSongCreate,
+  prepareSongUpdate,
+  serializeCatalog
+} from "./catalog.mjs";
 import { createLogger, formatLogEntry, isLogLevel, sanitizeLogEntry } from "../../js/core/logging.js";
 
 const execFileAsync = promisify(execFile);
@@ -425,7 +432,9 @@ async function handleApi(request, response, url) {
       readFile(resolve(ROOT, "js/config.js"), "utf8"),
       readFile(resolve(ROOT, "sw.js"), "utf8")
     ]);
-    const prepared = prepareSongUpdate(catalogText, body.originalId, body.song);
+    const prepared = body.originalId === ""
+      ? prepareSongCreate(catalogText, body.song)
+      : prepareSongUpdate(catalogText, body.originalId, body.song);
     const nextCatalogText = serializeCatalog(prepared.catalog);
     const saveContext = {
       songId: prepared.song.id,
