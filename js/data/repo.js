@@ -45,14 +45,23 @@ export function createRepo(storage) {
     }
     return result;
   };
-  const allSongs = () => {
-    const ids = new Set([...builtins.keys(), ...records.keys()]);
-    return [...ids].map((id) => records.get(id)?.song || builtins.get(id)).filter(Boolean);
+  const withBuiltinLyrics = (song) => {
+    if (!song) return song;
+    const resolved = { ...song };
+    delete resolved.hasLyrics;
+    if (!resolved.lyrics) {
+      const lyrics = builtins.get(song.id)?.lyrics;
+      if (lyrics) resolved.lyrics = lyrics;
+    }
+    return resolved;
   };
   const resolve = (id) => {
     const record = records.get(id);
-    if (record?.song) return record.song;
-    return builtins.get(id) || null;
+    return withBuiltinLyrics(record?.song || builtins.get(id) || null);
+  };
+  const allSongs = () => {
+    const ids = new Set([...builtins.keys(), ...records.keys()]);
+    return [...ids].map(resolve).filter(Boolean);
   };
   const persistRecord = (id, record) => putRecord(id, record);
 
@@ -140,10 +149,10 @@ export function createRepo(storage) {
   function status(id) {
     const builtin = builtins.has(id);
     const record = records.get(id);
-    const song = record?.song || builtins.get(id);
+    const song = resolve(id);
     return {
       builtin,
-      edited: Boolean(builtin && record?.song && !sameContent(record.song, builtins.get(id))),
+      edited: Boolean(builtin && record?.song && !sameContent(song, builtins.get(id))),
       trashed: Boolean(record?.trashedAt),
       hidden: Boolean(record?.hidden),
       exists: Boolean(song)
@@ -333,7 +342,7 @@ export function createRepo(storage) {
   }
 
   async function exportAll() {
-    const songs = [...records.values()].map((record) => record.song).filter(Boolean);
+    const songs = [...records.values()].map((record) => resolve(record.id)).filter(Boolean);
     return buildExport({
       songs,
       trash: [...records.values()].filter((record) => record.trashedAt).map((record) => record.id),
@@ -358,7 +367,7 @@ export function createRepo(storage) {
     }
     const trashed = new Set(result.trash);
     const hidden = new Set(result.hidden);
-    const mergedSongs = new Map(result.songs.map((song) => [song.id, song]));
+    const mergedSongs = new Map(result.songs.map((song) => [song.id, withBuiltinLyrics(song)]));
     for (const [id, song] of mergedSongs) {
       const builtin = builtins.get(id);
       const needsRecord = !builtin || !sameContent(song, builtin) || trashed.has(id) || hidden.has(id);

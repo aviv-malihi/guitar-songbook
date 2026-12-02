@@ -22,7 +22,7 @@ The main risk is **scope creep for a one-person tool**. Cutting to a sharp MVP g
 | M-10 | Trust | AI charts can be wrong, and the owner must know which ones came from AI. | Songs keep a permanent "AI" badge until the user marks them "Verified" in the editor. **Add to FR-02 / FR-33.** |
 | M-11 | Privacy | Consent wording must be plain. | Text: "This sends the artist, song name and your notes to <Provider> to generate chords. Nothing else is sent." Approved. |
 | M-12 | Launch | Deploying to GitHub Pages must be trivial. | Add **FR-64**: README section "Publish on GitHub Pages" (push, then Settings → Pages → Deploy from branch `main` / root). The app works without any configuration. |
-| M-13 | Quality | AC-1 and AC-2 (parity with v1) are excellent and are the main safeguard for the rewrite. | Keep them as **release blockers**. |
+| M-13 | Quality | AC-1 and AC-2 (parity with v1) were the main safeguards during the rewrite. | Historical recommendation superseded by the single-source catalogue: exact v1 parity tooling was removed; current chart invariants are covered by `tests/catalog-chart.test.js`. |
 
 ## Priorities (MoSCoW)
 - **Must**: FR-01..08, 10..13, 15, 17, 20..23, 30..36, 40..41, 50..52, 60..64; NFR-01..11

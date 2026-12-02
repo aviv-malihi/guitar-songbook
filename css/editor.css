@@ -24,7 +24,8 @@
 .editor-preview .song-sheet { padding: 10px; border: 0; box-shadow: none; }
 .editor-preview .chord-table td { padding: 8px 6px; }
 .chart-paste { min-height: 220px !important; font-family: var(--font-mono); }
-.ai-banner { padding: 12px; background: var(--accent-gold-soft); border-radius: var(--radius-sm); }
+.guitar-tabs-input { min-height: 260px !important; font-family: var(--font-mono); white-space: pre; }
+.ai-banner { padding: 12px; background: var(--accent-blue-soft); border-radius: var(--radius-sm); }
 .paste-reply { min-height: 220px !important; font-family: var(--font-mono); }
 @media (max-width: 899px) {
   .editor-layout { grid-template-columns: minmax(0, 1fr); }

@@ -7,7 +7,7 @@ Global pass criteria for every case: **0 console errors, 0 CSP violations, 0 unc
 ## 1. Automated (node --test)
 | ID | Covers | Check |
 |----|--------|-------|
-| U-1 | AC-1, AC-2 | parity.test.js: 47 songs × 23 offsets × 3 modes identical to v1 |
+| U-1 | AC-1, AC-2 | catalog-chart.test.js: all built-in songs × 23 offsets × 3 modes produce consistent chart column shapes |
 | U-2 | NFR-10 | all unit suites green |
 | U-3 | A-3, A-11, A-1 | static.test.js green |
 

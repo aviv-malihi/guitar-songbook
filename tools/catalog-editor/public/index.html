@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="songbook-editor-token" content="__EDITOR_TOKEN__">
+    <meta name="theme-color" content="#111827">
+    <title>Songbook Catalogue Editor</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">LOCAL WORKSPACE TOOL</p>
+        <h1>Songbook Catalogue Editor</h1>
+      </div>
+      <div class="git-toolbar">
+        <label class="branch-control">
+          <span>Branch</span>
+          <select id="branch-select" aria-label="Local Git branch"></select>
+        </label>
+        <button id="switch-branch" class="button subtle" type="button">Switch</button>
+        <button id="fetch-remote" class="button subtle" type="button">Fetch</button>
+        <button id="download-logs" class="button subtle" type="button">Diagnostics</button>
+        <button id="review-push" class="button primary" type="button">Review push</button>
+      </div>
+    </header>
+
+    <div id="status-line" class="status-line" role="status" aria-live="polite">Loading catalogue…</div>
+
+    <main class="workspace">
+      <aside class="library-panel" aria-label="Song list">
+        <div class="library-heading">
+          <div>
+            <h2>Songs</h2>
+            <span id="song-count" class="muted"></span>
+          </div>
+          <label class="search-wrap">
+            <span class="sr-only">Search songs</span>
+            <input id="song-search" type="search" placeholder="Search title or artist">
+          </label>
+        </div>
+        <div class="category-filters" role="group" aria-label="Filter songs">
+          <button type="button" class="filter-button selected" data-category="all">All</button>
+          <button type="button" class="filter-button" data-category="hebrew">Hebrew</button>
+          <button type="button" class="filter-button" data-category="english">English</button>
+        </div>
+        <nav id="song-list" class="song-list" aria-label="Catalogue songs"></nav>
+      </aside>
+
+      <section id="editor" class="editor-panel" aria-label="Song editor">
+        <div class="empty-state">Choose a song to edit.</div>
+      </section>
+    </main>
+
+    <dialog id="review-dialog" class="review-dialog" aria-labelledby="review-title">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">GIT REVIEW</p>
+          <h2 id="review-title">Review changes</h2>
+        </div>
+        <button id="close-review" class="icon-button" type="button" aria-label="Close review">×</button>
+      </div>
+      <div class="review-tabs" role="tablist" aria-label="Review sections">
+        <button type="button" role="tab" aria-selected="true" data-review-tab="summary">Summary</button>
+        <button type="button" role="tab" aria-selected="false" data-review-tab="diff">Diff</button>
+      </div>
+      <section id="review-summary" class="review-pane" role="tabpanel"></section>
+      <section id="review-diff" class="review-pane diff-pane" role="tabpanel" hidden><pre id="diff-text"></pre></section>
+      <div class="dialog-actions">
+        <button id="cancel-review" class="button subtle" type="button">Close</button>
+        <button id="confirm-review" class="button primary" type="button"></button>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

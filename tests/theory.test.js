@@ -5,19 +5,19 @@ import {
 } from "../js/core/theory.js";
 
 test("tokenize classifies progression tokens and preserves source text", () => {
-  const tokens = tokenize("D/F# - C#m7b5 / x4 -> (Key Shift)");
+  const tokens = tokenize("D/F# - C#m7b5 | E / x4 -> (Key Shift)");
   assert.deepEqual(tokens.map(({ t }) => t), [
     "chord", "space", "sep", "space", "chord", "space", "sep", "space",
-    "repeat", "space", "arrow", "space", "group"
+    "chord", "space", "sep", "space", "repeat", "space", "arrow", "space", "group"
   ]);
-  assert.equal(tokens.map(({ v }) => v).join(""), "D/F# - C#m7b5 / x4 -> (Key Shift)");
+  assert.equal(tokens.map(({ v }) => v).join(""), "D/F# - C#m7b5 | E / x4 -> (Key Shift)");
   assert.equal(isChordToken("C#m7b5"), true);
 });
 
 test("transposeProgression retains separators, repeats, and groups", () => {
   assert.equal(
-    transposeProgression("D/F# - C#m7b5 / x4 -> (Key Shift)", 2, false),
-    "E/G# - D#m7b5 / x4 -> (Key Shift)"
+    transposeProgression("D/F# - C#m7b5 | E / x4 -> (Key Shift)", 2, false),
+    "E/G# - D#m7b5 | F# / x4 -> (Key Shift)"
   );
 });
 

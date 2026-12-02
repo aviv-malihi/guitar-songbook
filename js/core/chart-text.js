@@ -1,7 +1,32 @@
+function escapeField(value) {
+  return String(value ?? "").replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
+}
+
+function unescapeField(value) {
+  return value.replace(/\\([\\|])/g, "$1");
+}
+
+function splitColumns(source, expected) {
+  const parts = [];
+  let start = 0;
+  for (let index = 0; index < source.length; index++) {
+    if (source[index] === "\\" && ["\\", "|"].includes(source[index + 1])) {
+      index++;
+      continue;
+    }
+    if (source[index] === "|" && parts.length < expected - 1) {
+      parts.push(unescapeField(source.slice(start, index)).trim());
+      start = index + 1;
+    }
+  }
+  parts.push(unescapeField(source.slice(start)).trim());
+  return parts;
+}
+
 export function formatChart(rows, layout) {
   return (rows || []).map((row) => layout === "open"
-    ? `${row.section}: ${row.original} | ${row.pentatonic}`
-    : `${row.section}: ${row.original} | ${layout === "alt" ? row.standard : row.easy} | ${row.pentatonic}`
+    ? `${row.section}: ${escapeField(row.original)} | ${escapeField(row.pentatonic)}`
+    : `${row.section}: ${escapeField(row.original)} | ${escapeField(layout === "alt" ? row.standard : row.easy)} | ${escapeField(row.pentatonic)}`
   ).join("\n");
 }
 
@@ -18,15 +43,7 @@ export function parseChart(text, layout) {
     }
     const section = line.slice(0, colon).trim();
     const source = line.slice(colon + 1).trim();
-    const parts = [];
-    let remainder = source;
-    for (let i = 0; i < expected - 1; i++) {
-      const separator = remainder.indexOf("|");
-      if (separator < 0) break;
-      parts.push(remainder.slice(0, separator).trim());
-      remainder = remainder.slice(separator + 1).trim();
-    }
-    parts.push(remainder.trim());
+    const parts = splitColumns(source, expected);
     if (!section || parts.length !== expected || parts.some((part) => !part)) {
       errors.push({ line: index + 1, msg: `Expected a section and ${expected} non-empty columns.` });
       return;

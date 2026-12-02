@@ -14,6 +14,18 @@ test("all built-in song charts round-trip without changing rows", () => {
   }
 });
 
+test("chart fields escape literal pipes and backslashes", () => {
+  const rows = [{
+    section: "Chorus",
+    original: "F#m | Bm \\ G",
+    pentatonic: "F#m | Pos 1"
+  }];
+  const chart = formatChart(rows, "open");
+
+  assert.equal(chart, "Chorus: F#m \\| Bm \\\\ G | F#m \\| Pos 1");
+  assert.deepEqual(parseChart(chart, "open"), { rows, errors: [] });
+});
+
 test("chart parser reports malformed lines with source line numbers", () => {
   assert.deepEqual(parseChart("Verse C - G\n\n: C | D\nChorus: C | D", "open"), {
     rows: [{ section: "Chorus", original: "C", pentatonic: "D" }],

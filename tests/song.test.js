@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { newId, normalizeSong, sameContent, splitTitle, titleOf, validateSong } from "../js/core/song.js";
 
 const validSong = (patch = {}) => ({
@@ -25,6 +25,7 @@ test("song title, normalization, and IDs", () => {
   assert.deepEqual(normalizeSong({ title: "A - B", rows: [{ section: " Verse ", original: "C " }] }), {
     source: "user", artist: "A", name: "B", rows: [{ section: "Verse", original: "C", pentatonic: "—" }]
   });
+  assert.equal(Object.hasOwn(normalizeSong({ hasLyrics: true }), "hasLyrics"), false);
   const first = newId("My Song", ["u-my-song-0000"]);
   const second = newId("My Song", [first]);
   assert.match(first, /^u-my-song-[a-z0-9]{4}$/);
@@ -53,6 +54,18 @@ test("validateSong accepts normalized rows and warns on unusual chord tokens", (
   assert.deepEqual(errors, []);
   assert.equal(song.rows[0].pentatonic, "—");
   assert.equal(warnings.length, 1);
+});
+
+test("validateSong accepts pipe-separated chord progressions without warnings", () => {
+  const { errors, warnings } = validateSong(validSong({
+    rows: [{
+      section: "Chorus",
+      original: "F#m - E - Bm x2 | Bm - E - F#m x2",
+      pentatonic: ""
+    }]
+  }));
+  assert.deepEqual(errors, []);
+  assert.deepEqual(warnings, []);
 });
 
 test("validateSong reports each field validation rule", () => {
@@ -130,31 +143,42 @@ test("lyrics preserve lines, normalize line endings, and participate in sameCont
   ]);
 
   const original = validateSong(validSong()).song;
-  for (const field of ["videoUrl", "backingUrl", "lyrics"]) {
-    const updated = validateSong(validSong({ [field]: field === "lyrics" ? "Line one\nLine two" : "https://youtu.be/x" })).song;
+  const values = {
+    videoUrl: "https://youtu.be/x",
+    backingUrl: "https://youtu.be/x",
+    lyrics: "Line one\nLine two",
+    tabs: "Intro\n    e|--2--|"
+  };
+  for (const field of Object.keys(values)) {
+    const updated = validateSong(validSong({ [field]: values[field] })).song;
     assert.equal(sameContent(original, updated), false, `${field} should affect sameContent`);
   }
 });
 
-test("catalog links and lyrics files are valid and match catalog song IDs", () => {
+test("guitar tabs preserve spacing and line breaks and enforce their size limit", () => {
+  const tabs = "Intro\r\n    e|--------2-------------|\r\n  B|------2---2-----------|  \r\n";
+  const result = validateSong(validSong({ tabs }));
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.song.tabs, tabs.replace(/\r\n/g, "\n"));
+  assert.equal(normalizeSong({ ...validSong(), tabs }).tabs, tabs.replace(/\r\n/g, "\n"));
+
+  const empty = validateSong(validSong({ tabs: " \r\n\t " }));
+  assert.equal(Object.hasOwn(empty.song, "tabs"), false);
+  assert.deepEqual(validateSong(validSong({ tabs: "x".repeat(20001) })).errors.filter((error) => error.field === "tabs"), [
+    { field: "tabs", msg: "Guitar tabs must be 20,000 characters or fewer." }
+  ]);
+});
+
+test("catalog lyrics are inline and catalog links are valid", () => {
   const catalog = JSON.parse(readFileSync(new URL("../data/songs.json", import.meta.url), "utf8"));
-  const songMap = new Map(catalog.songs.map((s) => [s.id, s]));
-  const lyricsDir = new URL("../data/lyrics/", import.meta.url);
-  const files = readdirSync(lyricsDir);
-  assert.ok(files.length > 0, "at least one lyrics file exists");
-  const lyricsIds = new Set();
-  for (const file of files) {
-    assert.ok(file.endsWith(".txt"), `lyrics file ${file} has .txt extension`);
-    const id = file.slice(0, -4);
-    assert.ok(songMap.has(id), `lyrics file ${file} matches a catalog song id`);
-    assert.equal(songMap.get(id).hasLyrics, true, `song ${id} has hasLyrics flag`);
-    const content = readFileSync(new URL(file, lyricsDir), "utf8");
-    assert.ok(content.trim().length > 0, `lyrics file ${file} is not empty`);
-    lyricsIds.add(id);
-  }
+  const lyricsSongs = catalog.songs.filter((song) => song.lyrics);
+  assert.ok(lyricsSongs.length > 0, "at least one built-in song has lyrics");
   for (const song of catalog.songs) {
-    if (song.hasLyrics) {
-      assert.ok(lyricsIds.has(song.id), `song ${song.id} with hasLyrics flag has a .txt file`);
+    assert.equal(Object.hasOwn(song, "hasLyrics"), false, `song ${song.id} uses inline lyrics`);
+    if (song.lyrics) {
+      const result = validateSong(song);
+      assert.deepEqual(result.errors, [], `song ${song.id} has valid lyrics`);
+      assert.equal(result.song.lyrics, song.lyrics, `song ${song.id} retains its lyric lines`);
     }
     if (song.videoUrl || song.backingUrl) {
       const res = validateSong(song);

@@ -86,6 +86,21 @@ test("same-content builtin saves and library round trips do not create records",
   assert.deepEqual(await storage.getAll("songs"), []);
 });
 
+test("older built-in overrides inherit inline lyrics from the catalogue", async () => {
+  const storage = await openStorage({ indexedDB: undefined, localStorage: undefined });
+  const builtin = makeSong("lyrics-song", { source: "builtin", lyrics: "Verse line", createdAt: 0, updatedAt: 0 });
+  await storage.put("songs", builtin.id, {
+    id: builtin.id,
+    song: { ...builtin, lyrics: undefined, hasLyrics: true },
+    trashedAt: null
+  });
+  const repo = createRepo(storage);
+  await repo.init([builtin]);
+
+  assert.equal(repo.get(builtin.id).lyrics, builtin.lyrics);
+  assert.equal(repo.status(builtin.id).edited, false);
+});
+
 test("Gemini key persists only when remembered and remains available for the session", async () => {
   const storage = await openStorage({ indexedDB: undefined, localStorage: undefined });
   const repo = createRepo(storage);

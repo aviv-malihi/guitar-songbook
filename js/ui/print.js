@@ -14,6 +14,7 @@ function songBlock(song, mode = "both", index = null) {
         ${columns.cells(row).map((cell) => html`<td>${cell}</td>`)}
       </tr>`)}</tbody>
     </table>
+    ${song.tabs ? html`<section class="print-tabs"><h3>Guitar tabs</h3><pre>${song.tabs}</pre></section>` : ""}
   </article>`;
 }
 

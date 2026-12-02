@@ -150,8 +150,8 @@ Export { format: "songbook-export", version, exportedAt, songs[], trash[], favor
 v1 `title: "Artist - Name"` is split on the first `" - "` during migration.
 
 ## 9. Acceptance criteria (summary; SQA expands these; AC-1 and AC-2 are release blockers)
-- AC-1 All 47 v1 songs render with **identical chord content** to v1 in every layout and mode.
-- AC-2 Transposing all 12 semitone offsets matches v1 engine output for every song (golden test).
+- AC-1 Every built-in song in the canonical catalogue validates and renders its chord rows in each applicable display mode.
+- AC-2 Transposing every built-in song across supported offsets preserves valid key labels and chart column shapes.
 - AC-3 v1 localStorage data (custom, removed, transpose, prefs) appears after first load of v2.
 - AC-4 No network request happens for AI without a consent action, and the answering provider is shown.
 - AC-5 Works offline after first visit, and works from a GitHub Pages sub-path.

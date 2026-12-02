@@ -645,46 +645,32 @@
    "bpm": 76,
    "time": "4/4",
    "strum": "↓ ↓ ↑ ↑ ↓ ↑ (D D U U D U)",
-   "layout": "easy",
-   "easyKey": "Am",
+   "layout": "open",
    "rows": [
     {
      "section": "Intro",
-     "original": "F#m - E - Bm x2 / Bm - E - F#m x2",
-     "easy": "Am - G - Dm x2 / Dm - G - Am x2",
+     "original": "F#m - E - Bm x2 | Bm - E - F#m x2",
      "pentatonic": "F#m | Pos 1 (Easy: Am)"
     },
     {
      "section": "Verse",
-     "original": "F#m - Bm - E - F#m / F#m - E - Esus4 - Bm - A / F#m - Bm - E - F#m / C#m - E - Esus4 - Bm - D",
-     "easy": "Am - Dm - G - Am / Am - G - Gsus4 - Dm - C / Am - Dm - G - Am / Em - G - Gsus4 - Dm - F",
+     "original": "F#m - E - Bm - F#m | A - Bm - Esus4 - E | F#m - E - Bm - F#m | D - Bm - Esus4 - E",
      "pentatonic": "F#m | Pos 4, 5 (Easy: Am)"
     },
     {
      "section": "Chorus",
-     "original": "E - F#m - E - D / F#m - E - D / E - Bm - F#m x2",
-     "easy": "G - Am - G - F / Am - G - F / G - Dm - Am x2",
+     "original": "D - E - F#m - E x2 | E - Bm - F#m x2",
      "pentatonic": "F#m | Pos 2 (Easy: Am)"
-    },
-    {
-     "section": "Interlude",
-     "original": "D - E - F#m x2",
-     "easy": "F - G - Am x2",
-     "pentatonic": "F#m | Pos 3, 4 (Easy: Am)"
-    },
-    {
-     "section": "Outro",
-     "original": "F#m - Bm - F#m x2 -> F#m",
-     "easy": "Am - Dm - Am x2 -> Am",
-     "pentatonic": "F#m | Pos 1 (Easy: Am)"
     }
    ],
    "source": "builtin",
+   "verified": true,
    "createdAt": 0,
    "updatedAt": 0,
-   "hasLyrics": true,
    "videoUrl": "https://www.youtube.com/watch?v=r98QPFX1GFU",
-   "backingUrl": "https://www.youtube.com/watch?v=cMvfUH3cg30"
+   "backingUrl": "https://www.youtube.com/watch?v=cMvfUH3cg30",
+   "lyrics": "פתיח (Intro)\n\nאוי אוי אוי, אוי אוי אוי\nכי אתה עמדי\nאוי אוי אוי, אוי אוי אוי\nכי אתה עמדי\n\nבית 1\n\nלְדָוִד ה' אוֹרִי וְיִשְׁעִי\nאוֹרִי וְיִשְׁעִי מִמִּי אִירָא\nה' מָעוֹז חַיַּי\nאיי מִמִּי אֶפְחָד, איי מִמִּי אֶפְחָד\n\nקדם-פזמון (Pre-Chorus)\n\nאִם תַּחֲנֶה עָלַי מַחֲנֶה\nלֹא יִירָא לִבִּי\nאִם תָּקוּם עָלַי, עָלַי מִלְחָמָה\nבְּזֹאת אֲנִי בוֹטֵחַ\n\nפזמון (Chorus)\n\nגַּם כִּי אֵלֵךְ בְּגֵיא צַלְמָוֶת\nלֹא, לֹא אִירָא רָע, לֹא אִירָא רָע\nאוי יוי יוי, אוי יוי יוי\nכִּי אַתָּה עִמָּדִי\nאוי יוי יוי, אוי יוי יוי\nכִּי אַתָּה עִמָּדִי\n\nבית 2\n\nלְדָוִד ה' אוֹרִי וְיִשְׁעִי\nאוֹרִי וְיִשְׁעִי מִמִּי אִירָא\nה' מָעוֹז חַיַּי\nאיי מִמִּי אֶפְחָד, איי מִמִּי אֶפְחָד\n\nקדם-פזמון\n\nאִם תַּחֲנֶה עָלַי מַחֲנֶה\nלֹא יִירָא לִבִּי\nאִם תָּקוּם עָלַי, עָלַי מִלְחָמָה\nבְּזֹאת אֲנִי בוֹטֵחַ\n\nפזמון\n\nגַּם כִּי אֵלֵךְ בְּגֵיא צַלְמָוֶת\nלֹא, לֹא אִירָא רָע, לֹא אִירָא רָע\nאוי יוי יוי, אוי יוי יוי\nכִּי אַתָּה עִמָּדִי\nאוי יוי יוי, אוי יוי יוי\nכִּי אַתָּה עִמָּדִי\n\nסיום (Outro)\n\nגַּם כִּי אֵלֵךְ בְּגֵיא צַלְמָוֶת\nלֹא, לֹא אִירָא רָע, לֹא אִירָא רָע\nאוי יוי יוי, אוי יוי יוי\nכִּי אַתָּה עִמָּדִי",
+   "tabs": "LEDAVID - Yaakov Shwekey\nKey: F# Minor | Tuning: Standard (E A D G B E)\nLegend: b = bend, r = release, / = slide up, h = hammer-on, p = pull-off, ~ = vibrato\n\n================================================================================\nINTRO RIFF\n================================================================================\n\nIntro Riff - F#m to Bm\n    F#m                   Bm\ne|--------2---------------------2-------------|\nB|------2---2---2-------------3---3---3-------|\nG|----2-------2-------------4-------4---------|\nD|--4---------------------4-------------------|\nA|----------------------2---------------------|\nE|--------------------------------------------|\n\nIntro Riff - E to F#m\n    E                     F#m\ne|--------0---------------------2-------------|\nB|------0---0---0-------------2---2---2-------|\nG|----1-------1-------------2-------2---------|\nD|--2---------------------4-------------------|\nA|--------------------------------------------|\nE|--------------------------------------------|\n\n\n================================================================================\nMAIN GUITAR SOLO\n================================================================================\n\nSolo Riff - D to E to F#m\n    D                     E                     F#m\ne|--------2---------------------0---------------------2-------------|\nB|------3---3---3-------------0---0---0-------------2---2---2-------|\nG|----2-------2-------------1-------1-------------2-------2---------|\nD|--0---------------------2---------------------4-------------------|\nA|------------------------------------------------------------------|\nE|--------------------------------------------|\n\nVocal Outro Fill-in 1 - D to E\n    D                       E\ne|---------------------------------------------|\nB|------10--12--12b14~--12r10--9--10--9~-------|\nG|--11-----------------------------------------|\nD|---------------------------------------------|\nA|---------------------------------------------|\nE|---------------------------------------------|\n\nVocal Outro Fill-in 2 - E to F#m\n    E                       F#m\ne|----------12--14--14b16r14--12---------------|\nB|--12/14-------------------------14--12--10~--|\nG|---------------------------------------------|\nD|---------------------------------------------|\nA|---------------------------------------------|\nE|---------------------------------------------|\n\n\n================================================================================\nMELODIC LICKS\n================================================================================\n\nVerse Turnaround Lick - Esus4 to E -> F#m\n    Esus4     E                     F#m\ne|---------------------------------|\nB|---------------------------------|\nG|------6--7--6h7p6----------------|\nD|--7/9-------------9--7--6--4~----|\nA|---------------------------------|\nE|---------------------------------|\n\nChorus High Fill Lick - D to E to F#m\n    D           E           F#m\ne|--14--12---------------------------------|\nB|----------14--12--10--12b14--12--10~-----|\nG|-----------------------------------------|\nD|-----------------------------------------|\nA|-----------------------------------------|\nE|-----------------------------------------|\n\nOutro Ending Lick - Resolves on F#m\n    D     E                 F#m\ne|-----------------------------------------|\nB|-----------------------------------------|\nG|------2--4--4b6r4--2---------------------|\nD|--2/4-----------------4--2---------------|\nA|----------------------------4--2--0------|\nE|-------------------------------------2~--|\n"
   },
   {
    "id": "yaakov-shwekey-mah-mah-mah",
@@ -826,9 +812,9 @@
    "source": "builtin",
    "createdAt": 0,
    "updatedAt": 0,
-   "hasLyrics": true,
    "videoUrl": "https://www.youtube.com/watch?v=pW5eR8nevO8",
-   "backingUrl": "https://www.youtube.com/watch?v=XCt4OSXlBCg"
+   "backingUrl": "https://www.youtube.com/watch?v=XCt4OSXlBCg",
+   "lyrics": "בית 1\n\nבדרכי אל המלך בשדה\nנפשי סערה, מה אדבר\nבתוכי נסתרות דרכי הלב\nשמור אותי מרע, באור מתגלה\n\nפזמון (Chorus)\n\nואני לבדי הולך\nמשכני אחריך\nעולה ויורד\nואני לבדי הולך\nדופק בשעריך\nענני, ענה\nהמלך בשדה\n\nבית 2\n\nבדרכי אל המלך בשדה\nכחומר ועפר ביד היוצר\nואני כציפור בודד על גג\nהראש באדמה מפניי מסתתר\n\nפזמון\n\nואני לבדי הולך\nמשכני אחריך\nעולה ויורד\nואני לבדי הולך\nדופק בשעריך\nענני, ענה\nהמלך בשדה\n\nקטע מעבר / גשר (Bridge)\n\nלכתוב לך שירים פשוטים\nלקול תנועת העשבים\nאמת אחת בלב תמים\nנבכה פנים אל מול פנים\nכשכל השערים פתוחים\nתשלח לי דיבורים טובים\nבמעשים, במחשבות, בלילה\n\nפזמון וסיום\n\nואני לבדי הולך\nמשכני אחריך\nעולה ויורד\nואני לבדי הולך\nדופק בשעריך\nענני, ענה\nהמלך בשדה"
   },
   {
    "id": "shuli-rand-lev-lavan",
@@ -1593,10 +1579,10 @@
    ],
    "videoUrl": "https://www.youtube.com/watch?v=09839DpTctU",
    "backingUrl": "https://www.youtube.com/watch?v=oE7k5G_gH5Q",
-   "hasLyrics": true,
    "source": "builtin",
    "createdAt": 0,
-   "updatedAt": 0
+   "updatedAt": 0,
+   "lyrics": "On a dark desert highway, cool wind in my hair\nWarm smell of colitas, rising up through the air\nUp ahead in the distance, I saw a shimmering light\nMy head grew heavy and my sight grew dim, I had to stop for the night\n\nThere she stood in the doorway, I heard the mission bell\nAnd I was thinkin' to myself, \"This could be Heaven or this could be Hell\"\nThen she lit up a candle and she showed me the way\nThere were voices down the corridor, I thought I heard them say\n\nWelcome to the Hotel California\nSuch a lovely place (such a lovely place), such a lovely face\nPlenty of room at the Hotel California\nAny time of year (any time of year), you can find it here\n\nHer mind is Tiffany-twisted, she got the Mercedes-Benz, uh\nShe got a lot of pretty, pretty boys that she calls friends\nHow they dance in the courtyard, sweet summer sweat\nSome dance to remember, some dance to forget\n\nSo I called up the Captain, \"Please bring me my wine\"\nHe said, \"We haven't had that spirit here since 1969\"\nAnd still those voices are calling from far away\nWake you up in the middle of the night just to hear them say\n\nWelcome to the Hotel California\nSuch a lovely place (such a lovely place), such a lovely face\nThey livin' it up at the Hotel California\nWhat a nice surprise (what a nice surprise), bring your alibis\n\nMirrors on the ceiling, the pink champagne on ice\nAnd she said, \"We are all just prisoners here of our own device\"\nAnd in the master's chambers, they gathered for the feast\nThey stab it with their steely knives, but they just can't kill the beast\n\nLast thing I remember, I was running for the door\nI had to find the passage back to the place I was before\n\"Relax,\" said the night man, \"We are programmed to receive\nYou can check out any time you like, but you can never leave\""
   },
   {
    "id": "guns-n-roses-dont-cry",
@@ -1968,10 +1954,10 @@
    ],
    "videoUrl": "https://www.youtube.com/watch?v=tAGnKpE4NCI",
    "backingUrl": "https://www.youtube.com/watch?v=34dAtZ5f5-g",
-   "hasLyrics": true,
    "source": "builtin",
    "createdAt": 0,
-   "updatedAt": 0
+   "updatedAt": 0,
+   "lyrics": "So close, no matter how far\nCouldn't be much more from the heart\nForever trusting who we are\nAnd nothing else matters\n\nNever opened myself this way\nLife is ours, we live it our way\nAll these words I don't just say\nAnd nothing else matters\n\nTrust I seek and I find in you\nEvery day for us something new\nOpen mind for a different view\nAnd nothing else matters\n\nNever cared for what they do\nNever cared for what they know\nAnd I know\n\nSo close, no matter how far\nCouldn't be much more from the heart\nForever trusting who we are\nAnd nothing else matters\n\nNever cared for what they do\nNever cared for what they know\nAnd I know\n\nI never opened myself this way\nLife is ours, we live it our way\nAll these words I don't just say\nAnd nothing else matters\n\nTrust I seek and I find in you\nEvery day for us something new\nOpen mind for a different view\nAnd nothing else matters\n\nNever cared for what they say\nNever cared for games they play\nNever cared for what they do\nNever cared for what they know\nAnd I know\n\nSo close, no matter how far\nCouldn't be much more from the heart\nForever trusting who we are\nNo, nothing else matters"
   },
   {
    "id": "michael-bolton-when-a-man-loves-a-woman",
@@ -2093,10 +2079,10 @@
    ],
    "videoUrl": "https://www.youtube.com/watch?v=QDYfEBY9NM4",
    "backingUrl": "https://www.youtube.com/watch?v=1LmsS_mY7k8",
-   "hasLyrics": true,
    "source": "builtin",
    "createdAt": 0,
-   "updatedAt": 0
+   "updatedAt": 0,
+   "lyrics": "When I find myself in times of trouble, Mother Mary comes to me\nSpeaking words of wisdom, let it be\nAnd in my hour of darkness she is standing right in front of me\nSpeaking words of wisdom, let it be\n\nLet it be, let it be, let it be, let it be\nWhisper words of wisdom, let it be\n\nAnd when the broken hearted people living in the world agree\nThere will be an answer, let it be\nFor though they may be parted, there is still a chance that they will see\nThere will be an answer, let it be\n\nLet it be, let it be, let it be, let it be\nYeah, there will be an answer, let it be\n\nAnd when the night is cloudy there is still a light that shines on me\nShinin' until tomorrow, let it be\nI wake up to the sound of music, Mother Mary comes to me\nSpeaking words of wisdom, let it be\n\nLet it be, let it be, let it be, let it be\nWhisper words of wisdom, let it be"
   },
   {
    "id": "westlife-flying-without-wings",
