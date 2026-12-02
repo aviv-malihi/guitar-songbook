@@ -8,6 +8,9 @@ import { emptyState } from "./shared.js";
 
 const chordMarkup = (value) => raw(String(value ?? "").split(" - ").map((part) => html`${part}`).join(" -<wbr> "));
 const songPath = (id) => `#/song/${encodeURIComponent(id)}`;
+const displaySectionLabel = (section) => String(section || "")
+  .replace(/\s+\(Part ([A-Z])\)/g, " $1")
+  .replace(/\s+\d+(?=\s*(?:\(|$))/g, "");
 const youtubeSearch = (song, suffix = "") => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${song.artist} ${song.name}${suffix ? ` ${suffix}` : ""}`.trim())}`;
 
 export const builtinLyrics = new Map();
@@ -60,7 +63,7 @@ export function renderTable(song, st, mode) {
         <tbody>${song.rows.map((row) => {
           const cells = columns.cells(row);
           return html`<tr>
-            <th class="section-cell" scope="row">${row.section}</th>
+            <th class="section-cell" scope="row">${displaySectionLabel(row.section)}</th>
             ${cells.map((cell, index) => html`<td class="${index === cells.length - 1 ? "pentatonic-cell" : "chord-cell"}">${chordMarkup(cell)}</td>`)}
           </tr>`;
         })}</tbody>
