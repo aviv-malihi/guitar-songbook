@@ -16,7 +16,8 @@ import { blankSong } from "./ui/views/editor.js";
 const ui = {
   query: "", searchReturnHash: "", sidebarTab: "hebrew", sort: "artist",
   favoritesOnly: false, mineOnly: false, layoutFilter: "", navIds: null,
-  modeBySong: {}, practice: {}, aiAdd: {}, pasteMode: false, editorDirty: false
+  modeBySong: {}, practice: {}, aiAdd: {}, pasteMode: false, editorDirty: false,
+  editorPanel: "form"
 };
 const logger = createLogger();
 installGlobalErrorLogging(logger);
@@ -51,6 +52,7 @@ function prepareRoute(route) {
   if (ui.draftPending) {
     ui.draftPending = false;
     ui.draftRouteKey = key;
+    ui.editorPanel = "form";
     return;
   }
   if (ui.draftRouteKey === key) return;
@@ -59,6 +61,7 @@ function prepareRoute(route) {
   ui.editorDirty = false;
   ui.pasteMode = false;
   ui.chartText = "";
+  ui.editorPanel = "form";
 }
 
 async function beforeRoute(previous, next) {

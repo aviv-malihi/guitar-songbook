@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { renderSongSheet, renderTable } from "../js/ui/views/song.js";
+import { renderSongPreview, renderSongSheet, renderTable } from "../js/ui/views/song.js";
 
 const viewSong = (patch = {}) => ({
   id: "demo-song",
@@ -18,7 +18,7 @@ const viewSong = (patch = {}) => ({
   ...patch
 });
 
-const renderSong = (song) => renderSongSheet({
+const renderContext = (song) => ({
   repo: {
     status: () => ({ edited: false }),
     getTranspose: () => 0,
@@ -27,7 +27,8 @@ const renderSong = (song) => renderSongSheet({
     list: () => [song]
   },
   ui: {}
-}, song, { id: song.id });
+});
+const renderSong = (song) => renderSongSheet(renderContext(song), song, { id: song.id });
 
 test("song chord progressions split at slash and pipe separators", () => {
   const markup = renderTable({
@@ -69,4 +70,31 @@ test("guitar tabs render in an escaped, left-to-right preformatted panel", () =>
   assert.match(markup, /<details class="guitar-tabs-panel">\s*<summary>Guitar tabs<\/summary>/);
   assert.match(markup, /<pre class="guitar-tabs-text" dir="ltr" tabindex="0">Intro\n    e\|--2--\|\n&lt;script&gt;<\/pre>/);
   assert.doesNotMatch(markup, /<pre[^>]*>[\s\S]*<script>/);
+});
+
+test("editor preview renders the full song sheet without interactive actions", () => {
+  const markup = renderSongPreview(renderContext({}), viewSong({
+    name: "Preview song",
+    artist: "Preview artist",
+    layout: "easy",
+    easyKey: "Am",
+    rows: [{ section: "Chorus", original: "D - A - Bm - G", easy: "C - G", pentatonic: "D Maj" }],
+    lyrics: "First lyric line\nSecond lyric line",
+    tabs: "Intro\n    e|--2--|",
+    videoUrl: "https://www.youtube.com/watch?v=abcdefghijk",
+    backingUrl: "https://www.youtube.com/watch?v=lmnopqrstuv"
+  }));
+
+  assert.match(markup, /class="song-sheet song-sheet-preview"/);
+  assert.match(markup, /<h1[^>]*>Preview song<\/h1>/);
+  assert.match(markup, /Preview artist/);
+  assert.match(markup, /Chords \(Key: C\)/);
+  assert.match(markup, /D -<wbr> A -<wbr> Bm -<wbr> G/);
+  assert.match(markup, /First lyric line\nSecond lyric line/);
+  assert.match(markup, /<details class="guitar-tabs-panel" open>/);
+  assert.match(markup, /e\|--2--\|/);
+  assert.match(markup, /Official video/);
+  assert.match(markup, /Backing track/);
+  assert.doesNotMatch(markup, /data-action=/);
+  assert.doesNotMatch(markup, /<a\b/);
 });

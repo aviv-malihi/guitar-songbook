@@ -553,6 +553,31 @@ await testCase("E-4", async (page) => {
   assert.equal(await artist.inputValue(), "Continuously typing!");
 });
 
+await testCase("E-13", async (page) => {
+  await load(page, "#/new");
+  await page.locator("[data-field=name]").fill("Preview Song");
+  await page.locator("[data-field=artist]").fill("Preview Artist");
+  await page.locator("[data-field=key]").fill("D");
+  await page.locator('[data-row-field="section"]').first().fill("Chorus");
+  await page.locator('[data-row-field="original"]').first().fill("D - A - Bm - G");
+  await page.locator("[data-field=lyrics]").fill("First lyric line\nSecond lyric line");
+  await page.locator("[data-field=tabs]").fill("Intro\n    e|--2--|");
+  await page.locator("[data-field=videoUrl]").fill("https://www.youtube.com/watch?v=abcdefghijk");
+  await page.locator("[data-field=backingUrl]").fill("https://www.youtube.com/watch?v=lmnopqrstuv");
+  const preview = page.locator("#editorPreview");
+  assert.match(await text(preview), /Preview Song[\s\S]*Preview Artist[\s\S]*Key: D[\s\S]*D - A - Bm - G/);
+  assert.match(await text(preview), /First lyric line[\s\S]*Second lyric line[\s\S]*e\|--2--\|[\s\S]*Official video[\s\S]*Backing track/);
+  assert.equal(await preview.locator("[data-action], a").count(), 0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('[data-action="editor-panel"][data-panel="preview"]').click();
+  assert.equal(await preview.isVisible(), true);
+  assert.equal(await page.locator("#songEditor").isVisible(), false);
+  await page.locator('[data-action="editor-panel"][data-panel="form"]').click();
+  assert.equal(await preview.isVisible(), false);
+  assert.equal(await page.locator("#songEditor").isVisible(), true);
+});
+
 await testCase("E-5", async (page) => {
   await load(page, "#/new");
   await page.locator("[data-action=row-add]").click();
