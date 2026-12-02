@@ -126,6 +126,8 @@ async function dispatch(target, event) {
 
 function bindEvents() {
   document.addEventListener("click", async (event) => {
+    const openMoreMenu = document.querySelector("details.more-menu[open]");
+    if (openMoreMenu && !openMoreMenu.contains(event.target)) openMoreMenu.open = false;
     if (event.target.closest("#sidebarBackdrop")) {
       closeDrawer();
       return;
@@ -133,6 +135,7 @@ function bindEvents() {
     const action = event.target.closest("[data-action]");
     if (action) {
       if (action.tagName === "A") event.preventDefault();
+      action.closest("details.more-menu")?.removeAttribute("open");
       try { await dispatch(action, event); }
       catch (error) {
         logger.error("UI action failed", error, { action: action.dataset.action || "unknown" });

@@ -4,10 +4,10 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { homedir, tmpdir } from "node:os";
 import { createServer as createNetServer } from "node:net";
 import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-const ROOT = resolve(new URL("../..", import.meta.url).pathname);
-const BASE = "http://localhost:8765/sb/";
+const ROOT = resolve(fileURLToPath(new URL("../..", import.meta.url)));
+const BASE = process.env.SB_E2E_BASE || "http://localhost:8765/sb/";
 const SHOTS = "/tmp/sb-qa";
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const appVersion = readFileSync(join(ROOT, "js/config.js"), "utf8").match(/APP_VERSION\s*=\s*"([^"]+)"/)?.[1];
@@ -519,6 +519,7 @@ await testCase("E-1", async (page) => {
 
 await testCase("E-2", async (page) => {
   await load(page, "#/new");
+  assert.equal(await page.locator("#editorErrors").textContent(), "");
   await page.locator("[data-field=name]").fill("Validation case");
   await page.locator("[data-field=key]").fill("");
   await page.locator("[data-field=bpm]").fill("10");
@@ -649,6 +650,29 @@ await testCase("E-11", async (page) => {
   await page.locator('[data-action=duplicate]').click();
   await page.locator("[data-field=name]").waitFor();
   assert.notEqual(new URL(page.url()).hash.split("/")[2], "udi-davidi-reu-beori");
+});
+
+await testCase("E-12", async (page) => {
+  await pickSong(page, "udi-davidi-reu-beori");
+  const menu = page.locator("details.more-menu");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await menu.locator("summary").click();
+  assert.equal(await menu.locator(".more-menu-content").evaluate((el) => getComputedStyle(el).position), "absolute");
+  const bounds = await menu.locator(".more-menu-content").evaluate((el) => {
+    const { left, right } = el.getBoundingClientRect();
+    return { left, right };
+  });
+  assert.ok(bounds.left >= 0 && bounds.right <= 390, "More menu fits the mobile viewport");
+  await page.locator("h1").click();
+  assert.equal(await menu.getAttribute("open"), null);
+  await menu.locator("summary").click();
+  await menu.locator("[data-action=add-to-setlist]").click();
+  await submitPrompt(page, "More Menu QA");
+  assert.match(await text(page.locator("#toasts")), /Added to More Menu QA/);
+  assert.equal(await menu.getAttribute("open"), null);
+  await page.goto(`${BASE}#/setlists`, { waitUntil: "domcontentloaded" });
+  await page.locator(".setlist-card a").first().click();
+  assert.equal(await page.locator('[data-song-id="udi-davidi-reu-beori"]').count(), 1);
 });
 
 async function enterAi(page, name = "QA AI Song") {

@@ -37,6 +37,35 @@
 }
 .song-sheet-artist { margin: 7px 0 0; color: var(--ink-secondary); font-size: 17px; }
 .song-sheet-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+.more-menu { position: relative; }
+.more-menu > summary { list-style: none; }
+.more-menu > summary::-webkit-details-marker { display: none; }
+.more-menu-content {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  inset-inline-end: 0;
+  display: grid;
+  min-width: 180px;
+  gap: 4px;
+  padding: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+.more-menu-content button {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  color: var(--ink-primary);
+  text-align: start;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+.more-menu-content button:hover { background: var(--bg-hover); }
+.more-menu-content [data-action="trash-song"] { color: #a13d35; }
 .song-sheet-controls {
   display: flex;
   flex-wrap: wrap;

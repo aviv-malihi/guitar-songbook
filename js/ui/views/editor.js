@@ -56,7 +56,7 @@ export function render(ctx, route) {
     ${ctx.ui.aiWarnings?.length ? html`<div class="form-warnings">${ctx.ui.aiWarnings.map((warning) => html`<div>${warning}</div>`)}</div>` : ""}
     <div class="editor-layout">
       <form class="editor-form" id="songEditor" novalidate>
-        <div id="editorErrors">${result.errors.length ? html`<div class="form-errors" role="alert">${result.errors.map((error) => html`<div>${error.field}: ${error.msg}</div>`)}</div>` : ""}</div>
+        <div id="editorErrors">${result.errors.length && ctx.ui.editorDirty ? html`<div class="form-errors" role="alert">${result.errors.map((error) => html`<div>${error.field}: ${error.msg}</div>`)}</div>` : ""}</div>
         <div id="editorWarnings">${result.warnings.length ? html`<div class="form-warnings">${result.warnings.map((warning) => html`<div>${warning}</div>`)}</div>` : ""}</div>
         <div class="form-grid">
           ${field(draft, "category", "Language", "select", { choices: [["hebrew", "Hebrew"], ["english", "English"]] })}
