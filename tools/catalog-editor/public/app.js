@@ -8,6 +8,7 @@ const elements = {
   reviewPush: document.querySelector("#review-push"),
   status: document.querySelector("#status-line"),
   search: document.querySelector("#song-search"),
+  addSong: document.querySelector("#add-new-song"),
   songList: document.querySelector("#song-list"),
   songCount: document.querySelector("#song-count"),
   editor: document.querySelector("#editor"),
@@ -41,6 +42,7 @@ let state = null;
 let selectedId = "";
 let savedSong = null;
 let draft = null;
+let isCreating = false;
 let categoryFilter = "all";
 let review = null;
 let reviewMode = "";
@@ -241,10 +243,12 @@ function renderEditor() {
   heading.className = "editor-heading";
   const titleBlock = document.createElement("div");
   const title = document.createElement("h2");
-  title.textContent = draft.name || "Untitled song";
+  title.textContent = isCreating ? "Add new song" : draft.name || "Untitled song";
   const id = document.createElement("div");
   id.className = "muted song-id";
-  id.textContent = `ID: ${draft.id || ""}`;
+  id.textContent = isCreating
+    ? "Leave song ID blank to generate it from the artist and title."
+    : `ID: ${draft.id || ""}`;
   const dirtyLabel = document.createElement("div");
   dirtyLabel.id = "dirty-label";
   dirtyLabel.className = "dirty-label";
@@ -257,13 +261,13 @@ function renderEditor() {
   discard.type = "button";
   discard.className = "button subtle";
   discard.dataset.action = "discard";
-  discard.textContent = "Discard";
+  discard.textContent = isCreating ? "Reset" : "Discard";
   const save = document.createElement("button");
   save.id = "save-song";
   save.type = "button";
   save.className = "button primary";
   save.dataset.action = "save";
-  save.textContent = "Save song";
+  save.textContent = isCreating ? "Add song" : "Save song";
   actions.append(discard, save);
   heading.append(titleBlock, actions);
 
@@ -338,7 +342,7 @@ function renderEditor() {
   const metadata = makeSection("Catalogue metadata");
   const metadataGrid = makeGrid();
   metadataGrid.append(
-    createField("Song ID", "id", { value: draft.id || "", maxLength: 128 }),
+    createField(isCreating ? "Song ID (optional)" : "Song ID", "id", { value: draft.id || "", maxLength: 128 }),
     createField("Source", "source", { type: "select", choices: [["builtin", "Built-in"], ["user", "User"], ["ai", "AI"]], value: draft.source || "builtin" }),
     createField("Created at (timestamp)", "createdAt", { type: "number", step: 1, value: draft.createdAt ?? "" }),
     createField("Updated at (timestamp)", "updatedAt", { type: "number", step: 1, value: draft.updatedAt ?? "" }),
@@ -468,15 +472,45 @@ function readDraft() {
 async function selectSong(id) {
   if (id === selectedId) return;
   if (isDirty() && !window.confirm("Discard your unsaved edits and open another song?")) return;
+  isCreating = false;
   selectedId = id;
   savedSong = currentSong();
   draft = savedSong ? structuredClone(savedSong) : null;
   render();
 }
 
+function addNewSong() {
+  if (isDirty() && !window.confirm("Discard your unsaved edits and start a new song?")) return;
+  isCreating = true;
+  selectedId = "";
+  savedSong = {
+    id: "",
+    category: "english",
+    artist: "",
+    name: "",
+    key: "C",
+    tuning: "Standard",
+    bpm: 100,
+    time: "4/4",
+    strum: "↓ ↓ ↑ ↑ (D D U U)",
+    layout: "open",
+    rows: [{ section: "Verse", original: "", pentatonic: "—" }],
+    source: "builtin",
+    createdAt: 0,
+    updatedAt: 0
+  };
+  draft = structuredClone(savedSong);
+  elements.search.value = "";
+  categoryFilter = "all";
+  document.querySelectorAll(".filter-button").forEach((filter) => {
+    filter.classList.toggle("selected", filter.dataset.category === "all");
+  });
+  render();
+}
+
 async function saveSong() {
   draft = readDraft();
-  if (draft.id !== selectedId && !window.confirm("Changing a song ID may break saved links and setlists. Continue?")) return;
+  if (!isCreating && draft.id !== selectedId && !window.confirm("Changing a song ID may break saved links and setlists. Continue?")) return;
   const button = document.querySelector("#save-song");
   button.disabled = true;
   try {
@@ -485,6 +519,7 @@ async function saveSong() {
       body: JSON.stringify({ originalId: selectedId, song: draft, catalogHash: state.catalogHash })
     });
     selectedId = result.song.id;
+    isCreating = false;
     await refreshState();
     if (result.warnings?.length) {
       logger.warn("Song saved with warnings", { songId: result.song.id, warnings: result.warnings });
@@ -620,6 +655,7 @@ async function switchBranch() {
   elements.switchBranch.disabled = true;
   try {
     state = await api("/api/git/switch", { method: "POST", body: JSON.stringify({ branch }) });
+    isCreating = false;
     selectedId = state.catalog.songs[0]?.id || "";
     savedSong = state.catalog.songs[0] || null;
     draft = savedSong ? structuredClone(savedSong) : null;
@@ -665,6 +701,7 @@ async function downloadDiagnostics() {
 }
 
 elements.search.addEventListener("input", renderList);
+elements.addSong.addEventListener("click", addNewSong);
 elements.songList.addEventListener("click", (event) => {
   const button = event.target.closest("[data-song-id]");
   if (button) selectSong(button.dataset.songId);
