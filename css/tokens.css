@@ -55,6 +55,7 @@
   --toggle-active-bg: #dce8f1;
   --brand-blue: #1b3850;
   --brand-blue-2: #254b67;
+  --interactive-blue: #1b3850;
   --brand-blue-soft: rgba(27, 56, 80, .08);
   --accent-blue: #316d92;
   --accent-blue-bright: #70a9cc;
@@ -93,6 +94,7 @@
     --toggle-active-bg: #263b55;
     --brand-blue: #1b3850;
     --brand-blue-2: #27516f;
+    --interactive-blue: var(--accent-blue-bright);
     --brand-blue-soft: rgba(112, 169, 204, .12);
     --accent-blue: #70a9cc;
     --accent-blue-bright: #9bc9e1;
@@ -119,6 +121,7 @@
   --toggle-active-bg: #263b55;
   --brand-blue: #1b3850;
   --brand-blue-2: #27516f;
+  --interactive-blue: var(--accent-blue-bright);
   --brand-blue-soft: rgba(112, 169, 204, .12);
   --accent-blue: #70a9cc;
   --accent-blue-bright: #9bc9e1;
