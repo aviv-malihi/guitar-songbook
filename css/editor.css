@@ -1,4 +1,5 @@
 .editor-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr); gap: 20px; align-items: start; }
+.editor-panel-switch { display: none; margin-bottom: 12px; }
 .editor-form, .editor-preview { min-width: 0; padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); }
 .editor-form { display: grid; gap: 14px; }
 @media (min-width: 900px) { .editor-preview { position: sticky; top: calc(var(--topbar-height) + 16px); max-height: calc(100dvh - var(--topbar-height) - 32px); overflow: auto; } }
@@ -22,6 +23,8 @@
 .row-order button { width: 36px; min-height: 36px; }
 .editor-preview h2 { margin: 0 0 12px; font-size: 18px; }
 .editor-preview .song-sheet { padding: 10px; border: 0; box-shadow: none; }
+.editor-preview .song-sheet-preview .song-sheet-header { grid-template-columns: minmax(0, 1fr); }
+.editor-preview .song-sheet-preview .song-sheet-title { font-size: clamp(24px, 3.2vw, 36px); }
 .editor-preview .chord-table td { padding: 8px 6px; }
 .chart-paste { min-height: 220px !important; font-family: var(--font-mono); }
 .guitar-tabs-input { min-height: 260px !important; font-family: var(--font-mono); white-space: pre; }
@@ -29,6 +32,9 @@
 .paste-reply { min-height: 220px !important; font-family: var(--font-mono); }
 @media (max-width: 899px) {
   .editor-layout { grid-template-columns: minmax(0, 1fr); }
+  .editor-panel-switch { display: inline-flex; }
+  .editor-layout[data-editor-panel="form"] .editor-preview { display: none; }
+  .editor-layout[data-editor-panel="preview"] .editor-form { display: none; }
 }
 @media (max-width: 599px) {
   .editor-form, .editor-preview { padding: 13px; }

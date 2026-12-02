@@ -2,21 +2,11 @@ import { columnsFor } from "../../core/columns.js";
 import { capoSuggestion, transposeKeyLabel } from "../../core/theory.js";
 import { parseStrum } from "../../core/strum.js";
 import { commonSongActions } from "../shared-actions.js";
+import { chordMarkup } from "../chord-markup.js";
 import { songViewActions } from "./song-actions.js";
-import { html, raw } from "../html.js";
+import { html } from "../html.js";
 import { emptyState } from "./shared.js";
 
-const chordPhraseMarkup = (value) => String(value).split(" - ").map((part) => html`${part}`).join(" -<wbr> ");
-const chordMarkup = (value) => {
-  const parts = String(value ?? "").split(/ ([/|]) /);
-  if (parts.length === 1) return raw(chordPhraseMarkup(parts[0]));
-  const phrases = [];
-  for (let index = 0; index < parts.length; index += 2) {
-    phrases.push(html`<span class="chord-phrase">${raw(chordPhraseMarkup(parts[index]))}${parts[index + 1]
-      ? html` <span class="chord-phrase-separator">${parts[index + 1]} </span>` : ""}</span>`);
-  }
-  return raw(html`<span class="chord-phrases">${phrases}</span>`);
-};
 const songPath = (id) => `#/song/${encodeURIComponent(id)}`;
 const displaySectionLabel = (section) => String(section || "")
   .replace(/\s+\(Part ([A-Z])\)/g, " $1")
@@ -70,32 +60,38 @@ function navigation(ctx, song) {
   return { ids, index };
 }
 
-export function renderSongSheet(ctx, song, route = ctx.route, play = null) {
+export function renderSongSheet(ctx, song, route = ctx.route, play = null, { preview = false } = {}) {
   if (!song) return emptyState("Song not found", "This song may have been deleted or hidden.", html`<div class="quick-links"><a class="button" href="#/">Home</a><a class="button" href="#/trash">Open Trash</a></div>`);
   const status = ctx.repo.status(song.id);
   const st = ctx.repo.getTranspose(song.id);
   const hasEasy = song.layout === "easy" || song.layout === "alt";
   const mode = hasEasy ? (ctx.ui.modeBySong?.[song.id] || ctx.repo.getPrefs().displayMode || "original") : "original";
+  const modeLabel = mode === "both"
+    ? (song.layout === "alt" ? "Original + standard" : "Original + easy")
+    : mode === "easy" ? (song.layout === "alt" ? "Standard tuning" : "Easy chords") : "Original chords";
   const easyLock = song.layout === "easy" && mode === "easy";
   const activeKey = easyLock ? song.easyKey : transposeKeyLabel(song.key, st);
   const capo = capoSuggestion(activeKey);
-  const favorite = ctx.repo.isFav(song.id);
+  const favorite = preview ? false : ctx.repo.isFav(song.id);
   const steps = parseStrum(song.strum);
   const sound = ctx.repo.getPrefs().sound !== false;
-  const lyricsOpen = ctx.repo.getPrefs().lyricsOpen === true;
+  const lyricsOpen = preview || ctx.repo.getPrefs().lyricsOpen === true;
   const practice = ctx.ui.practice?.[song.id] || 100;
   const hasLyrics = Boolean(song.lyrics);
-  const nav = play ? { ids: play.ids, index: play.index } : navigation(ctx, song);
+  const nav = play ? { ids: play.ids, index: play.index } : preview ? { ids: [], index: -1 } : navigation(ctx, song);
   const previous = nav.index > 0 ? nav.ids[nav.index - 1] : null;
   const next = nav.index >= 0 && nav.index + 1 < nav.ids.length ? nav.ids[nav.index + 1] : null;
   const navPath = (id, index) => play
     ? `#/setlist/${encodeURIComponent(play.id)}/play/${index + 1}`
     : songPath(id);
   const setlistLabel = play?.name;
+  const songLink = (url, label) => preview
+    ? html`<span class="button" aria-disabled="true">${label}</span>`
+    : html`<a class="button" href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   const songLinks = html`
     <div class="song-links">
-      <a class="button" href="${song.videoUrl || youtubeSearch(song)}" target="_blank" rel="noopener noreferrer">${song.videoUrl ? "▶ Official video" : "⌕ Find video on YouTube"}</a>
-      <a class="button" href="${song.backingUrl || youtubeSearch(song, "backing track")}" target="_blank" rel="noopener noreferrer">${song.backingUrl ? "♫ Backing track" : "⌕ Find backing track"}</a>
+      ${songLink(song.videoUrl || youtubeSearch(song), song.videoUrl ? "▶ Official video" : "⌕ Find video on YouTube")}
+      ${songLink(song.backingUrl || youtubeSearch(song, "backing track"), song.backingUrl ? "♫ Backing track" : "⌕ Find backing track")}
     </div>`;
   const lyricsPanel = html`
     <details class="lyrics-panel" ${lyricsOpen ? "open" : ""}>
@@ -103,11 +99,13 @@ export function renderSongSheet(ctx, song, route = ctx.route, play = null) {
       <div class="lyrics-content">
         ${song.lyrics
           ? html`<div class="lyrics-text ${song.category === "hebrew" ? "hebrew-text" : ""}" dir="auto">${song.lyrics}</div>`
-          : html`<p class="muted">No lyrics yet. <a href="${songPath(song.id)}/edit">Add them in the editor</a>.</p>`}
+          : preview
+            ? html`<p class="muted">No lyrics added yet.</p>`
+            : html`<p class="muted">No lyrics yet. <a href="${songPath(song.id)}/edit">Add them in the editor</a>.</p>`}
       </div>
     </details>`;
   const tabsPanel = song.tabs
-    ? html`<details class="guitar-tabs-panel">
+    ? html`<details class="guitar-tabs-panel"${preview ? " open" : ""}>
         <summary>Guitar tabs</summary>
         <pre class="guitar-tabs-text" dir="ltr" tabindex="0">${song.tabs}</pre>
       </details>`
@@ -116,14 +114,16 @@ export function renderSongSheet(ctx, song, route = ctx.route, play = null) {
     ? html`<div class="song-chart-column">${renderTable(song, st, mode)}${songLinks}</div>`
     : html`${renderTable(song, st, mode)}${songLinks}`;
   return html`
-    <article class="song-sheet" data-song="${song.id}">
+    <article class="song-sheet ${preview ? "song-sheet-preview" : ""}" data-song="${song.id}">
       <header class="song-sheet-header">
         <div class="song-title-block">
-          <p class="eyebrow">${status.edited ? "Edited" : ""}${song.source === "user" ? `${status.edited ? " · " : ""}Mine` : ""}${(status.edited || song.source === "user") && song.source === "ai" && !song.verified ? " · " : ""}${song.source === "ai" && !song.verified ? "AI generated" : ""}</p>
+          <p class="eyebrow">${preview
+            ? song.source === "ai" && !song.verified ? "AI generated" : ""
+            : `${status.edited ? "Edited" : ""}${song.source === "user" ? `${status.edited ? " · " : ""}Mine` : ""}${(status.edited || song.source === "user") && song.source === "ai" && !song.verified ? " · " : ""}${song.source === "ai" && !song.verified ? "AI generated" : ""}`}</p>
           <h1 class="song-sheet-title ${song.category === "hebrew" ? "hebrew-text" : ""}" dir="auto">${song.name}</h1>
           <p class="song-sheet-artist ${song.category === "hebrew" ? "hebrew-text" : ""}" dir="auto">${song.artist || "Unknown artist"}</p>
         </div>
-        <div class="song-sheet-actions">
+        ${preview ? "" : html`<div class="song-sheet-actions">
           <button class="icon-button favorite-button" type="button" data-action="favorite" data-id="${song.id}" aria-label="${favorite ? "Remove favorite" : "Add favorite"}" aria-pressed="${favorite}">${favorite ? "★" : "☆"}</button>
           <a class="button" href="#/song/${encodeURIComponent(song.id)}/edit" data-action="edit-song" data-id="${song.id}">✎ Edit</a>
           <details class="more-menu">
@@ -135,21 +135,21 @@ export function renderSongSheet(ctx, song, route = ctx.route, play = null) {
               <button type="button" data-action="trash-song" data-id="${song.id}">Move to Trash</button>
             </div>
           </details>
-        </div>
+        </div>`}
       </header>
       <div class="song-sheet-controls">
-        ${hasEasy ? html`<div class="segment-control" role="group" aria-label="Chord display">
+        ${preview ? html`<span class="status-pill">${modeLabel}</span>` : hasEasy ? html`<div class="segment-control" role="group" aria-label="Chord display">
           <button type="button" aria-pressed="${mode === "original"}" data-action="song-mode" data-mode="original" data-id="${song.id}">Original</button>
           <button type="button" aria-pressed="${mode === "easy"}" data-action="song-mode" data-mode="easy" data-id="${song.id}">${song.layout === "alt" ? "Standard" : "Easy"}</button>
           <button type="button" aria-pressed="${mode === "both"}" data-action="song-mode" data-mode="both" data-id="${song.id}">Both</button>
         </div>` : html`<span class="status-pill">Original chords</span>`}
-        <div class="transpose-controls" role="group" aria-label="Transpose chords">
+        ${preview ? "" : html`<div class="transpose-controls" role="group" aria-label="Transpose chords">
           <span class="transpose-label">Transpose</span>
           <button class="icon-button" type="button" data-action="transpose" data-step="-1" data-id="${song.id}" aria-label="Transpose down one semitone" ${easyLock || st <= -11 ? "disabled" : ""}>−</button>
           <span class="transpose-count" aria-live="polite" aria-atomic="true" aria-label="Transpose ${st === 0 ? "Original" : st > 0 ? `+${st}` : `minus ${Math.abs(st)}`}, key ${activeKey}">${st === 0 ? "Original" : st > 0 ? `+${st}` : `−${Math.abs(st)}`}</span>
           <button class="icon-button" type="button" data-action="transpose" data-step="1" data-id="${song.id}" aria-label="Transpose up one semitone" ${easyLock || st >= 11 ? "disabled" : ""}>+</button>
           <button class="button button-quiet" type="button" data-action="transpose-reset" data-id="${song.id}" ${easyLock || st === 0 ? "disabled" : ""}>Reset</button>
-        </div>
+        </div>`}
       </div>
       ${song.source === "ai" && !song.verified ? html`<p class="notice">AI-generated chart · Please check for mistakes.</p>` : ""}
       <div class="metadata-grid">
@@ -165,27 +165,27 @@ export function renderSongSheet(ctx, song, route = ctx.route, play = null) {
         <span class="strum-label">Strum</span>
         <span class="strum-beats" aria-label="${steps.map((step) => step.dir).join(", ")}">${steps.map((step, index) =>
           html`<span class="strum-beat" data-beat="${index}"><span class="arrow" aria-hidden="true">${step.arrow}</span><span class="letter" aria-hidden="true">${step.letter}</span></span>`)}</span>
-        <button class="button" type="button" data-action="pulse" data-id="${song.id}">${ctx.ui.pulseSong === song.id ? "■ Stop pulse" : "▶ Pulse"}</button>
+        ${preview ? "" : html`<button class="button" type="button" data-action="pulse" data-id="${song.id}">${ctx.ui.pulseSong === song.id ? "■ Stop pulse" : "▶ Pulse"}</button>
         <button class="chip" type="button" data-action="sound" aria-pressed="${sound}">Sound <span>${sound ? "On" : "Off"}</span></button>
         <span class="practice-controls">
           Practice ${practice} % · ${Math.round(song.bpm * practice / 100)} BPM
           <button class="icon-button" type="button" data-action="practice" data-step="-10" data-id="${song.id}" aria-label="Decrease practice tempo">−</button>
           <button class="icon-button" type="button" data-action="practice" data-step="10" data-id="${song.id}" aria-label="Increase practice tempo">+</button>
           <button class="button button-quiet" type="button" data-action="practice-reset" data-id="${song.id}">Reset</button>
-        </span>
+        </span>`}
       </div>
       ${hasLyrics
         ? html`<div class="song-content-layout">${chartContent}<aside class="song-lyrics-column" aria-label="Lyrics">${lyricsPanel}</aside></div>`
         : html`${chartContent}${lyricsPanel}`}
       ${tabsPanel}
-      <nav class="sheet-navigation" aria-label="Song navigation">
+      ${preview ? "" : html`<nav class="sheet-navigation" aria-label="Song navigation">
         ${previous ? html`<a class="button" href="${navPath(previous, nav.index - 1)}" data-song-id="${previous}">‹ Previous</a>` : html`<span></span>`}
         <span class="sheet-position">${setlistLabel ? `${setlistLabel} · ` : ""}${nav.index >= 0 ? `${nav.index + 1} / ${nav.ids.length}` : ""}</span>
         ${next ? html`<a class="button" href="${navPath(next, nav.index + 1)}" data-song-id="${next}">Next ›</a>` : html`<span></span>`}
-      </nav>
-      <div class="button-row stage-entry"><button class="button" type="button" data-action="stage-mode">⛶ Stage mode</button></div>
+      </nav>`}
+      ${preview ? "" : html`<div class="button-row stage-entry"><button class="button" type="button" data-action="stage-mode">⛶ Stage mode</button></div>`}
     </article>
-    <div id="stageControls" class="stage-controls" hidden>
+    ${preview ? "" : html`<div id="stageControls" class="stage-controls" hidden>
       <button class="icon-button" type="button" data-action="stage-font" data-step="-2" aria-label="Decrease stage font">A−</button>
       <button class="icon-button" type="button" data-action="stage-font" data-step="2" aria-label="Increase stage font">A+</button>
       <button class="button" type="button" data-action="auto-scroll">▶ Scroll</button>
@@ -194,7 +194,17 @@ export function renderSongSheet(ctx, song, route = ctx.route, play = null) {
       ${previous ? html`<a class="button" href="${navPath(previous, nav.index - 1)}">‹</a>` : ""}
       ${next ? html`<a class="button" href="${navPath(next, nav.index + 1)}">›</a>` : ""}
       <button class="button" type="button" data-action="stage-exit">Exit stage</button>
-    </div>`;
+    </div>`}`;
+}
+
+export function renderSongPreview(ctx, song) {
+  const displaySong = {
+    ...song,
+    id: song.id || "editor-preview",
+    name: String(song.name || "").trim() ? song.name : "Song title",
+    artist: String(song.artist || "").trim() ? song.artist : "Artist"
+  };
+  return renderSongSheet(ctx, displaySong, ctx.route, null, { preview: true });
 }
 
 export function render(ctx, route) {
