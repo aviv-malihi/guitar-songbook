@@ -1,6 +1,7 @@
 import { APP_VERSION, DEFAULT_GEMINI_MODEL, PROVIDERS, REPO_URL } from "../../config.js";
 import { MASTER_PROMPT } from "../../core/ai-parse.js";
 import { html } from "../html.js";
+import { clearLogEntries, downloadStoredLogs } from "../../core/logging.js";
 import { updateProviderPrefs } from "../shared-actions.js";
 import { cancelImport, applyImport, exportLibrary, previewImport, resetLibrary } from "../backup-flow.js";
 import { toast } from "../toasts.js";
@@ -63,6 +64,14 @@ export function render(ctx) {
       <div id="importPreview"></div>
     </section>
     <section class="settings-section">
+      <h2>Diagnostics</h2>
+      <p class="muted">Recent technical events are kept on this device (up to 500 entries). Download the log when reporting a problem.</p>
+      <div class="button-row">
+        <button class="button" type="button" data-action="export-diagnostics">Download debug log</button>
+        <button class="button button-quiet" type="button" data-action="clear-diagnostics">Clear log</button>
+      </div>
+    </section>
+    <section class="settings-section">
       <h2>About</h2>
       <p>Songbook ${APP_VERSION} · ${ctx.storageKind} storage</p>
       ${REPO_URL ? html`<p><a href="${REPO_URL}" target="_blank" rel="noreferrer">Project repository</a></p>` : ""}
@@ -88,6 +97,28 @@ export const view = {
       toast(`${count} hidden built-in songs restored.`);
     },
     "reset-library": (_target, ctx) => resetLibrary(ctx),
+    "export-diagnostics": (_target, ctx) => {
+      try {
+        downloadStoredLogs();
+        toast("Debug log downloaded.");
+      } catch (error) {
+        ctx.logger.error("Could not export diagnostics", error);
+        toast(`Could not download debug log: ${error.message}`);
+      }
+    },
+    "clear-diagnostics": async (_target, ctx) => {
+      if (!(await ctx.confirm({
+        title: "Clear debug log?",
+        message: "This removes the diagnostics log stored in this browser.",
+        confirmText: "Clear log",
+        danger: true
+      }))) return;
+      if (!clearLogEntries()) {
+        toast("Could not clear the debug log.");
+        return;
+      }
+      toast("Debug log cleared.");
+    },
     "toggle-sound": async (_target, ctx) => {
       const sound = ctx.repo.getPrefs().sound === false;
       await ctx.repo.setPrefs({ sound });

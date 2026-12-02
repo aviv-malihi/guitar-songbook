@@ -77,11 +77,15 @@ export function render(ctx, route) {
         ${field(draft, "videoUrl", "Official video (YouTube link, optional)", "url", { max: 300 })}
         ${field(draft, "backingUrl", "Backing track (YouTube link, optional)", "url", { max: 300 })}
         <label class="form-field">Lyrics (optional)<textarea data-field="lyrics" maxlength="10000" dir="auto" rows="10" placeholder="Optional custom lyrics. Leave empty to use built-in lyrics if available.">${draft.lyrics || ""}</textarea></label>
+        <label class="form-field">Guitar tabs (optional; spaces are preserved)
+          <textarea class="guitar-tabs-input" data-field="tabs" maxlength="20000" dir="ltr" rows="16" spellcheck="false">${draft.tabs || ""}</textarea>
+        </label>
         ${draft.source === "ai" ? html`<label class="verified-check"><input type="checkbox" data-field="verified" ${draft.verified ? "checked" : ""}> Mark this AI chart as verified</label>` : ""}
         ${ctx.ui.pasteMode ? html`
           <label class="form-field">Paste chart, one section per line
             <textarea class="chart-paste" data-chart-text>${chartText}</textarea>
           </label>
+          <p class="muted">Use | between chart columns; write \| for a literal pipe inside a chord or pentatonic field.</p>
           <div class="button-row"><button class="button" type="button" data-action="apply-chart">Apply chart</button><button class="button" type="button" data-action="toggle-paste">Back to row editor</button></div>`
           : html`
           <div class="section-heading"><h2>Chord rows</h2><button class="button" type="button" data-action="toggle-paste">Paste chart</button></div>
@@ -152,6 +156,14 @@ async function saveSong(_target, ctx) {
   if (result.errors.length) return;
   try {
     const song = await ctx.repo.save(result.song);
+    if (result.warnings.length) {
+      ctx.logger.warn("Song saved with validation warnings", {
+        songId: song.id,
+        warnings: result.warnings
+      });
+    } else {
+      ctx.logger.info("Song saved", { songId: song.id });
+    }
     ctx.ui.editorDirty = false;
     ctx.ui.draft = null;
     ctx.ui.draftRouteKey = "";
@@ -159,6 +171,7 @@ async function saveSong(_target, ctx) {
     ctx.router.navigate(`/song/${encodeURIComponent(song.id)}`);
     toast("Song saved.");
   } catch (error) {
+    ctx.logger.error("Song save failed", error, { songId: ctx.ui.draft?.id || "" });
     toast(`Could not save song: ${error.message}`);
   }
 }

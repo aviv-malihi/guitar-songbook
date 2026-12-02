@@ -1,4 +1,5 @@
 import { filterSongs, sortSongs } from "./core/search.js";
+import { createLogger, installGlobalErrorLogging } from "./core/logging.js";
 import { createRepo } from "./data/repo.js";
 import { openStorage } from "./data/storage.js";
 import { closeDrawer, initShell, trapDrawerFocus, updateShell } from "./ui/shell.js";
@@ -17,6 +18,8 @@ const ui = {
   favoritesOnly: false, mineOnly: false, layoutFilter: "", navIds: null,
   modeBySong: {}, practice: {}, aiAdd: {}, pasteMode: false, editorDirty: false
 };
+const logger = createLogger();
+installGlobalErrorLogging(logger);
 let ctx;
 let router;
 let pulse;
@@ -131,7 +134,10 @@ function bindEvents() {
     if (action) {
       if (action.tagName === "A") event.preventDefault();
       try { await dispatch(action, event); }
-      catch (error) { toast(error.message || "The action could not be completed."); }
+      catch (error) {
+        logger.error("UI action failed", error, { action: action.dataset.action || "unknown" });
+        toast(error.message || "The action could not be completed.");
+      }
       return;
     }
     const link = event.target.closest("a[href^='#/']");
@@ -147,7 +153,10 @@ function bindEvents() {
   });
   document.addEventListener("change", (event) => {
     Promise.resolve(ctx.activeView?.change?.(event.target, ctx, event))
-      .catch((error) => toast(error.message || "The change could not be saved."));
+      .catch((error) => {
+        logger.error("UI change failed", error);
+        toast(error.message || "The change could not be saved.");
+      });
   });
   document.addEventListener("keydown", (event) => {
     trapDrawerFocus(event);
@@ -200,8 +209,12 @@ async function main() {
     try { return globalThis.localStorage?.getItem(key) ?? null; } catch { return null; }
   };
   const initialized = await repo.init(catalog.songs, { v1GetItem });
+  logger.info("Songbook started", { storage: storage.kind });
+  if (initialized.warnings.length) {
+    logger.warn("Songbook initialized with warnings", { warnings: initialized.warnings });
+  }
   ctx = {
-    repo, catalog, storageKind: storage.kind, ui,
+    repo, catalog, storageKind: storage.kind, ui, logger,
     refresh, applyTheme, toast, confirm, prompt, consent,
     refreshShell: () => updateShell(ctx),
     prepareRoute,
@@ -231,11 +244,16 @@ async function main() {
   registerServiceWorker({
     ui,
     onUpdate() { banners.update = true; showBanners(); },
-    onWarning(message) { banners.warnings.push(message); showBanners(); }
+    onWarning(message) {
+      logger.warn("Service worker registration warning", { message });
+      banners.warnings.push(message);
+      showBanners();
+    }
   });
 }
 
 main().catch((error) => {
+  logger.error("Songbook startup failed", error);
   const root = document.querySelector("#view");
   if (root) setHtml(root, html`<section class="empty-state"><h1>Songbook could not start</h1><p>${error.message}</p><a class="button" href="./">Reload</a></section>`);
 });

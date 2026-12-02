@@ -74,7 +74,7 @@ export function tokenize(line) {
   return parts.map((v) => {
     if (/^\s+$/.test(v)) return { t: "space", v };
     if (v === "->") return { t: "arrow", v };
-    if (v === "-" || v === "/") return { t: "sep", v };
+    if (v === "-" || v === "/" || v === "|") return { t: "sep", v };
     if (/^x\d+$/i.test(v)) return { t: "repeat", v };
     if ((v.startsWith("(") && v.endsWith(")")) || (v.startsWith("[") && v.endsWith("]"))) return { t: "group", v };
     if (CHORD_RE.test(v)) return { t: "chord", v };

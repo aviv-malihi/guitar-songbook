@@ -27,20 +27,20 @@ Role: Designer · Input: `01-requirements.md` v1.2 · Status: **v1.1 — approve
 │  ├─ icons/  icon.svg, icon-192.png, icon-512.png, maskable-512.png, apple-touch-icon.png
 │  └─ fonts/  *.woff2
 ├─ css/  tokens.css · base.css · layout.css · components.css · sheet.css · editor.css · print.css
-├─ data/ songs.json       built-in catalogue (47 songs, schema §4)
+├─ data/ songs.json       canonical built-in catalogue, including chords and lyrics (§4)
 ├─ js/
 │  ├─ app.js              bootstrap: load data → migrate → init store → router → SW registration
 │  ├─ config.js           APP_VERSION, constants, provider defaults
 │  ├─ core/               PURE (no DOM, no storage) — unit-tested
 │  │  ├─ theory.js        notes, keys, tokenizer, transpose, capo
-│  │  ├─ columns.js       columnsFor(song, semitones, mode) — v1 parity
+│  │  ├─ columns.js       columnsFor(song, semitones, mode)
 │  │  ├─ strum.js         parseStrum
 │  │  ├─ song.js          normalizeSong, validateSong, splitTitle, newId, slug
 │  │  ├─ chart-text.js    paste-chart parse/format
 │  │  ├─ search.js        normalizeText, matchSong, sortSongs, groupByCategory
 │  │  ├─ ai-parse.js      buildUserPrompt, MASTER_PROMPT, parseAiReply → validateSong
 │  │  ├─ backup.js        buildExport, parseImport (validate, dedupe, plan merge/replace)
-│  │  └─ migrate-v1.js    fromV1LocalStorage(getItem) → { songs, trashIds, transpose, prefs }
+│  │  └─ migrate-v1.js    import existing v1 browser data; not a catalogue source
 │  ├─ data/
 │  │  ├─ storage.js       driver chain: idbDriver | lsDriver | memDriver
 │  │  └─ repo.js          Repository: merges builtin + overrides, trash, favorites, setlists, prefs; emits "change"
@@ -54,11 +54,8 @@ Role: Designer · Input: `01-requirements.md` v1.2 · Status: **v1.1 — approve
 │     ├─ stage-mode.js    wake lock, auto-scroll, font size
 │     ├─ print.js         printSong / printSetlist / printBook
 │     └─ views/ home.js · library.js · song.js · editor.js · ai-add.js · setlists.js · setlist.js · settings.js · trash.js · not-found.js
-├─ tests/  *.test.js + fixtures/v1-golden.json
-├─ tools/
-│  ├─ extract-v1.mjs      one-off: reads legacy/index.html → data/songs.json (+ prints counts)
-│  └─ golden-v1.mjs       one-off: runs v1 engine (vm) over all songs × st −11..11 × modes → tests/fixtures/v1-golden.json
-└─ legacy/index.html      untouched copy of v1 (reference for parity, not linked from the app)
+├─ tests/  *.test.js
+└─ tools/  e2e/run.mjs · update_video.sh · make-icons.py
 ```
 
 ## 3. Architecture
@@ -80,13 +77,13 @@ Role: Designer · Input: `01-requirements.md` v1.2 · Status: **v1.1 — approve
 /** @typedef {{section:string, original:string, easy?:string, standard?:string, pentatonic:string}} Row
  *  @typedef {{id:string, category:"hebrew"|"english", artist:string, name:string, key:string, tuning:string,
  *    bpm:number, time:string, strum:string, layout:"easy"|"open"|"alt", easyKey?:string, altHeader?:string,
- *    stdHeader?:string, capo?:number, notes?:string, rows:Row[], source:"builtin"|"user"|"ai",
+ *    stdHeader?:string, capo?:number, notes?:string, lyrics?:string, rows:Row[], source:"builtin"|"user"|"ai",
  *    aiProvider?:string, verified?:boolean, createdAt:number, updatedAt:number}} Song */
 ```
-`title` is derived as `artist ? artist + " - " + name : name` and is not stored. v1 titles are split on the first `" - "`.
+`title` is derived as `artist ? artist + " - " + name` and is not stored. The v1 local-storage migration splits old titles on the first `" - "`.
 
 ### 4.2 Built-in catalogue — `data/songs.json`
-`{ "format":"songbook-catalog", "version":1, "songs":[Song…] }` with `source:"builtin"`, `createdAt:0`. It is generated once by `tools/extract-v1.mjs`; afterwards it is the source of truth.
+`{ "format":"songbook-catalog", "version":1, "songs":[Song…] }` with `source:"builtin"`, `createdAt:0`. This is the editable source of truth for built-in songs; chords, lyrics, and links live together in each song object.
 
 ### 4.3 Persistent stores (IndexedDB database `songbook-v2`, version 1)
 | Store | Key | Value |
@@ -202,7 +199,7 @@ v1 tokens are kept (`--brand-forest #15382e`, `--accent-gold #be9248`, `--bg-can
 - Update: the app listens for `registration.waiting`, shows the banner "New version available [Reload]", then posts `SKIP_WAITING` and reloads on `controllerchange`.
 
 ## 10. Testing strategy (feeds SQA)
-- Golden parity: for each of the 47 songs × st ∈ [−11..11] × mode ∈ {original, easy, both}, compare `columnsFor` heads and cells against v1 output (`tests/fixtures/v1-golden.json`), plus key labels.
+- Catalogue chart invariants: for each built-in song × st ∈ [−11..11] × mode ∈ {original, easy, both}, verify columns and cells remain structurally consistent (`tests/catalog-chart.test.js`).
 - Unit tests: tokenizer, capo, validateSong (each rule), chart-text round trip, search (niqqud, AND, case), backup round trip and bad files, migrate-v1 with fixture localStorage, ai-parse (fenced JSON, prose around JSON, bad shapes).
 - Browser checks (SQA): flows from requirements §6.2, responsive at 320/600/900/1440, keyboard-only, dark mode, offline reload, sub-path serving (`http://localhost:8080/sb/`).
 
@@ -211,5 +208,5 @@ v1 tokens are kept (`--brand-forest #15382e`, `--accent-gold #be9248`, `--bg-can
 - `sw.js` VERSION equals `config.js` APP_VERSION; the precache list equals the files on disk, enforced by a test (A-3).
 - The editor never fully re-renders on input (A-4). Pulse uses class toggles only (A-5).
 - Storage driver chain with a 3 s IDB timeout and probe writes (A-6). Wake Lock re-acquire (A-7).
-- Import hardening (A-8). Golden fixture comes from legacy source via `node:vm` (A-9). Modulepreload (A-10).
+- Import hardening (A-8). The original v1 parity tooling was retired when the catalogue became the sole source of truth. Modulepreload (A-10).
 - `innerHTML`, `insertAdjacentHTML` and `outerHTML` appear only in `ui/html.js`, enforced by a test (A-11). OFL fonts (A-12). Light-only print (A-13). Bounded setlist index (A-14). `html``` semantics (A-15).

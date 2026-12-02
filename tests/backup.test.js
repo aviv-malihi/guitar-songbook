@@ -30,7 +30,8 @@ test("backup round-trip preserves YouTube links, lyrics, and lyrics-open prefere
     ...song("media", 7),
     videoUrl: "https://www.youtube.com/watch?v=video",
     backingUrl: "https://youtu.be/backing",
-    lyrics: "First line\nSecond line"
+    lyrics: "First line\nSecond line",
+    tabs: "Intro\n    e|--------2-------------|\n  B|------2---2-----------|"
   };
   const exported = buildExport({ songs: [mediaSong], prefs: { lyricsOpen: true }, exportedAt: 5 });
   const imported = parseImport(JSON.stringify(exported));
@@ -39,6 +40,7 @@ test("backup round-trip preserves YouTube links, lyrics, and lyrics-open prefere
   assert.equal(result.songs[0].videoUrl, mediaSong.videoUrl);
   assert.equal(result.songs[0].backingUrl, mediaSong.backingUrl);
   assert.equal(result.songs[0].lyrics, mediaSong.lyrics);
+  assert.equal(result.songs[0].tabs, mediaSong.tabs);
   assert.equal(result.prefs.lyricsOpen, true);
 });
 

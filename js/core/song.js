@@ -50,6 +50,9 @@ export function newId(title, existingIds = []) {
 
 export function normalizeSong(song = {}) {
   const { title, ...fields } = song;
+  delete fields.hasLyrics;
+  if (typeof fields.tabs === "string") fields.tabs = fields.tabs.replace(/\r\n?/g, "\n");
+  else delete fields.tabs;
   const split = splitTitle(title);
   return {
     ...fields,
@@ -70,7 +73,7 @@ export function normalizeSong(song = {}) {
 export function sameContent(a = {}, b = {}) {
   const fields = [
     "id", "category", "artist", "name", "key", "tuning", "bpm", "time", "strum",
-    "layout", "easyKey", "altHeader", "stdHeader", "capo", "notes", "videoUrl", "backingUrl", "lyrics", "hasLyrics"
+    "layout", "easyKey", "altHeader", "stdHeader", "capo", "notes", "videoUrl", "backingUrl", "lyrics", "tabs"
   ];
   if (fields.some((field) => a[field] !== b[field])) return false;
   const rowFields = ["section", "original", "easy", "standard", "pentatonic"];
@@ -122,6 +125,8 @@ export function validateSong(input, { existingIds = [] } = {}) {
     .split("\n").map((line) => line.replace(/\s+$/u, "")).join("\n")
     .replace(/\n{3,}/g, "\n\n").trim();
   if (lyrics.length > 10000) fail("lyrics", "Lyrics must be 10,000 characters or fewer.");
+  const tabs = String(raw.tabs ?? "").replace(/\r\n?/g, "\n");
+  if (tabs.length > 20000) fail("tabs", "Guitar tabs must be 20,000 characters or fewer.");
   const source = ["builtin", "user", "ai"].includes(raw.source) ? raw.source : "user";
   const rows = Array.isArray(raw.rows) ? raw.rows : [];
   if (!Array.isArray(raw.rows) || rows.length < 1 || rows.length > 24) fail("rows", "The chart must have 1–24 rows.");
@@ -168,7 +173,7 @@ export function validateSong(input, { existingIds = [] } = {}) {
     ...(videoUrl ? { videoUrl } : {}),
     ...(backingUrl ? { backingUrl } : {}),
     ...(lyrics ? { lyrics } : {}),
-    ...(raw.hasLyrics ? { hasLyrics: true } : {})
+    ...(tabs.trim() ? { tabs } : {})
   };
   return { song, errors, warnings: warnings.slice(0, 6) };
 }

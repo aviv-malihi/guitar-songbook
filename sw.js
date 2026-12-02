@@ -1,4 +1,4 @@
-const VERSION = "2.2.6";
+const VERSION = "2.2.31";
 const CACHE = `songbook-${VERSION}`;
 const PRECACHE = [
   "./",
@@ -11,11 +11,6 @@ const PRECACHE = [
   "./css/sheet.css",
   "./css/editor.css",
   "./css/print.css",
-  "./data/lyrics/eagles-hotel-california.txt",
-  "./data/lyrics/metallica-nothing-else-matters.txt",
-  "./data/lyrics/the-beatles-let-it-be.txt",
-  "./data/lyrics/yaakov-shwekey-ledavid.txt",
-  "./data/lyrics/shuli-rand-hamelech-basade.txt",
   "./data/songs.json",
   "./js/config.js",
   "./js/app.js",
@@ -25,6 +20,7 @@ const PRECACHE = [
   "./js/core/columns.js",
   "./js/core/master-prompt.js",
   "./js/core/migrate-v1.js",
+  "./js/core/logging.js",
   "./js/core/search.js",
   "./js/core/song.js",
   "./js/core/strum.js",
