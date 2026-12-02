@@ -239,7 +239,10 @@
   line-height: 1.8;
 }
 .chord-cell { color: var(--ink-primary); font-size: 14px; font-weight: 650; }
-.pentatonic-cell { color: var(--ink-secondary); font-size: 12px; }
+.chord-phrase { display: block; }
+.chord-phrase + .chord-phrase { margin-block-start: 2px; }
+.chord-phrase-separator { color: var(--ink-muted); font-weight: 500; }
+.pentatonic-cell { width: 32%; color: var(--ink-secondary); font-size: 12px; }
 .row-cards { display: none; }
 .row-card {
   margin: 10px 0;
