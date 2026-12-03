@@ -96,7 +96,7 @@ export function render(ctx, route) {
           <div class="section-heading"><h2>Chord rows</h2><button class="button" type="button" data-action="toggle-paste">Paste chart</button></div>
           <div class="row-editor">
             ${draft.rows.map((row, index) => html`<div class="row-editor-item">
-              ${rowField(row, index, "section", "Section", 40)}
+              ${rowField(row, index, "section", "Section", 80)}
               ${rowField(row, index, "original", "Original")}
               ${draft.layout === "easy" ? rowField(row, index, "easy", "Easy") : ""}
               ${draft.layout === "alt" ? rowField(row, index, "standard", "Standard") : ""}

@@ -42,6 +42,16 @@ test("song chord progressions split at slash and pipe separators", () => {
   assert.match(markup, /<span class="chord-phrase">Bm -<wbr> E<\/span>/);
 });
 
+test("song section labels retain ordinals and lyric cues", () => {
+  const markup = renderTable({
+    key: "G#m",
+    layout: "open",
+    rows: [{ section: "Verse 3 (Ve'az nilbash begadim levanim...)", original: "G#m - C#m", pentatonic: "—" }]
+  }, 0, "original");
+
+  assert.match(markup, /Verse 3 \(Ve&#39;az nilbash begadim levanim\.\.\.\)/);
+});
+
 test("phrase rendering continues to escape chord content", () => {
   const markup = renderTable({
     key: "A",
