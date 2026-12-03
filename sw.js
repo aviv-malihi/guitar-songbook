@@ -1,4 +1,4 @@
-const VERSION = "2.2.57";
+const VERSION = "2.2.58";
 const CACHE = `songbook-${VERSION}`;
 const PRECACHE = [
   "./",

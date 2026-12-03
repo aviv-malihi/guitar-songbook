@@ -21,9 +21,9 @@ test("printed chord progressions break at slash and pipe separators", () => {
       rows: [{ section: "Chorus", original: "A - F#m / D - Dm | Bm - E", pentatonic: "A Maj" }]
     }, "original");
 
-    assert.match(host.innerHTML, /<span class="chord-phrase">A -<wbr> F#m <span class="chord-phrase-separator">\/ <\/span><\/span>/);
-    assert.match(host.innerHTML, /<span class="chord-phrase">D -<wbr> Dm <span class="chord-phrase-separator">\| <\/span><\/span>/);
-    assert.match(host.innerHTML, /<span class="chord-phrase">Bm -<wbr> E<\/span>/);
+    assert.match(host.innerHTML, /<span class="chord-phrase">A -<wbr> F#m<\/span>/);
+    assert.match(host.innerHTML, /<span class="chord-phrase"><span class="chord-phrase-separator">\/<\/span>D -<wbr> Dm<\/span>/);
+    assert.match(host.innerHTML, /<span class="chord-phrase"><span class="chord-phrase-separator">\|<\/span>Bm -<wbr> E<\/span>/);
   } finally {
     afterPrint?.();
     for (const [name, value] of previous) {

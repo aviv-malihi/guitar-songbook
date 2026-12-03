@@ -25,7 +25,16 @@
 .editor-preview .song-sheet { padding: 10px; border: 0; box-shadow: none; }
 .editor-preview .song-sheet-preview .song-sheet-header { grid-template-columns: minmax(0, 1fr); }
 .editor-preview .song-sheet-preview .song-sheet-title { font-size: clamp(24px, 3.2vw, 36px); }
-.editor-preview .chord-table td { padding: 8px 6px; }
+.editor-preview .chart-section { padding: 12px; }
+.editor-preview .chart-section-header { gap: 8px; margin-bottom: 8px; }
+.editor-preview .chart-section-index { flex-basis: 28px; min-height: 28px; font-size: 10px; }
+.editor-preview .chart-section-header h3 { margin-top: 2px; font-size: 15px; }
+.editor-preview .chart-section-lines { grid-template-columns: minmax(76px, 92px) minmax(0, 1fr); gap: 5px 8px; }
+.editor-preview .chart-line-label { padding: 4px 6px; font-size: 9px; }
+.editor-preview .chart-line-value { font-size: 12px; line-height: 1.7; }
+.editor-preview .chord-trigger { min-height: 28px; padding-inline: 5px; border-radius: 6px; }
+.editor-preview .chord-phrase + .chord-phrase { margin-block-start: 5px; padding-block-start: 5px; }
+.editor-preview .chord-phrase-separator { min-width: 18px; min-height: 18px; border-radius: 6px; }
 .chart-paste { min-height: 220px !important; font-family: var(--font-mono); }
 .guitar-tabs-input { min-height: 260px !important; font-family: var(--font-mono); white-space: pre; }
 .ai-banner { padding: 12px; background: var(--accent-blue-soft); border-radius: var(--radius-sm); }
