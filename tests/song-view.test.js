@@ -69,6 +69,17 @@ test("song charts make chord names interactive while previews remain static", ()
   assert.doesNotMatch(preview, /data-action="chord-diagram"/);
 });
 
+test("chord diagram triggers carry the song tuning", () => {
+  const markup = renderTable({
+    key: "C",
+    layout: "open",
+    tuning: "Eb Standard (1/2 Step Down)",
+    rows: [{ section: "Verse", original: "C - G", pentatonic: "C Maj" }]
+  }, 0, "original", { interactive: true });
+
+  assert.match(markup, /data-chord="C" data-tuning="Eb Standard \(1\/2 Step Down\)"/);
+});
+
 test("songs with lyrics place the chart and lyrics in a shared responsive layout", () => {
   const withLyrics = renderSong(viewSong({ lyrics: "Verse line" }));
   assert.match(withLyrics, /<div class="song-content-layout"><div class="song-chart-column">/);

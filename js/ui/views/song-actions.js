@@ -4,7 +4,7 @@ import { newId } from "../../core/song.js";
 import { openChordDiagram } from "../chord-diagram.js";
 
 export const songViewActions = {
-  "chord-diagram": (target) => openChordDiagram(target.dataset.chord, target),
+  "chord-diagram": (target) => openChordDiagram(target.dataset.chord, target, target.dataset.tuning),
   transpose: async (target, ctx) => {
     const id = target.dataset.id;
     await ctx.repo.setTranspose(id, ctx.repo.getTranspose(id) + Number(target.dataset.step));

@@ -34,7 +34,7 @@ export function renderTable(song, st, mode, { interactive = false } = {}) {
           const cells = columns.cells(row);
           return html`<tr>
             <th class="section-cell" scope="row">${displaySectionLabel(row.section)}</th>
-            ${cells.map((cell, index) => html`<td class="${index === cells.length - 1 ? "pentatonic-cell" : "chord-cell"}">${chordMarkup(cell, { interactive: interactive && index !== cells.length - 1 })}</td>`)}
+            ${cells.map((cell, index) => html`<td class="${index === cells.length - 1 ? "pentatonic-cell" : "chord-cell"}">${chordMarkup(cell, { interactive: interactive && index !== cells.length - 1, tuning: song.tuning })}</td>`)}
           </tr>`;
         })}</tbody>
       </table>
@@ -46,7 +46,7 @@ export function renderTable(song, st, mode, { interactive = false } = {}) {
           <h3>${displaySectionLabel(row.section)}</h3>
           <dl>${cells.map((cell, index) => html`
             <dt>${columns.heads[index + 1]}</dt>
-            <dd>${chordMarkup(cell, { interactive: interactive && index !== cells.length - 1 })}</dd>`)}
+            <dd>${chordMarkup(cell, { interactive: interactive && index !== cells.length - 1, tuning: song.tuning })}</dd>`)}
           </dl>
         </section>`;
       })}

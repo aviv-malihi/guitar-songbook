@@ -1,6 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { tokenize } from "../js/core/theory.js";
 import { chordTriads, chordVoicings } from "../js/ui/chord-diagram.js";
+
+const catalog = JSON.parse(await readFile(new URL("../data/songs.json", import.meta.url), "utf8"));
 
 test("major and minor chords expose labelled CAGED positions", () => {
   const major = chordVoicings("C");
@@ -40,6 +44,37 @@ test("common extended chords produce playable generated positions", () => {
 
 test("unsupported chord suffixes do not receive misleading diagrams", () => {
   assert.deepEqual(chordVoicings("Cxyz"), []);
+});
+
+test("alternate tunings produce diagrams for the chord's sounding pitch", () => {
+  const halfStepDown = "Eb Standard (1/2 Step Down)";
+  const explicitEb = "Eb Standard (Eb Ab Db Gb Bb Eb) — or Standard (E A D G B E)";
+  const expectedCShape = [null, 4, 3, 1, 2, 1];
+
+  assert.deepEqual(chordVoicings("C", halfStepDown)[0].frets, expectedCShape);
+  assert.deepEqual(chordVoicings("C", explicitEb)[0].frets, expectedCShape);
+  assert.ok(chordTriads("C", halfStepDown).length > 0);
+  assert.equal(chordVoicings("C", "Mystery tuning").length, 0);
+});
+
+test("every built-in chord has full and triad diagrams in its song tuning", () => {
+  const chords = new Map();
+  for (const song of catalog.songs) {
+    for (const row of song.rows || []) {
+      for (const field of ["original", "easy", "standard"]) {
+        for (const { v: chord } of tokenize(row[field]).filter((token) => token.t === "chord")) {
+          chords.set(`${song.tuning || "Standard"}\0${chord}`, { chord, tuning: song.tuning || "Standard" });
+        }
+      }
+    }
+  }
+
+  for (const { chord, tuning } of chords.values()) {
+    assert.ok(chordVoicings(chord, tuning).length, `${chord} should have a full voicing in ${tuning}`);
+    if (!/^[A-G][#b]?5(?:\/[A-G][#b]?)?$/.test(chord)) {
+      assert.ok(chordTriads(chord, tuning).length, `${chord} should have triads in ${tuning}`);
+    }
+  }
 });
 
 test("triad mode provides three-note inversions on adjacent string groups", () => {

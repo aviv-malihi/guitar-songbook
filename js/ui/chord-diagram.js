@@ -6,7 +6,7 @@ const PITCH = {
   F: 5, "E#": 5, "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8, A: 9, "A#": 10,
   Bb: 10, B: 11, Cb: 11
 };
-const OPEN_STRINGS = [4, 9, 2, 7, 11, 4];
+const STANDARD_STRINGS = [4, 9, 2, 7, 11, 4];
 const STRING_NAMES = ["E", "A", "D", "G", "B", "e"];
 const CHORD_TYPES = {
   "": { name: "Major", intervals: [0, 4, 7], caged: "major" },
@@ -55,6 +55,35 @@ const CAGED_SHAPES = {
 
 const mod12 = (value) => ((value % 12) + 12) % 12;
 
+function tuningNotes(value) {
+  const tuning = String(value || "Standard").trim();
+  const parseNotes = (notes) => {
+    const parsed = notes.trim().split(/[\s,]+/).map((note) => note.match(/^([A-G][#b]?)(?:-?\d+)?$/i)?.[1]);
+    if (parsed.length !== 6 || parsed.some((note) => !note)) return null;
+    return parsed.map((note) => PITCH[note[0].toUpperCase() + note.slice(1)]);
+  };
+  for (const match of tuning.matchAll(/\(([^()]*)\)/g)) {
+    const notes = parseNotes(match[1]);
+    if (notes?.every((note) => note !== undefined)) return notes;
+  }
+  const directNotes = parseNotes(tuning);
+  if (directNotes?.every((note) => note !== undefined)) return directNotes;
+  if (/drop\s*d\b/i.test(tuning)) return [2, 9, 2, 7, 11, 4];
+  if (/\bdadgad\b/i.test(tuning)) return [2, 9, 2, 7, 9, 2];
+  if (/\bopen\s*d\b/i.test(tuning)) return [2, 9, 2, 6, 9, 2];
+  if (/\bopen\s*g\b/i.test(tuning)) return [2, 7, 2, 7, 11, 2];
+
+  const standardRoot = tuning.match(/^([A-G][#b]?)\s+standard\b/i)?.[1];
+  const semitonesDown = /\b(?:half[- ]step|1\/2\s*step)\s*down\b/i.test(tuning);
+  if (standardRoot && PITCH[standardRoot] !== undefined) {
+    const offset = ((PITCH[standardRoot] - STANDARD_STRINGS[0] + 6) % 12) - 6;
+    return STANDARD_STRINGS.map((note) => mod12(note + offset));
+  }
+  if (semitonesDown) return STANDARD_STRINGS.map((note) => mod12(note - 1));
+  if (/^standard(?:\s+tuning)?$/i.test(tuning) || /\bstandard\b/i.test(tuning)) return [...STANDARD_STRINGS];
+  return null;
+}
+
 function parseChord(chord) {
   if (!isChordToken(chord)) return null;
   const match = String(chord).match(/^([A-G][#b]?)([^/]*)(?:\/([A-G][#b]?))?$/);
@@ -79,10 +108,10 @@ function lowestFret(frets) {
   return played.length ? Math.min(...played) : 1;
 }
 
-function makeCagedVoicings(parsed) {
+function makeCagedVoicings(parsed, openStrings) {
   if (parsed.bassPitch !== parsed.rootPitch || !parsed.type.caged) return [];
   return CAGED_SHAPES[parsed.type.caged].flatMap((shape) => {
-    const rootFret = mod12(parsed.rootPitch - OPEN_STRINGS[shape.rootString]);
+    const rootFret = mod12(parsed.rootPitch - openStrings[shape.rootString]);
     for (const targetFret of [rootFret, rootFret + 12]) {
       const shift = targetFret - shape.rootFret;
       if (shift < 0) continue;
@@ -100,17 +129,17 @@ function makeCagedVoicings(parsed) {
     .filter((shape, index, shapes) => shapes.findIndex((other) => other.frets.join(",") === shape.frets.join(",")) === index);
 }
 
-function makeGeneratedVoicings(parsed) {
+function makeGeneratedVoicings(parsed, openStrings) {
   const minimumStrings = parsed.type.intervals.length === 2 ? 2 : 3;
   const candidates = new Map();
   for (let window = 0; window <= 11; window++) {
     const frets = Array(6).fill(null);
-    const choices = OPEN_STRINGS.map((_, string) => {
+    const choices = openStrings.map((_, string) => {
       const lowest = window === 0 ? 0 : window;
       const highest = Math.min(15, window + 4);
       const allowed = [];
       for (let fret = lowest; fret <= highest; fret++) {
-        if (parsed.pitches.has(mod12(OPEN_STRINGS[string] + fret))) allowed.push(fret);
+        if (parsed.pitches.has(mod12(openStrings[string] + fret))) allowed.push(fret);
       }
       return [null, ...allowed];
     });
@@ -118,12 +147,12 @@ function makeGeneratedVoicings(parsed) {
       if (string === 6) {
         const selected = frets.filter((fret) => fret !== null);
         if (selected.length < minimumStrings) return;
-        const sounding = frets.flatMap((fret, index) => fret === null ? [] : [mod12(OPEN_STRINGS[index] + fret)]);
+        const sounding = frets.flatMap((fret, index) => fret === null ? [] : [mod12(openStrings[index] + fret)]);
         const soundingPitches = new Set(sounding);
         if ([...parsed.chordPitches].some((pitch) => !soundingPitches.has(pitch))) return;
         if (!sounding.includes(parsed.rootPitch)) return;
         const bassString = frets.findIndex((fret) => fret !== null);
-        if (bassString < 0 || mod12(OPEN_STRINGS[bassString] + frets[bassString]) !== parsed.bassPitch) return;
+        if (bassString < 0 || mod12(openStrings[bassString] + frets[bassString]) !== parsed.bassPitch) return;
         const muted = frets.filter((fret) => fret === null).length;
         const opens = frets.filter((fret) => fret === 0).length;
         const duplicates = sounding.length - new Set(sounding).size;
@@ -159,7 +188,7 @@ function makeGeneratedVoicings(parsed) {
   return selected;
 }
 
-function makeTriads(parsed) {
+function makeTriads(parsed, openStrings) {
   if (parsed.type.intervals.length < 3) return [];
   const triadPitches = new Set(parsed.type.intervals.slice(0, 3).map((interval) => mod12(parsed.rootPitch + interval)));
   const candidates = new Map();
@@ -172,13 +201,13 @@ function makeTriads(parsed) {
         const highest = Math.min(15, window + 4);
         const allowed = [];
         for (let fret = lowest; fret <= highest; fret++) {
-          if (triadPitches.has(mod12(OPEN_STRINGS[string] + fret))) allowed.push(fret);
+          if (triadPitches.has(mod12(openStrings[string] + fret))) allowed.push(fret);
         }
         return allowed;
       });
       const visit = (offset) => {
         if (offset === 3) {
-          const sounding = frets.flatMap((fret, index) => fret === null ? [] : [mod12(OPEN_STRINGS[index] + fret)]);
+          const sounding = frets.flatMap((fret, index) => fret === null ? [] : [mod12(openStrings[index] + fret)]);
           if (new Set(sounding).size !== 3 || sounding.some((pitch) => !triadPitches.has(pitch))) return;
           if ([...triadPitches].some((pitch) => !sounding.includes(pitch))) return;
           const bassPitch = sounding[0];
@@ -218,16 +247,24 @@ function makeTriads(parsed) {
     b.stringStart - a.stringStart || a.inversion - b.inversion || a.position - b.position);
 }
 
-export function chordVoicings(chord) {
+export function chordVoicings(chord, tuning = "Standard") {
+  const openStrings = tuningNotes(tuning);
+  if (!openStrings) return [];
   const parsed = parseChord(chord);
   if (!parsed) return [];
-  const caged = makeCagedVoicings(parsed);
-  return caged.length ? caged : makeGeneratedVoicings(parsed);
+  const caged = makeCagedVoicings(parsed, openStrings);
+  return caged.length ? caged : makeGeneratedVoicings(parsed, openStrings);
 }
 
-export function chordTriads(chord) {
+export function chordTriads(chord, tuning = "Standard") {
+  const openStrings = tuningNotes(tuning);
+  if (!openStrings) return [];
   const parsed = parseChord(chord);
-  return parsed ? makeTriads(parsed) : [];
+  return parsed ? makeTriads(parsed, openStrings) : [];
+}
+
+export function supportsChordTuning(tuning = "Standard") {
+  return Boolean(tuningNotes(tuning));
 }
 
 function diagramMarkup(chord, voicing, index, total) {
@@ -266,27 +303,29 @@ function diagramMarkup(chord, voicing, index, total) {
     </div>`;
 }
 
-function diagramContent(chord, fullVoicings, triads, mode, index) {
+function diagramContent(chord, tuning, fullVoicings, triads, mode, index) {
   const voicings = mode === "triads" ? triads : fullVoicings;
   const parsed = parseChord(chord);
-  const triadNote = !triads.length && parsed?.type.intervals.length === 2
+  const infoNote = !supportsChordTuning(tuning)
+    ? "This tuning isn't recognized. Use a standard tuning name or list all six open-string notes."
+    : !triads.length && parsed?.type.intervals.length === 2
     ? "Power chords use only the root and fifth, so they have no triad inversions."
-    : "";
+    : !voicings.length ? "No fingering diagram is available for this chord yet." : "";
   return html`
     <div class="chord-diagram-tabs" role="group" aria-label="Chord voicing type">
       <button class="button ${mode === "full" ? "button-primary" : ""}" type="button" data-diagram-mode="full" aria-pressed="${mode === "full"}" ${fullVoicings.length ? "" : "disabled"}>Full chord</button>
       <button class="button ${mode === "triads" ? "button-primary" : ""}" type="button" data-diagram-mode="triads" aria-pressed="${mode === "triads"}" ${triads.length ? "" : "disabled"}>Triads</button>
     </div>
-    ${triadNote ? html`<p class="chord-diagram-unavailable">${triadNote}</p>` : ""}
+    ${infoNote ? html`<p class="chord-diagram-unavailable">${infoNote}</p>` : ""}
     <div data-diagram-current>${voicings.length
       ? diagramMarkup(chord, voicings[index], index, voicings.length)
-      : html`<h2 id="chord-diagram-title">${chord}</h2><p>No diagram is available for this chord yet.</p>`}
+      : html`<h2 id="chord-diagram-title">${chord}</h2>`}
     </div>`;
 }
 
-export function openChordDiagram(chord, returnFocus = document.activeElement) {
-  const fullVoicings = chordVoicings(chord);
-  const triads = chordTriads(chord);
+export function openChordDiagram(chord, returnFocus = document.activeElement, tuning = "Standard") {
+  const fullVoicings = chordVoicings(chord, tuning);
+  const triads = chordTriads(chord, tuning);
   let mode = fullVoicings.length ? "full" : "triads";
   let index = 0;
   const host = document.querySelector("#dialogs");
@@ -294,10 +333,10 @@ export function openChordDiagram(chord, returnFocus = document.activeElement) {
     <dialog class="dialog chord-diagram-dialog" aria-labelledby="chord-diagram-title">
       <div class="dialog-body">
         <div class="chord-diagram-topline">
-          <p class="muted">Guitar chord fingering</p>
+          <p class="muted">${tuning || "Standard"} tuning</p>
           <button class="icon-button" type="button" data-diagram-close aria-label="Close chord diagram">×</button>
         </div>
-        <div data-diagram-content>${diagramContent(chord, fullVoicings, triads, mode, index)}</div>
+        <div data-diagram-content>${diagramContent(chord, tuning, fullVoicings, triads, mode, index)}</div>
       </div>
     </dialog>`);
   const dialog = host.querySelector("dialog");
@@ -305,7 +344,7 @@ export function openChordDiagram(chord, returnFocus = document.activeElement) {
   const currentVoicings = () => mode === "triads" ? triads : fullVoicings;
   const renderContent = () => setHtml(
     dialog.querySelector("[data-diagram-content]"),
-    diagramContent(chord, fullVoicings, triads, mode, index)
+    diagramContent(chord, tuning, fullVoicings, triads, mode, index)
   );
   const updateVoicing = (step) => {
     index = Math.max(0, Math.min(currentVoicings().length - 1, index + step));
