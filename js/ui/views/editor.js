@@ -37,7 +37,10 @@ export function validateDraft(draft) {
 }
 
 function rowField(row, index, name, label, max = 200) {
-  return html`<label class="form-field">${label}<input data-row-index="${index}" data-row-field="${name}" value="${row[name] || ""}" maxlength="${max}"></label>`;
+  const multiline = ["original", "easy", "standard"].includes(name);
+  return html`<label class="form-field">${label}${multiline
+    ? html`<textarea rows="3" data-row-index="${index}" data-row-field="${name}" maxlength="${max}">${row[name] || ""}</textarea>`
+    : html`<input data-row-index="${index}" data-row-field="${name}" value="${row[name] || ""}" maxlength="${max}">`}</label>`;
 }
 
 export function render(ctx, route) {
@@ -90,10 +93,11 @@ export function render(ctx, route) {
           <label class="form-field">Paste chart, one section per line
             <textarea class="chart-paste" data-chart-text>${chartText}</textarea>
           </label>
-          <p class="muted">Use | between chart columns; write \| for a literal pipe inside a chord or pentatonic field.</p>
+          <p class="muted">Use | between chart columns. In chord columns, write \\n for a line break; escape a literal | as \\|.</p>
           <div class="button-row"><button class="button" type="button" data-action="apply-chart">Apply chart</button><button class="button" type="button" data-action="toggle-paste">Back to row editor</button></div>`
           : html`
           <div class="section-heading"><h2>Chord rows</h2><button class="button" type="button" data-action="toggle-paste">Paste chart</button></div>
+          <p class="muted">Press Enter in a chord field to start a new progression line.</p>
           <div class="row-editor">
             ${draft.rows.map((row, index) => html`<div class="row-editor-item">
               ${rowField(row, index, "section", "Section", 80)}

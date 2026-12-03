@@ -29,8 +29,8 @@
     },
     {
      "section": "Verse (Part B)",
-     "original": "Eb - Ab - Db - C7 / C7 - Eb - Ab",
-     "easy": "G - C - F - E7 / E7 - G - C",
+     "original": "Eb - Ab - Db - C7\nC7 - Eb - Ab",
+     "easy": "G - C - F - E7\nE7 - G - C",
      "pentatonic": "Ab Maj (Fm) | Pos 2 (Easy: C Maj)"
     },
     {
@@ -77,17 +77,17 @@
    "rows": [
     {
      "section": "Verse",
-     "original": "G - F - Am - C / G - Dm - F - C / C - F - Am - F - Am / G - Dm - F",
+     "original": "G - F - Am - C\nG - Dm - F - C\nC - F - Am - F - Am\nG - Dm - F",
      "pentatonic": "C Maj (Am) | Pos 1, 2"
     },
     {
      "section": "Chorus",
-     "original": "Am - C - G - F / C - F - G - Dm",
+     "original": "Am - C - G - F\nC - F - G - Dm",
      "pentatonic": "C Maj (Am) | Pos 4, 5"
     },
     {
      "section": "Outro",
-     "original": "G - Dm - F / G - Dm - F - C / C - F - Am - F - Am / G - Dm - F",
+     "original": "G - Dm - F\nG - Dm - F - C\nC - F - Am - F - Am\nG - Dm - F",
      "pentatonic": "C Maj (Am) | Pos 3, 4"
     }
    ],
@@ -111,14 +111,14 @@
    "rows": [
     {
      "section": "Verse",
-     "original": "F#m - E - D - F#m / E - Esus4 - Bm - A / Bm - A - D - F#m / F#m - E - D",
-     "easy": "Am - G - F - Am / G - Gsus4 - Dm - C / Dm - C - F - Am / Am - G - F",
+     "original": "F#m - E - D - F#m\nE - Esus4 - Bm - A\nBm - A - D - F#m\nF#m - E - D",
+     "easy": "Am - G - F - Am\nG - Gsus4 - Dm - C\nDm - C - F - Am\nAm - G - F",
      "pentatonic": "F#m | Pos 4, 5 (Easy: Am)"
     },
     {
      "section": "Chorus",
-     "original": "A - D / F#m - Bm / A - D / C# - C#sus4 - Bm",
-     "easy": "C - F / Am - Dm / C - F / E - Esus4 - Dm",
+     "original": "A - D\nF#m - Bm\nA - D\nC# - C#sus4 - Bm",
+     "easy": "C - F\nAm - Dm\nC - F\nE - Esus4 - Dm",
      "pentatonic": "A Maj (F#m) | Pos 2 (Easy: C Maj)"
     },
     {
@@ -129,8 +129,8 @@
     },
     {
      "section": "Bridge",
-     "original": "F#m - A - G#m - C#m / F# - C#m / E - A / F#m - C#m - D",
-     "easy": "Am - C - Bm - Em / A - Em / G - C / Am - Em - F",
+     "original": "F#m - A - G#m - C#m\nF# - C#m\nE - A\nF#m - C#m - D",
+     "easy": "Am - C - Bm - Em\nA - Em\nG - C\nAm - Em - F",
      "pentatonic": "F#m | Pos 1 (Easy: Am)"
     },
     {
@@ -141,8 +141,8 @@
     },
     {
      "section": "Outro",
-     "original": "F#m - A - E - Bm - D - A - Bm - C#sus4 / D - A - C#m - G#m - Bm - C#m - F#m",
-     "easy": "Am - C - G - Dm - F - C - Dm - Esus4 / F - C - Em - Bm - Dm - Em - Am",
+     "original": "F#m - A - E - Bm - D - A - Bm - C#sus4\nD - A - C#m - G#m - Bm - C#m - F#m",
+     "easy": "Am - C - G - Dm - F - C - Dm - Esus4\nF - C - Em - Bm - Dm - Em - Am",
      "pentatonic": "F#m | Pos 1 (Easy: Am)"
     }
    ],
@@ -185,7 +185,7 @@
     },
     {
      "section": "Chorus",
-     "original": "C - Am - G - Em - Dm / C - Am - Em - Dm - G",
+     "original": "C - Am - G - Em - Dm\nC - Am - Em - Dm - G",
      "pentatonic": "C Maj (Am) | Pos 2 -> Am Pos 1"
     },
     {
@@ -195,7 +195,7 @@
     },
     {
      "section": "Outro",
-     "original": "Am - C - G - Dm - Em x2 / Am - C - G - Dm",
+     "original": "Am - C - G - Dm - Em x2\nAm - C - G - Dm",
      "pentatonic": "Am | Pos 1"
     }
    ],
@@ -219,20 +219,20 @@
    "rows": [
     {
      "section": "Intro",
-     "original": "Bm - Bm/A - E/G# - A - G - G/F# - Em - F#m - Bm / G - D - F#m - G - Em - Bm - D - Em - C - Bm - A - G - A - Bm",
-     "easy": "Am - Am/G - D/F# - G - F - F/E - Dm - Em - Am / F - C - Em - F - Dm - Am - C - Dm - Bb - Am - G - F - G - Am",
+     "original": "Bm - Bm/A - E/G# - A - G - G/F# - Em - F#m - Bm\nG - D - F#m - G - Em - Bm - D - Em - C - Bm - A - G - A - Bm",
+     "easy": "Am - Am/G - D/F# - G - F - F/E - Dm - Em - Am\nF - C - Em - F - Dm - Am - C - Dm - Bb - Am - G - F - G - Am",
      "pentatonic": "Bm | Pos 1 (Easy: Am)"
     },
     {
      "section": "Verse",
-     "original": "Bm - A - D - Bm / F# - F#sus4 - E - D / C - A - D - Bm / Bm - F#m - G x2",
-     "easy": "Am - G - C - Am / E - Esus4 - D - C / Bb - G - C - Am / Am - Em - F x2",
+     "original": "Bm - A - D - Bm\nF# - F#sus4 - E - D\nC - A - D - Bm\nBm - F#m - G x2",
+     "easy": "Am - G - C - Am\nE - Esus4 - D - C\nBb - G - C - Am\nAm - Em - F x2",
      "pentatonic": "Bm | Pos 4, 5 (Easy: Am)"
     },
     {
      "section": "Chorus",
-     "original": "Bm/A - Bm / A - E/G# / F#m - G / F# - F#sus4 - Em / Bm/A - Bm / A - E/G# / Bm - F#m - Em - F#m - G",
-     "easy": "Am/G - Am / G - D/F# / Em - F / E - Esus4 - Dm / Am/G - Am / G - D/F# / Am - Em - Dm - Em - F",
+     "original": "Bm/A - Bm\nA - E/G#\nF#m - G\nF# - F#sus4 - Em\nBm/A - Bm\nA - E/G#\nBm - F#m - Em - F#m - G",
+     "easy": "Am/G - Am\nG - D/F#\nEm - F\nE - Esus4 - Dm\nAm/G - Am\nG - D/F#\nAm - Em - Dm - Em - F",
      "pentatonic": "Bm | Pos 2 (Easy: Am)"
     },
     {
@@ -243,8 +243,8 @@
     },
     {
      "section": "Bridge",
-     "original": "D - G - F#m x2 / Bm - G - Bm / F# - F#sus4 - Em",
-     "easy": "C - F - Em x2 / Am - F - Am / E - Esus4 - Dm",
+     "original": "D - G - F#m x2\nBm - G - Bm\nF# - F#sus4 - Em",
+     "easy": "C - F - Em x2\nAm - F - Am\nE - Esus4 - Dm",
      "pentatonic": "Bm | Pos 1 (Easy: Am)"
     },
     {
@@ -286,14 +286,14 @@
     },
     {
      "section": "Verse",
-     "original": "F - Bb - F / F - Bb x3",
-     "easy": "C - F - C / C - F x3",
+     "original": "F - Bb - F\nF - Bb x3",
+     "easy": "C - F - C\nC - F x3",
      "pentatonic": "F Maj (Dm) | Pos 4, 5 (Easy: C Maj)"
     },
     {
      "section": "Chorus",
-     "original": "Bb - Am - Dm / F - Am - Dm / F - C - Gm",
-     "easy": "F - Em - Am / C - Em - Am / C - G - Dm",
+     "original": "Bb - Am - Dm\nF - Am - Dm\nF - C - Gm",
+     "easy": "F - Em - Am\nC - Em - Am\nC - G - Dm",
      "pentatonic": "F Maj (Dm) | Pos 2 (Easy: C Maj)"
     },
     {
@@ -304,32 +304,32 @@
     },
     {
      "section": "Verse 2 (Key Shift)",
-     "original": "G - C/G - G / G - C/G x3",
-     "easy": "D - G/D - D / D - G/D x3",
+     "original": "G - C/G - G\nG - C/G x3",
+     "easy": "D - G/D - D\nD - G/D x3",
      "pentatonic": "F Maj (Dm) | Pos 1 (Easy: C Maj)"
     },
     {
      "section": "Chorus 2",
-     "original": "C - Bm - Em / G - Bm - Em / G - D - Am x2",
-     "easy": "G - F#m - Bm / D - F#m - Bm / D - A - Em x2",
+     "original": "C - Bm - Em\nG - Bm - Em\nG - D - Am x2",
+     "easy": "G - F#m - Bm\nD - F#m - Bm\nD - A - Em x2",
      "pentatonic": "F Maj (Dm) | Pos 1 (Easy: C Maj)"
     },
     {
      "section": "Bridge",
-     "original": "Ebmaj7 - Gm x3 / C - Gm / Gm - Dm - Gm - Dm - Gm / Bb - F - C / F - Cm / Bb",
-     "easy": "Bbmaj7 - Dm x3 / G - Dm / Dm - Am - Dm - Am - Dm / F - C - G / C - Gm / F",
+     "original": "Ebmaj7 - Gm x3\nC - Gm\nGm - Dm - Gm - Dm - Gm\nBb - F - C\nF - Cm\nBb",
+     "easy": "Bbmaj7 - Dm x3\nG - Dm\nDm - Am - Dm - Am - Dm\nF - C - G\nC - Gm\nF",
      "pentatonic": "F Maj (Dm) | Pos 1 (Easy: C Maj)"
     },
     {
      "section": "Interlude 2",
-     "original": "Eb/Bb - Bb - Eb/Bb / F x4",
-     "easy": "Bb/F - F - Bb/F / C x4",
+     "original": "Eb/Bb - Bb - Eb/Bb\nF x4",
+     "easy": "Bb/F - F - Bb/F\nC x4",
      "pentatonic": "F Maj (Dm) | Pos 1 (Easy: C Maj)"
     },
     {
      "section": "Outro",
-     "original": "C - Bm - Em / G - Bm - Em / G - D - Am x4 / F x4",
-     "easy": "G - F#m - Bm / D - F#m - Bm / D - A - Em x4 / C x4",
+     "original": "C - Bm - Em\nG - Bm - Em\nG - D - Am x4\nF x4",
+     "easy": "G - F#m - Bm\nD - F#m - Bm\nD - A - Em x4\nC x4",
      "pentatonic": "F Maj (Dm) | Pos 1 (Easy: C Maj)"
     }
    ],
@@ -352,22 +352,22 @@
    "rows": [
     {
      "section": "Intro",
-     "original": "F - G - Am - Am/G - F - G - C / Em - Dm / F - G - Am - F - G - Am",
+     "original": "F - G - Am - Am/G - F - G - C\nEm - Dm\nF - G - Am - F - G - Am",
      "pentatonic": "Am | Pos 1"
     },
     {
      "section": "Verse (Part A)",
-     "original": "Em - Am x2 / Dm - C - Am - G - F - Em - Dm",
+     "original": "Em - Am x2\nDm - C - Am - G - F - Em - Dm",
      "pentatonic": "Am | Pos 4, 5"
     },
     {
      "section": "Verse (Part B)",
-     "original": "Em - Am x2 / G - C - Am - G - F - Em - Dm",
+     "original": "Em - Am x2\nG - C - Am - G - F - Em - Dm",
      "pentatonic": "Am | Pos 2"
     },
     {
      "section": "Verse (Part C)",
-     "original": "G - F - Dm - G - Am / Am - G - F - Dm - F - Em - Am",
+     "original": "G - F - Dm - G - Am\nAm - G - F - Dm - F - Em - Am",
      "pentatonic": "Am | Pos 1"
     }
    ],
@@ -390,8 +390,8 @@
    "rows": [
     {
      "section": "Intro",
-     "original": "E - A - D - F#m / F#m - D - A - E",
-     "easy": "G - C - F - Am / Am - F - C - G",
+     "original": "E - A - D - F#m\nF#m - D - A - E",
+     "easy": "G - C - F - Am\nAm - F - C - G",
      "pentatonic": "F#m | Pos 1 (Easy: Am)"
     },
     {
@@ -402,14 +402,14 @@
     },
     {
      "section": "Pre-Chorus",
-     "original": "F#m - C#m - E - D / D - E - D",
-     "easy": "Am - Em - G - F / F - G - F",
+     "original": "F#m - C#m - E - D\nD - E - D",
+     "easy": "Am - Em - G - F\nF - G - F",
      "pentatonic": "F#m | Pos 2 (Easy: Am)"
     },
     {
      "section": "Chorus",
-     "original": "D - F#m - E - A x2 / E - A - D - F#m x2",
-     "easy": "F - Am - G - C x2 / G - C - F - Am x2",
+     "original": "D - F#m - E - A x2\nE - A - D - F#m x2",
+     "easy": "F - Am - G - C x2\nG - C - F - Am x2",
      "pentatonic": "F#m | Pos 1 (Easy: Am)"
     },
     {
@@ -420,8 +420,8 @@
     },
     {
      "section": "Bridge",
-     "original": "D - E - F#m - E - D - E - F#m / F#m - E - E - F#m x4",
-     "easy": "F - G - Am - G - F - G - Am / Am - G - G - Am x4",
+     "original": "D - E - F#m - E - D - E - F#m\nF#m - E - E - F#m x4",
+     "easy": "F - G - Am - G - F - G - Am\nAm - G - G - Am x4",
      "pentatonic": "F#m | Pos 1 (Easy: Am)"
     },
     {
@@ -449,17 +449,17 @@
    "rows": [
     {
      "section": "Intro",
-     "original": "F# - F#sus4 x2 / F# - G#m7b5 - G - F# x2",
+     "original": "F# - F#sus4 x2\nF# - G#m7b5 - G - F# x2",
      "pentatonic": "F# Maj (D#m) | Pos 2"
     },
     {
      "section": "Verse",
-     "original": "F# - C#/F - F# - B - C# - F# / F# - C# - C#sus4 - G#m - D#m/C# - D#m - C#/F x2",
+     "original": "F# - C#/F - F# - B - C# - F#\nF# - C# - C#sus4 - G#m - D#m/C# - D#m - C#/F x2",
      "pentatonic": "F# Maj (D#m) | Pos 4, 5"
     },
     {
      "section": "Chorus",
-     "original": "C# - B/D# - C#/F - F# - B - B/D# - C#/F - F# x2 / F# - C# - B/D# - C#/F - F# - B/D - B/D# - C#/F - F#",
+     "original": "C# - B/D# - C#/F - F# - B - B/D# - C#/F - F# x2\nF# - C# - B/D# - C#/F - F# - B/D - B/D# - C#/F - F#",
      "pentatonic": "F# Maj (D#m) | Pos 1, 2"
     },
     {
@@ -469,12 +469,12 @@
     },
     {
      "section": "Verse 2",
-     "original": "F# - C# - F# - B - C# - F# / C#/F - F# - C# - C#sus4 - G#m - C# - D#m - C#/F / G - B/D - D#m",
+     "original": "F# - C# - F# - B - C# - F#\nC#/F - F# - C# - C#sus4 - G#m - C# - D#m - C#/F\nG - B/D - D#m",
      "pentatonic": "F# Maj (D#m) | Pos 2"
     },
     {
      "section": "Chorus (Key Shift)",
-     "original": "D - Am - Em/D - Em - D/F# / D - C - Em - D/F# - G - C - C/E - D/F# - G / G - D - Em - D/F# - G - C - C/E - D/F# - G",
+     "original": "D - Am - Em/D - Em - D/F#\nD - C - Em - D/F# - G - C - C/E - D/F# - G\nG - D - Em - D/F# - G - C - C/E - D/F# - G",
      "pentatonic": "F# Maj (D#m) | Pos 2"
     },
     {
@@ -507,20 +507,20 @@
    "rows": [
     {
      "section": "Intro",
-     "original": "F - Fadd9 x2 / F - Bb - F - Bb - Gm - C - F x2",
-     "easy": "C - Cadd9 x2 / C - F - C - F - Dm - G - C x2",
+     "original": "F - Fadd9 x2\nF - Bb - F - Bb - Gm - C - F x2",
+     "easy": "C - Cadd9 x2\nC - F - C - F - Dm - G - C x2",
      "pentatonic": "F Maj (Dm) | Pos 1 (Easy: C Maj)"
     },
     {
      "section": "Verse",
-     "original": "Bb - Am - Dm - C - F / F - C - Csus4 - Gm - F x2",
-     "easy": "F - Em - Am - G - C / C - G - Gsus4 - Dm - C x2",
+     "original": "Bb - Am - Dm - C - F\nF - C - Csus4 - Gm - F x2",
+     "easy": "F - Em - Am - G - C\nC - G - Gsus4 - Dm - C x2",
      "pentatonic": "F Maj (Dm) | Pos 4, 5 (Easy: C Maj)"
     },
     {
      "section": "Chorus",
-     "original": "Bb - Am - Dm / Dm - Am - Gm / Gm - Am - Dm / Dm - C - Csus4 - Bb",
-     "easy": "F - Em - Am / Am - Em - Dm / Dm - Em - Am / Am - G - Gsus4 - F",
+     "original": "Bb - Am - Dm\nDm - Am - Gm\nGm - Am - Dm\nDm - C - Csus4 - Bb",
+     "easy": "F - Em - Am\nAm - Em - Dm\nDm - Em - Am\nAm - G - Gsus4 - F",
      "pentatonic": "F Maj (Dm) | Pos 2 (Easy: C Maj)"
     },
     {
@@ -537,8 +537,8 @@
     },
     {
      "section": "Final Chorus (Key Shift)",
-     "original": "B - Bbm - Ebm / Ebm - Bbm - Abm / Abm - Bbm - Ebm / Ebm - Db - B",
-     "easy": "Gb - Fm - Bbm / Bbm - Fm - Ebm / Ebm - Fm - Bbm / Bbm - Ab - Gb",
+     "original": "B - Bbm - Ebm\nEbm - Bbm - Abm\nAbm - Bbm - Ebm\nEbm - Db - B",
+     "easy": "Gb - Fm - Bbm\nBbm - Fm - Ebm\nEbm - Fm - Bbm\nBbm - Ab - Gb",
      "pentatonic": "F Maj (Dm) | Pos 1 (Easy: C Maj)"
     },
     {
@@ -573,14 +573,14 @@
     },
     {
      "section": "Verse",
-     "original": "Dm - Gm - C - F / Bb - Gm - A7 - Dm",
-     "easy": "Am - Dm - G - C / F - Dm - E7 - Am",
+     "original": "Dm - Gm - C - F\nBb - Gm - A7 - Dm",
+     "easy": "Am - Dm - G - C\nF - Dm - E7 - Am",
      "pentatonic": "Dm | Pos 4, 5 (Easy: Am)"
     },
     {
      "section": "Chorus",
-     "original": "Dm - Bb - F - C / Dm - Gm - A7 - Dm x2",
-     "easy": "Am - F - C - G / Am - Dm - E7 - Am x2",
+     "original": "Dm - Bb - F - C\nDm - Gm - A7 - Dm x2",
+     "easy": "Am - F - C - G\nAm - Dm - E7 - Am x2",
      "pentatonic": "Dm | Pos 1, 2 (Easy: Am)"
     },
     {
@@ -608,17 +608,17 @@
    "rows": [
     {
      "section": "Verse (Part A)",
-     "original": "C - F - Am / Am - G - C - F - Am - G",
+     "original": "C - F - Am\nAm - G - C - F - Am - G",
      "pentatonic": "Am | Pos 1"
     },
     {
      "section": "Verse (Part B)",
-     "original": "Am - G - F - Am / Am - G - F / Am - G - F - Am / F - G - Am / G - F - E",
+     "original": "Am - G - F - Am\nAm - G - F\nAm - G - F - Am\nF - G - Am\nG - F - E",
      "pentatonic": "Am | Pos 4, 5"
     },
     {
      "section": "Chorus",
-     "original": "Am x2 / Am - E - Dm - F / Am / Dm - F - E - F",
+     "original": "Am x2\nAm - E - Dm - F\nAm\nDm - F - E - F",
      "pentatonic": "C Maj (Am) | Pos 2 -> Am Pos 1"
     },
     {
@@ -628,7 +628,7 @@
     },
     {
      "section": "Bridge",
-     "original": "F - Am / Am - E - G - F / Am x3 / Am - E - Dm - F / Am / Em - Dm - F - Am",
+     "original": "F - Am\nAm - E - G - F\nAm x3\nAm - E - Dm - F\nAm\nEm - Dm - F - Am",
      "pentatonic": "Am | Pos 1"
     },
     {
@@ -655,17 +655,17 @@
    "rows": [
     {
      "section": "Intro",
-     "original": "F#m - E - Bm x2 | Bm - E - F#m x2",
+     "original": "F#m - E - Bm x2\nBm - E - F#m x2",
      "pentatonic": "F#m | Pos 1 (Easy: Am)"
     },
     {
      "section": "Verse",
-     "original": "F#m - E - Bm - F#m | A - Bm - Esus4 - E | F#m - E - Bm - F#m | D - Bm - Esus4 - E",
+     "original": "F#m - E - Bm - F#m\nA - Bm - Esus4 - E\nF#m - E - Bm - F#m\nD - Bm - Esus4 - E",
      "pentatonic": "F#m | Pos 4, 5 (Easy: Am)"
     },
     {
      "section": "Chorus",
-     "original": "D - E - F#m - E x2 | E - Bm - F#m x2",
+     "original": "D - E - F#m - E x2\nE - Bm - F#m x2",
      "pentatonic": "F#m | Pos 2 (Easy: Am)"
     }
    ],
@@ -697,22 +697,22 @@
     },
     {
      "section": "Verse",
-     "original": "Em - G - Am / Am - G - F - Am / F - G - Am / Am - G/G# - G",
+     "original": "Em - G - Am\nAm - G - F - Am\nF - G - Am\nAm - G/G# - G",
      "pentatonic": "Am | Pos 4, 5"
     },
     {
      "section": "Chorus",
-     "original": "Dm - G - C / C - G/B - Am / Dm - G - C / Em - Dm",
+     "original": "Dm - G - C\nC - G/B - Am\nDm - G - C\nEm - Dm",
      "pentatonic": "Am | Pos 2"
     },
     {
      "section": "Chorus (Ending)",
-     "original": "Dm - G - C / C - G/B - Am / F - G - C / Am - G - F",
+     "original": "Dm - G - C\nC - G/B - Am\nF - G - C\nAm - G - F",
      "pentatonic": "Am | Pos 2"
     },
     {
      "section": "Bridge (Key Shift)",
-     "original": "F - G - Em - Am - F - Bbm / Ebm - Ab - Bbm / Bbm - Ab - Gb - Bbm / Gb - Ab - Bbm",
+     "original": "F - G - Em - Am - F - Bbm\nEbm - Ab - Bbm\nBbm - Ab - Gb - Bbm\nGb - Ab - Bbm",
      "pentatonic": "Am | Pos 2"
     },
     {
@@ -722,7 +722,7 @@
     },
     {
      "section": "Verse (Key Shift)",
-     "original": "Ebm - Ab - Db / Ab - Bbm / Ebm - Ab - Db / Ab - Gb - Fm - Ebm",
+     "original": "Ebm - Ab - Db\nAb - Bbm\nEbm - Ab - Db\nAb - Gb - Fm - Ebm",
      "pentatonic": "Am | Pos 2"
     },
     {
@@ -756,14 +756,14 @@
     },
     {
      "section": "Verse",
-     "original": "Cm - Gm - Ab - Eb / Fm - Cm - G7 - Cm",
-     "easy": "Am - Em - F - C / Dm - Am - E7 - Am",
+     "original": "Cm - Gm - Ab - Eb\nFm - Cm - G7 - Cm",
+     "easy": "Am - Em - F - C\nDm - Am - E7 - Am",
      "pentatonic": "Cm | Pos 4, 5 (Easy: Am)"
     },
     {
      "section": "Chorus",
-     "original": "Ab - Bb - Eb - Cm / Fm - G7 - Cm x2",
-     "easy": "F - G - C - Am / Dm - E7 - Am x2",
+     "original": "Ab - Bb - Eb - Cm\nFm - G7 - Cm x2",
+     "easy": "F - G - C - Am\nDm - E7 - Am x2",
      "pentatonic": "Eb Maj (Cm) | Pos 2 (Easy: C Maj)"
     },
     {
@@ -801,12 +801,12 @@
     },
     {
      "section": "Chorus",
-     "original": "Em - Am - G - D / Em - Am - G - D - Am",
+     "original": "Em - Am - G - D\nEm - Am - G - D - Am",
      "pentatonic": "Em | Pos 1, 2"
     },
     {
      "section": "Bridge",
-     "original": "Am - Em - G - D / Am - Em - D - G",
+     "original": "Am - Em - G - D\nAm - Em - D - G",
      "pentatonic": "Em | Pos 1"
     },
     {
@@ -843,20 +843,20 @@
     },
     {
      "section": "Verse",
-     "original": "Bb - Eb - Bb - Cm / Gm - Bb - Cm / Bb - Eb - Bb - Cm x2",
-     "easy": "G - C - G - Am / Em - G - Am / G - C - G - Am x2",
+     "original": "Bb - Eb - Bb - Cm\nGm - Bb - Cm\nBb - Eb - Bb - Cm x2",
+     "easy": "G - C - G - Am\nEm - G - Am\nG - C - G - Am x2",
      "pentatonic": "Cm | Pos 4, 5 (Easy: Am)"
     },
     {
      "section": "Pre-Chorus",
-     "original": "Gm - Bb - Cm - Fm / Bb - Eb - Bb - Cm - Fm / Gm - Bb - Cm - Fm / Cm - Bb - Ab - Bb - Ab",
-     "easy": "Em - G - Am - Dm / G - C - G - Am - Dm / Em - G - Am - Dm / Am - G - F - G - F",
+     "original": "Gm - Bb - Cm - Fm\nBb - Eb - Bb - Cm - Fm\nGm - Bb - Cm - Fm\nCm - Bb - Ab - Bb - Ab",
+     "easy": "Em - G - Am - Dm\nG - C - G - Am - Dm\nEm - G - Am - Dm\nAm - G - F - G - F",
      "pentatonic": "Cm | Pos 2 (Easy: Am)"
     },
     {
      "section": "Chorus",
-     "original": "Eb - Cm - Gm - Eb - Ab - Bb x2 / Cm - Bb - Cm",
-     "easy": "C - Am - Em - C - F - G x2 / Am - G - Am",
+     "original": "Eb - Cm - Gm - Eb - Ab - Bb x2\nCm - Bb - Cm",
+     "easy": "C - Am - Em - C - F - G x2\nAm - G - Am",
      "pentatonic": "Cm | Pos 1 (Easy: Am)"
     },
     {
@@ -867,8 +867,8 @@
     },
     {
      "section": "Bridge",
-     "original": "Em - F - C/E / Dm - Em - F - G / Cm - Gm - Ab - Eb/G / Fm - G - Ab - Bb",
-     "easy": "C#m - D - A/C# / Bm - C#m - D - E / Am - Em - F - C/E / Dm - E - F - G",
+     "original": "Em - F - C/E\nDm - Em - F - G\nCm - Gm - Ab - Eb/G\nFm - G - Ab - Bb",
+     "easy": "C#m - D - A/C#\nBm - C#m - D - E\nAm - Em - F - C/E\nDm - E - F - G",
      "pentatonic": "Cm | Pos 1 (Easy: Am)"
     },
     {
@@ -897,32 +897,32 @@
    "rows": [
     {
      "section": "Intro",
-     "original": "G#m - F# - Emaj7 - C#m7 | D# - Emaj7 - C#m7",
-     "easy": "Am - G - Fmaj7 - Dm7 | E - Fmaj7 - Dm7",
+     "original": "G#m - F# - Emaj7 - C#m7\nD# - Emaj7 - C#m7",
+     "easy": "Am - G - Fmaj7 - Dm7\nE - Fmaj7 - Dm7",
      "pentatonic": "—"
     },
     {
      "section": "Verse 1 (Avot u'banim...)",
-     "original": "G#m - C#m x2 | E - C#m - D# | G#m - C#m x2 | C#m7 - D#m7 - G#m",
-     "easy": "Am - Dm x2 | F - Dm - E | Am - Dm x2 | Dm7 - Em7 - Am",
+     "original": "G#m - C#m x2\nE - C#m - D#\nG#m - C#m x2\nC#m7 - D#m7 - G#m",
+     "easy": "Am - Dm x2\nF - Dm - E\nAm - Dm x2\nDm7 - Em7 - Am",
      "pentatonic": "—"
     },
     {
      "section": "Verse 2 (Ima u'bat...)",
-     "original": "G#m - C#m x3 | E - D#m",
-     "easy": "Am - Dm x3 | F - Em",
+     "original": "G#m - C#m x3\nE - D#m",
+     "easy": "Am - Dm x3\nF - Em",
      "pentatonic": "—"
     },
     {
      "section": "Verse 3 (Ve'az nilbash begadim levanim...)",
-     "original": "G#m - C#m x3 | E - D#m - G#m",
-     "easy": "Am - Dm x3 | F - Em - Am",
+     "original": "G#m - C#m x3\nE - D#m - G#m",
+     "easy": "Am - Dm x3\nF - Em - Am",
      "pentatonic": "—"
     },
     {
      "section": "Chorus 1 (Ve'saba hu limed oto...)",
-     "original": "C#m - F# - B x2 | C#m - F# - D#m - G#m | C#m7 - D#m7 - G#m | C#m - F# - B x2 | E - F# - D#m - G#m | C#m7 - D#m7 - G#m",
-     "easy": "Dm - G - C x2 | Dm - G - Em - Am | Dm7 - Em7 - Am | Dm - G - C x2 | F - G - Em - Am | Dm7 - Em7 - Am",
+     "original": "C#m - F# - B x2\nC#m - F# - D#m - G#m\nC#m7 - D#m7 - G#m\nC#m - F# - B x2\nE - F# - D#m - G#m\nC#m7 - D#m7 - G#m",
+     "easy": "Dm - G - C x2\nDm - G - Em - Am\nDm7 - Em7 - Am\nDm - G - C x2\nF - G - Em - Am\nDm7 - Em7 - Am",
      "pentatonic": "—"
     },
     {
@@ -933,44 +933,44 @@
     },
     {
      "section": "Bridge / Interlude 2 (Melech, oy Tate Zisser...)",
-     "original": "C#m - E - B/D# - G#m - C#m7 - D#m7 | E - D#m7 | C#m - G#m/B - A#m7b5 - D# - G#m",
-     "easy": "Dm - F - C/E - Am - Dm7 - Em7 | F - Em7 | Dm - Am/C - Bm7b5 - E - Am",
+     "original": "C#m - E - B/D# - G#m - C#m7 - D#m7\nE - D#m7\nC#m - G#m/B - A#m7b5 - D# - G#m",
+     "easy": "Dm - F - C/E - Am - Dm7 - Em7\nF - Em7\nDm - Am/C - Bm7b5 - E - Am",
      "pentatonic": "—"
     },
     {
      "section": "Verse 4 (Yom zeh mechubad...)",
-     "original": "G#m - C#m x2 | C#m - E - D#m",
-     "easy": "Am - Dm x2 | Dm - F - Em",
+     "original": "G#m - C#m x2\nC#m - E - D#m",
+     "easy": "Am - Dm x2\nDm - F - Em",
      "pentatonic": "—"
     },
     {
      "section": "Verse 5 (Reach shel bayit...)",
-     "original": "G#m - C#m x2 | G#m - C#m - E - D#m",
-     "easy": "Am - Dm x2 | Am - Dm - F - Em",
+     "original": "G#m - C#m x2\nG#m - C#m - E - D#m",
+     "easy": "Am - Dm x2\nAm - Dm - F - Em",
      "pentatonic": "—"
     },
     {
      "section": "Verse 6 (Ten lahem ba'flow...)",
-     "original": "G#m - C#m x3 | E - D#m",
-     "easy": "Am - Dm x3 | F - Em",
+     "original": "G#m - C#m x3\nE - D#m",
+     "easy": "Am - Dm x3\nF - Em",
      "pentatonic": "—"
     },
     {
      "section": "Verse 7 (Dror yikra...)",
-     "original": "G#m - C#m x2 | G#m - C#m - E - D#m | G#m - C#m x3 | E - D#m",
-     "easy": "Am - Dm x2 | Am - Dm - F - Em | Am - Dm x3 | F - Em",
+     "original": "G#m - C#m x2\nG#m - C#m - E - D#m\nG#m - C#m x3\nE - D#m",
+     "easy": "Am - Dm x2\nAm - Dm - F - Em\nAm - Dm x3\nF - Em",
      "pentatonic": "—"
     },
     {
      "section": "Verse 8 (Ve'az nilbash begadim levanim...)",
-     "original": "G#m - C#m x3 | E - D#m - G#m",
-     "easy": "Am - Dm x3 | F - Em - Am",
+     "original": "G#m - C#m x3\nE - D#m - G#m",
+     "easy": "Am - Dm x3\nF - Em - Am",
      "pentatonic": "—"
     },
     {
      "section": "Chorus 2 (Ve'saba limed oto...)",
-     "original": "C#m - F# - B x2 | E - F# - D#m - G#m | C#m7 - D#m7 - G#m | C#m - F# - B x2 | E - F# - D#m - G#m | C#m7 - D#m7 - G#m",
-     "easy": "Dm - G - C x2 | F - G - Em - Am | Dm7 - Em7 - Am | Dm - G - C x2 | F - G - Em - Am | Dm7 - Em7 - Am",
+     "original": "C#m - F# - B x2\nE - F# - D#m - G#m\nC#m7 - D#m7 - G#m\nC#m - F# - B x2\nE - F# - D#m - G#m\nC#m7 - D#m7 - G#m",
+     "easy": "Dm - G - C x2\nF - G - Em - Am\nDm7 - Em7 - Am\nDm - G - C x2\nF - G - Em - Am\nDm7 - Em7 - Am",
      "pentatonic": "—"
     },
     {
@@ -981,8 +981,8 @@
     },
     {
      "section": "Outro (Melech, oy Tate Zisser...)",
-     "original": "C#m - E - B/D# - G#m - C#m7 - D#m7 | E - D#m7 | C#m - G#m/B - A#m7b5 - D# - G#m",
-     "easy": "Dm - F - C/E - Am - Dm7 - Em7 | F - Em7 | Dm - Am/C - Bm7b5 - E - Am",
+     "original": "C#m - E - B/D# - G#m - C#m7 - D#m7\nE - D#m7\nC#m - G#m/B - A#m7b5 - D# - G#m",
+     "easy": "Dm - F - C/E - Am - Dm7 - Em7\nF - Em7\nDm - Am/C - Bm7b5 - E - Am",
      "pentatonic": "—"
     }
    ],
@@ -1010,7 +1010,7 @@
     },
     {
      "section": "Pre-Chorus",
-     "original": "D - C - Em - Am / Em - Am - D - F x2 / C - Eb",
+     "original": "D - C - Em - Am\nEm - Am - D - F x2\nC - Eb",
      "pentatonic": "Em | Pos 3, 4"
     },
     {
@@ -1025,7 +1025,7 @@
     },
     {
      "section": "Bridge",
-     "original": "C - Em - D - C - Bm - Am / Em - B7 / Cm - C",
+     "original": "C - Em - D - C - Bm - Am\nEm - B7\nCm - C",
      "pentatonic": "G Maj (Em) | Pos 2"
     },
     {
@@ -1057,7 +1057,7 @@
     },
     {
      "section": "Chorus",
-     "original": "D - G - C - G / D - Em - C - G - D / Em - C - D - G",
+     "original": "D - G - C - G\nD - Em - C - G - D\nEm - C - D - G",
      "pentatonic": "Em | Pos 1, 2"
     },
     {
@@ -1067,7 +1067,7 @@
     },
     {
      "section": "Final Chorus",
-     "original": "D - G - C - G / D - Em - C - G - D / Em - C - G / D - G - C - G / D - Em - C - G - D - Em / C - D - G",
+     "original": "D - G - C - G\nD - Em - C - G - D\nEm - C - G\nD - G - C - G\nD - Em - C - G - D - Em\nC - D - G",
      "pentatonic": "G Maj (Em) | Pos 4"
     }
    ],
@@ -1090,26 +1090,26 @@
    "rows": [
     {
      "section": "Verse",
-     "original": "B - E / A - B - C#m / E - B / A - B - C#m / A - G#m - F#m x2 / G#m - F#m - A - B",
-     "easy": "D - G / C - D - Em / G - D / C - D - Em / C - Bm - Am x2 / Bm - Am - C - D",
+     "original": "B - E\nA - B - C#m\nE - B\nA - B - C#m\nA - G#m - F#m x2\nG#m - F#m - A - B",
+     "easy": "D - G\nC - D - Em\nG - D\nC - D - Em\nC - Bm - Am x2\nBm - Am - C - D",
      "pentatonic": "E Maj (C#m) | Pos 4 (Easy: G Maj)"
     },
     {
      "section": "Chorus",
-     "original": "B - E / B - C#m - A / B - E / C#m - A - B / A - F#m",
-     "easy": "D - G / D - Em - C / D - G / Em - C - D / C - Am",
+     "original": "B - E\nB - C#m - A\nB - E\nC#m - A - B\nA - F#m",
+     "easy": "D - G\nD - Em - C\nD - G\nEm - C - D\nC - Am",
      "pentatonic": "E Maj (C#m) | Pos 1, 2 (Easy: G Maj)"
     },
     {
      "section": "Bridge",
-     "original": "G#m - F#m - A x2 / B - A",
-     "easy": "Bm - Am - C x2 / D - C",
+     "original": "G#m - F#m - A x2\nB - A",
+     "easy": "Bm - Am - C x2\nD - C",
      "pentatonic": "E Maj (C#m) | Pos 3 (Easy: G Maj)"
     },
     {
      "section": "Outro",
-     "original": "B - E / B - C#m - A / B - E / C#m - A - B / A - F#m -> E",
-     "easy": "D - G / D - Em - C / D - G / Em - C - D / C - Am -> G",
+     "original": "B - E\nB - C#m - A\nB - E\nC#m - A - B\nA - F#m -> E",
+     "easy": "D - G\nD - Em - C\nD - G\nEm - C - D\nC - Am -> G",
      "pentatonic": "E Maj (C#m) | Pos 1 (Easy: G Maj)"
     }
    ],
@@ -1136,12 +1136,12 @@
     },
     {
      "section": "Verse",
-     "original": "A - D/F# - G - D/F# - G / D/F# - G - D/F# - A / A - D/F# - G - D/F# - G / D/F# - G - D/F# - E",
+     "original": "A - D/F# - G - D/F# - G\nD/F# - G - D/F# - A\nA - D/F# - G - D/F# - G\nD/F# - G - D/F# - E",
      "pentatonic": "Am | Pos 1"
     },
     {
      "section": "Chorus",
-     "original": "A - D/A - G - D/F# x3 / A - D/A",
+     "original": "A - D/A - G - D/F# x3\nA - D/A",
      "pentatonic": "A Maj/Min Hybrid | Pos 1"
     },
     {
@@ -1151,12 +1151,12 @@
     },
     {
      "section": "Solo",
-     "original": "A - D/A - G - D/F# x3 / A - D/A - G",
+     "original": "A - D/A - G - D/F# x3\nA - D/A - G",
      "pentatonic": "Am | Pos 1, 2"
     },
     {
      "section": "Outro",
-     "original": "A - D/A - G - D/F# x3 / A - D/A -> A",
+     "original": "A - D/A - G - D/F# x3\nA - D/A -> A",
      "pentatonic": "Am | Pos 1"
     }
    ],
@@ -1178,7 +1178,7 @@
    "rows": [
     {
      "section": "Intro",
-     "original": "G - C - G - C - G - D / G - D - G - D",
+     "original": "G - C - G - C - G - D\nG - D - G - D",
      "pentatonic": "G Maj (Em) | Pos 2"
     },
     {
@@ -1220,7 +1220,7 @@
    "rows": [
     {
      "section": "Intro",
-     "original": "A - F#m - D - Dm / A - F#m - D - E",
+     "original": "A - F#m - D - Dm\nA - F#m - D - E",
      "pentatonic": "A Maj (F#m) | Pos 1"
     },
     {
@@ -1235,7 +1235,7 @@
     },
     {
      "section": "Chorus",
-     "original": "A - F#m - D - Dm / A - F#m - D - E / A - F#m - D - Dm / Bm - E - C#m - F#m - E - D - Dm",
+     "original": "A - F#m - D - Dm\nA - F#m - D - E\nA - F#m - D - Dm\nBm - E - C#m - F#m - E - D - Dm",
      "pentatonic": "A Maj (F#m) | Pos 1, 2 (F on Dm)"
     },
     {
@@ -1287,14 +1287,14 @@
     },
     {
      "section": "Chorus",
-     "original": "E - B - F#m - C#m - B / E - B - A - C#m - B",
-     "easy": "G - D - Am - Em - D / G - D - C - Em - D",
+     "original": "E - B - F#m - C#m - B\nE - B - A - C#m - B",
+     "easy": "G - D - Am - Em - D\nG - D - C - Em - D",
      "pentatonic": "E Maj (C#m) | Pos 1, 2 (Easy: G Maj)"
     },
     {
      "section": "Bridge",
-     "original": "D - G - A / D - G - A - Bm / A - G - D/F# - A",
-     "easy": "F - Bb - C / F - Bb - C - Dm / C - Bb - F/A - C",
+     "original": "D - G - A\nD - G - A - Bm\nA - G - D/F# - A",
+     "easy": "F - Bb - C\nF - Bb - C - Dm\nC - Bb - F/A - C",
      "pentatonic": "E Maj (C#m) | Pos 3 (Easy: G Maj)"
     },
     {
@@ -1329,14 +1329,14 @@
     },
     {
      "section": "Verse",
-     "original": "Bb - F - Bb - F / Am - Bb - F - Bb / Bb - C - F",
-     "easy": "C - G - C - G / Bm - C - G - C / C - D - G",
+     "original": "Bb - F - Bb - F\nAm - Bb - F - Bb\nBb - C - F",
+     "easy": "C - G - C - G\nBm - C - G - C\nC - D - G",
      "pentatonic": "F Maj (Dm) | Pos 4 (Easy: G Maj)"
     },
     {
      "section": "Chorus",
-     "original": "Dm - C - Bb - F x2 / Bb - F - Bb - F / Dm - C - Bb / Bb - F",
-     "easy": "Em - D - C - G x2 / C - G - C - G / Em - D - C / C - G",
+     "original": "Dm - C - Bb - F x2\nBb - F - Bb - F\nDm - C - Bb\nBb - F",
+     "easy": "Em - D - C - G x2\nC - G - C - G\nEm - D - C\nC - G",
      "pentatonic": "F Maj (Dm) | Pos 2 (Easy: G Maj)"
     },
     {
@@ -1389,8 +1389,8 @@
     },
     {
      "section": "Chorus",
-     "original": "G - Cm - Ab - Eb / Bb/D - Cm - Ab - Bb / Eb - Ab - Cm - Bb - Eb / Ab - Bb - Fm - G - Cm",
-     "easy": "E - Am - F - C / G/B - Am - F - G / C - F - Am - G - C / F - G - Dm - E - Am",
+     "original": "G - Cm - Ab - Eb\nBb/D - Cm - Ab - Bb\nEb - Ab - Cm - Bb - Eb\nAb - Bb - Fm - G - Cm",
+     "easy": "E - Am - F - C\nG/B - Am - F - G\nC - F - Am - G - C\nF - G - Dm - E - Am",
      "pentatonic": "Cm | Pos 1, 2 (Easy: Am)"
     },
     {
@@ -1429,12 +1429,12 @@
     },
     {
      "section": "Verse",
-     "original": "Em x4 / C - D - Em",
+     "original": "Em x4\nC - D - Em",
      "pentatonic": "Em | Pos 1"
     },
     {
      "section": "Pre-Chorus",
-     "original": "C - D - Em x2 / C - D - Em - C - D",
+     "original": "C - D - Em x2\nC - D - Em - C - D",
      "pentatonic": "Em | Pos 4"
     },
     {
@@ -1444,7 +1444,7 @@
     },
     {
      "section": "Bridge",
-     "original": "C - D - C - D / C - D - Em",
+     "original": "C - D - C - D\nC - D - Em",
      "pentatonic": "Em | Pos 1"
     },
     {
@@ -1478,26 +1478,26 @@
     },
     {
      "section": "Verse",
-     "original": "Db - Ab - Gb - Ab / Db - Ab - Gb - Db - Ab",
-     "easy": "C - G - F - G / C - G - F - C - G",
+     "original": "Db - Ab - Gb - Ab\nDb - Ab - Gb - Db - Ab",
+     "easy": "C - G - F - G\nC - G - F - C - G",
      "pentatonic": "Db Maj (Bbm) | Pos 2 (Easy: C Maj)"
     },
     {
      "section": "Chorus",
-     "original": "Ebm - Db - Ebm / Db - Ebm / Db - Ab - Db",
-     "easy": "Dm - C - Dm / C - Dm / C - G - C",
+     "original": "Ebm - Db - Ebm\nDb - Ebm\nDb - Ab - Db",
+     "easy": "Dm - C - Dm\nC - Dm\nC - G - C",
      "pentatonic": "Db Maj (Bbm) | Pos 1, 2 (Easy: C Maj)"
     },
     {
      "section": "Bridge",
-     "original": "B - E - B - Gb / Db - Ab - Eb - Ab",
-     "easy": "Bb - Eb - Bb - F / C - G - D - G",
+     "original": "B - E - B - Gb\nDb - Ab - Eb - Ab",
+     "easy": "Bb - Eb - Bb - F\nC - G - D - G",
      "pentatonic": "Db Maj (Bbm) | Pos 1 (Easy: C Maj)"
     },
     {
      "section": "Outro",
-     "original": "Gb - Gbm - Db / Ab - Gb - Ebm - Db -> Db",
-     "easy": "F - Fm - C / G - F - Dm - C -> C",
+     "original": "Gb - Gbm - Db\nAb - Gb - Ebm - Db -> Db",
+     "easy": "F - Fm - C\nG - F - Dm - C -> C",
      "pentatonic": "Db Maj (Bbm) | Pos 1 (Easy: C Maj)"
     }
    ],
@@ -1527,22 +1527,22 @@
     },
     {
      "section": "Verse",
-     "original": "C - Am - G / Dm - Am / Bb - Gsus4 - G x2",
+     "original": "C - Am - G\nDm - Am\nBb - Gsus4 - G x2",
      "pentatonic": "C Maj (Am) | Pos 2"
     },
     {
      "section": "Chorus",
-     "original": "F - G - Am / C - F / F - G - Am - G",
+     "original": "F - G - Am\nC - F\nF - G - Am - G",
      "pentatonic": "C Maj (Am) | Pos 1, 2"
     },
     {
      "section": "Bridge",
-     "original": "Dm - Em7 - F - G - Am - G / Dm - Em7 - F - G - C - G",
+     "original": "Dm - Em7 - F - G - Am - G\nDm - Em7 - F - G - C - G",
      "pentatonic": "Am | Pos 4"
     },
     {
      "section": "Outro",
-     "original": "F - G - Am - C - G - F / F - G - Am - G - F - G -> C",
+     "original": "F - G - Am - C - G - F\nF - G - Am - G - F - G -> C",
      "pentatonic": "C Maj (Am) | Pos 2"
     }
    ],
@@ -1577,12 +1577,12 @@
     },
     {
      "section": "Chorus",
-     "original": "Bm - A - D - G / Bm - A - D - A",
+     "original": "Bm - A - D - G\nBm - A - D - A",
      "pentatonic": "Bm | Pos 1"
     },
     {
      "section": "Bridge",
-     "original": "F - Bb - C - Bb x2 / F - Bb - C - A",
+     "original": "F - Bb - C - Bb x2\nF - Bb - C - A",
      "pentatonic": "F Maj (Dm) | Pos 1 (Key Shift to F)"
     },
     {
@@ -1613,26 +1613,26 @@
    "rows": [
     {
      "section": "Intro",
-     "original": "Bm - F# - A - E / G - D - Em - F# x2",
-     "easy": "Am - E7 - G - D / F - C - Dm - E7 x2",
+     "original": "Bm - F# - A - E\nG - D - Em - F# x2",
+     "easy": "Am - E7 - G - D\nF - C - Dm - E7 x2",
      "pentatonic": "Bm | Pos 1 (Easy: Am)"
     },
     {
      "section": "Verse",
-     "original": "Bm - F# - A - E / G - D - Em - F# x2",
-     "easy": "Am - E7 - G - D / F - C - Dm - E7 x2",
+     "original": "Bm - F# - A - E\nG - D - Em - F# x2",
+     "easy": "Am - E7 - G - D\nF - C - Dm - E7 x2",
      "pentatonic": "Bm | Pos 4 (Easy: Am)"
     },
     {
      "section": "Chorus",
-     "original": "G - D - F# - Bm / G - D - Em - F#",
-     "easy": "F - C - E7 - Am / F - C - Dm - E7",
+     "original": "G - D - F# - Bm\nG - D - Em - F#",
+     "easy": "F - C - E7 - Am\nF - C - Dm - E7",
      "pentatonic": "D Maj (Bm) | Pos 2 (Easy: C Maj)"
     },
     {
      "section": "Solo / Outro",
-     "original": "Bm - F# - A - E / G - D - Em - F# x4 -> Bm",
-     "easy": "Am - E7 - G - D / F - C - Dm - E7 x4 -> Am",
+     "original": "Bm - F# - A - E\nG - D - Em - F# x4 -> Bm",
+     "easy": "Am - E7 - G - D\nF - C - Dm - E7 x4 -> Am",
      "pentatonic": "Bm | Pos 1-5 (Easy: Am)"
     }
    ],
@@ -1671,14 +1671,14 @@
     },
     {
      "section": "Chorus",
-     "original": "F - G - Am / F - G - C - G/B - Am / F - G - Am / F - G - C",
-     "standard": "E - Gb - Abm / E - Gb - B - Gb/Bb - Abm / E - Gb - Abm / E - Gb - B",
+     "original": "F - G - Am\nF - G - C - G/B - Am\nF - G - Am\nF - G - C",
+     "standard": "E - Gb - Abm\nE - Gb - B - Gb/Bb - Abm\nE - Gb - Abm\nE - Gb - B",
      "pentatonic": "C Maj (Am) | Pos 2 (Std: B Maj)"
     },
     {
      "section": "Solo",
-     "original": "F - G - Am x3 / F - G - C",
-     "standard": "E - Gb - Abm x3 / E - Gb - B",
+     "original": "F - G - Am x3\nF - G - C",
+     "standard": "E - Gb - Abm x3\nE - Gb - B",
      "pentatonic": "Am | Pos 1, 2 (Std: Abm)"
     },
     {
@@ -1689,8 +1689,8 @@
     },
     {
      "section": "Outro",
-     "original": "F - G - Am - F - G - Am / F - G - E - F / F - G - C",
-     "standard": "E - Gb - Abm - E - Gb - Abm / E - Gb - Eb - E / E - Gb - B",
+     "original": "F - G - Am - F - G - Am\nF - G - E - F\nF - G - C",
+     "standard": "E - Gb - Abm - E - Gb - Abm\nE - Gb - Eb - E\nE - Gb - B",
      "pentatonic": "Am | Pos 1 (Std: Abm)"
     }
    ],
@@ -1723,8 +1723,8 @@
     },
     {
      "section": "Verse",
-     "original": "G - D - Am7 / G - D - C x2",
-     "standard": "Gb - Db - Abm7 / Gb - Db - B x2",
+     "original": "G - D - Am7\nG - D - C x2",
+     "standard": "Gb - Db - Abm7\nGb - Db - B x2",
      "pentatonic": "G Maj (Em) | Pos 5 (Std: Gb Maj)"
     },
     {
@@ -1781,8 +1781,8 @@
     },
     {
      "section": "Chorus",
-     "original": "G - D - A x3 / G - D - E",
-     "standard": "Gb - Db - Ab x3 / Gb - Db - Eb",
+     "original": "G - D - A x3\nG - D - E",
+     "standard": "Gb - Db - Ab x3\nGb - Db - Eb",
      "pentatonic": "A Maj/Min Hybrid | Pos 1 (Std: Ab)"
     },
     {
@@ -1824,14 +1824,14 @@
     },
     {
      "section": "Verse",
-     "original": "G5 - Bb5 x3 / G5 - C5 - G5",
-     "standard": "Gb5 - A5 x3 / Gb5 - B5 - Gb5",
+     "original": "G5 - Bb5 x3\nG5 - C5 - G5",
+     "standard": "Gb5 - A5 x3\nGb5 - B5 - Gb5",
      "pentatonic": "Gm | Pos 1 (Std: F#m)"
     },
     {
      "section": "Bridge",
-     "original": "D5 - C5 x4 / Bb5",
-     "standard": "Db5 - B5 x4 / A5",
+     "original": "D5 - C5 x4\nBb5",
+     "standard": "Db5 - B5 x4\nA5",
      "pentatonic": "G Maj (Em) | Pos 4 (Std: Gb Maj)"
     },
     {
@@ -1882,8 +1882,8 @@
     },
     {
      "section": "Bridge / Solo",
-     "original": "Em - C - B7 - Am x4 / Em - G - A - C - D",
-     "standard": "Ebm - B - Bb7 - Abm x4 / Ebm - Gb - Ab - B - Db",
+     "original": "Em - C - B7 - Am x4\nEm - G - A - C - D",
+     "standard": "Ebm - B - Bb7 - Abm x4\nEbm - Gb - Ab - B - Db",
      "pentatonic": "Em | Pos 1, 2 (Std: Ebm)"
     },
     {
@@ -2004,17 +2004,17 @@
     },
     {
      "section": "Verse",
-     "original": "Em - D - C x3 / G - B7 - Em",
+     "original": "Em - D - C x3\nG - B7 - Em",
      "pentatonic": "Em | Pos 4"
     },
     {
      "section": "Chorus",
-     "original": "C - A - D x2 / Em",
+     "original": "C - A - D x2\nEm",
      "pentatonic": "Em | Pos 2 (C# on A)"
     },
     {
      "section": "Bridge / Solo",
-     "original": "Em - D - C x4 / G - B7 - Em",
+     "original": "Em - D - C x4\nG - B7 - Em",
      "pentatonic": "Em | Pos 1"
     },
     {
@@ -2045,26 +2045,26 @@
    "rows": [
     {
      "section": "Intro",
-     "original": "Db - Ab - Bbm - Db / Gb - Db - Gb - Db - Ab",
-     "easy": "C - G - Am - C / F - C - F - C - G",
+     "original": "Db - Ab - Bbm - Db\nGb - Db - Gb - Db - Ab",
+     "easy": "C - G - Am - C\nF - C - F - C - G",
      "pentatonic": "Db Maj (Bbm) | Pos 2 (Easy: C Maj)"
     },
     {
      "section": "Verse",
-     "original": "Db - Ab - Bbm - Ab / Gb - Ab - Db - Ab x2",
-     "easy": "C - G - Am - G / F - G - C - G x2",
+     "original": "Db - Ab - Bbm - Ab\nGb - Ab - Db - Ab x2",
+     "easy": "C - G - Am - G\nF - G - C - G x2",
      "pentatonic": "Db Maj (Bbm) | Pos 1 (Easy: C Maj)"
     },
     {
      "section": "Chorus",
-     "original": "Gb - Db x2 / Gb - Db - Ab - Bbm / Eb - Cm - Ab",
-     "easy": "F - C x2 / F - C - G - Am / D - Bm - G",
+     "original": "Gb - Db x2\nGb - Db - Ab - Bbm\nEb - Cm - Ab",
+     "easy": "F - C x2\nF - C - G - Am\nD - Bm - G",
      "pentatonic": "Db Maj (Bbm) | Pos 1, 2 (Easy: C Maj)"
     },
     {
      "section": "Verse (Key Shift)",
-     "original": "D - A - Bm - D / G - A - D - A x2",
-     "easy": "Db - Ab - Bbm - Db / Gb - Ab - Db - Ab x2",
+     "original": "D - A - Bm - D\nG - A - D - A x2",
+     "easy": "Db - Ab - Bbm - Db\nGb - Ab - Db - Ab x2",
      "pentatonic": "Db Maj (Bbm) | Pos 2 (Easy: C Maj)"
     },
     {
@@ -2129,22 +2129,22 @@
    "rows": [
     {
      "section": "Intro",
-     "original": "C - G - Am - F / C - G - F - C",
+     "original": "C - G - Am - F\nC - G - F - C",
      "pentatonic": "C Maj (Am) | Pos 2"
     },
     {
      "section": "Verse",
-     "original": "C - G - Am - F / C - G - F - C x2",
+     "original": "C - G - Am - F\nC - G - F - C x2",
      "pentatonic": "C Maj (Am) | Pos 1"
     },
     {
      "section": "Chorus",
-     "original": "Am - G - F - C / C - G - F - C",
+     "original": "Am - G - F - C\nC - G - F - C",
      "pentatonic": "C Maj (Am) | Pos 2"
     },
     {
      "section": "Outro",
-     "original": "F - Em - Dm - C / C - G - F - C",
+     "original": "F - Em - Dm - C\nC - G - F - C",
      "pentatonic": "C Maj (Am) | Pos 2"
     }
    ],
@@ -2169,12 +2169,12 @@
    "rows": [
     {
      "section": "Verse",
-     "original": "G - Em - C - D x2 / G",
+     "original": "G - Em - C - D x2\nG",
      "pentatonic": "G Maj (Em) | Pos 1"
     },
     {
      "section": "Chorus",
-     "original": "C - D / Em - D - G / C - Cm / D",
+     "original": "C - D\nEm - D - G\nC - Cm\nD",
      "pentatonic": "G Maj (Em) | Pos 2"
     },
     {
@@ -2211,12 +2211,12 @@
     },
     {
      "section": "Verse",
-     "original": "C - G - Em - Am - F - G x2 / F - G - C - Am - Dm - F - G",
+     "original": "C - G - Em - Am - F - G x2\nF - G - C - Am - Dm - F - G",
      "pentatonic": "C Maj (Am) | Pos 1"
     },
     {
      "section": "Chorus",
-     "original": "F - C x2 / F - C - Am7 - D - G x2",
+     "original": "F - C x2\nF - C - Am7 - D - G x2",
      "pentatonic": "C Maj (Am) | Pos 2"
     },
     {
@@ -2226,7 +2226,7 @@
     },
     {
      "section": "Outro",
-     "original": "G - D x2 / G - D - Bm - E - A x2 -> D (Key Shift)",
+     "original": "G - D x2\nG - D - Bm - E - A x2 -> D (Key Shift)",
      "pentatonic": "D Maj (Bm) | Pos 2 (Key Shift +2)"
     }
    ],
@@ -2255,8 +2255,8 @@
     },
     {
      "section": "Verse",
-     "original": "A - E - G - D x2 / Bm - A - E x2 / D - E - A",
-     "easy": "G - D - F - C x2 / Am - G - D x2 / C - D - G",
+     "original": "A - E - G - D x2\nBm - A - E x2\nD - E - A",
+     "easy": "G - D - F - C x2\nAm - G - D x2\nC - D - G",
      "pentatonic": "A Maj (F#m) | Pos 4 (Easy: G Maj)"
     },
     {
@@ -2267,8 +2267,8 @@
     },
     {
      "section": "Outro",
-     "original": "F#m - D - G - E - A / E - D - A -> A",
-     "easy": "Em - C - F - D - G / D - C - G -> G",
+     "original": "F#m - D - G - E - A\nE - D - A -> A",
+     "easy": "Em - C - F - D - G\nD - C - G -> G",
      "pentatonic": "A Maj (F#m) | Pos 2 (Easy: G Maj)"
     }
    ],
@@ -2297,20 +2297,20 @@
     },
     {
      "section": "Verse",
-     "original": "Eb - Ab - Eb / Eb - Ab - Bb / Cm - Ab - Eb - Ab / Eb - Bb - Eb",
-     "easy": "C - F - C / C - F - G / Am - F - C - F / C - G - C",
+     "original": "Eb - Ab - Eb\nEb - Ab - Bb\nCm - Ab - Eb - Ab\nEb - Bb - Eb",
+     "easy": "C - F - C\nC - F - G\nAm - F - C - F\nC - G - C",
      "pentatonic": "Eb Maj (Cm) | Pos 2 (Easy: C Maj)"
     },
     {
      "section": "Chorus",
-     "original": "Cm - Ab - Eb - Bb x2 / Cm - Ab - Eb - Ab / Eb - Bb - Eb",
-     "easy": "Am - F - C - G x2 / Am - F - C - F / C - G - C",
+     "original": "Cm - Ab - Eb - Bb x2\nCm - Ab - Eb - Ab\nEb - Bb - Eb",
+     "easy": "Am - F - C - G x2\nAm - F - C - F\nC - G - C",
      "pentatonic": "Eb Maj (Cm) | Pos 1, 2 (Easy: C Maj)"
     },
     {
      "section": "Outro",
-     "original": "F - Bb - F - C / Dm - Bb - C / Dm - Bb - C - Dm / Bb - C - F (Key Shift)",
-     "easy": "D - G - D - A / Bm - G - A / Bm - G - A - Bm / G - A - D (Key Shift)",
+     "original": "F - Bb - F - C\nDm - Bb - C\nDm - Bb - C - Dm\nBb - C - F (Key Shift)",
+     "easy": "D - G - D - A\nBm - G - A\nBm - G - A - Bm\nG - A - D (Key Shift)",
      "pentatonic": "F Maj (Dm) | Pos 1 (Easy: D Maj)"
     }
    ],
@@ -2347,12 +2347,12 @@
     },
     {
      "section": "CHORUS",
-     "original": "F G C Am / F G C Am / F G E7 Am / F G C",
+     "original": "F G C Am\nF G C Am\nF G E7 Am\nF G C",
      "pentatonic": "—"
     },
     {
      "section": "BRIDGE / FIRST GUITAR SOLO",
-     "original": "C Am G F G / C Am G F G / C Am G F G C",
+     "original": "C Am G F G\nC Am G F G\nC Am G F G C",
      "pentatonic": "—"
     },
     {

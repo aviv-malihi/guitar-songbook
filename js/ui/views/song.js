@@ -24,33 +24,29 @@ export function mountLyricsPreference(root, ctx) {
   return () => root.removeEventListener("toggle", onToggle, true);
 }
 
-export function renderTable(song, st, mode, { interactive = false } = {}) {
+export function renderChart(song, st, mode, { interactive = false } = {}) {
   const columns = columnsFor(song, st, mode);
   return html`
-    <div class="table-scroll">
-      <table class="chord-table">
-        <thead><tr>${columns.heads.map((head) => html`<th scope="col">${head}</th>`)}</tr></thead>
-        <tbody>${song.rows.map((row) => {
-          const cells = columns.cells(row);
-          return html`<tr>
-            <th class="section-cell" scope="row">${displaySectionLabel(row.section)}</th>
-            ${cells.map((cell, index) => html`<td class="${index === cells.length - 1 ? "pentatonic-cell" : "chord-cell"}">${chordMarkup(cell, { interactive: interactive && index !== cells.length - 1, tuning: song.tuning })}</td>`)}
-          </tr>`;
-        })}</tbody>
-      </table>
-    </div>
-    <div class="row-cards">
-      ${song.rows.map((row) => {
+    <ol class="song-chart" aria-label="Song sections">
+      ${song.rows.map((row, rowIndex) => {
         const cells = columns.cells(row);
-        return html`<section class="row-card">
-          <h3>${displaySectionLabel(row.section)}</h3>
-          <dl>${cells.map((cell, index) => html`
-            <dt>${columns.heads[index + 1]}</dt>
-            <dd>${chordMarkup(cell, { interactive: interactive && index !== cells.length - 1, tuning: song.tuning })}</dd>`)}
+        return html`<li class="chart-section">
+          <header class="chart-section-header">
+            <span class="chart-section-index" aria-hidden="true">${String(rowIndex + 1).padStart(2, "0")}</span>
+            <h3>${displaySectionLabel(row.section)}</h3>
+          </header>
+          <dl class="chart-section-lines">
+            ${cells.map((cell, index) => {
+              const isScale = index === cells.length - 1;
+              if (isScale && (!String(cell || "").trim() || String(cell).trim() === "—")) return "";
+              return html`
+                <dt class="chart-line-label ${isScale ? "chart-line-label-scale" : ""}">${columns.heads[index + 1]}</dt>
+                <dd class="chart-line-value ${isScale ? "chart-line-value-scale" : ""}">${chordMarkup(cell, { interactive: interactive && !isScale, tuning: song.tuning })}</dd>`;
+            })}
           </dl>
-        </section>`;
+        </li>`;
       })}
-    </div>`;
+    </ol>`;
 }
 
 function navigation(ctx, song) {
@@ -133,8 +129,8 @@ export function renderSongSheet(ctx, song, route = ctx.route, play = null, { pre
       </details>`
     : "";
   const chartContent = hasLyrics
-    ? html`<div class="song-chart-column">${renderTable(song, st, mode, { interactive: !preview })}${songLinks}${preview ? "" : embeddedMedia}</div>`
-    : html`${renderTable(song, st, mode, { interactive: !preview })}${songLinks}${preview ? "" : embeddedMedia}`;
+    ? html`<div class="song-chart-column">${renderChart(song, st, mode, { interactive: !preview })}${songLinks}${preview ? "" : embeddedMedia}</div>`
+    : html`${renderChart(song, st, mode, { interactive: !preview })}${songLinks}${preview ? "" : embeddedMedia}`;
   return html`
     <article class="song-sheet ${preview ? "song-sheet-preview" : ""}" data-song="${song.id}">
       <header class="song-sheet-header">

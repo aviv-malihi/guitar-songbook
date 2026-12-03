@@ -212,14 +212,18 @@ function renderRows() {
     heading.append(title, remove);
     const grid = makeGrid();
     const fields = [
-      ["Section", "section", 80],
-      ["Original chords", "original", 200],
-      ["Easy chords", "easy", 200],
-      ["Standard-tuning chords", "standard", 200],
-      ["Pentatonic", "pentatonic", 120]
+      { label: "Section", key: "section", maxLength: 80 },
+      { label: "Original chords", key: "original", maxLength: 200, multiline: true },
+      { label: "Easy chords", key: "easy", maxLength: 200, multiline: true },
+      { label: "Standard-tuning chords", key: "standard", maxLength: 200, multiline: true },
+      { label: "Pentatonic", key: "pentatonic", maxLength: 120 }
     ];
-    for (const [label, key, maxLength] of fields) {
-      const field = createField(label, key, { value: row[key] || "", maxLength });
+    for (const { label, key, maxLength, multiline } of fields) {
+      const field = createField(label, key, {
+        value: row[key] || "",
+        maxLength,
+        ...(multiline ? { type: "textarea", rows: 3 } : {})
+      });
       field.querySelector("[data-field]").dataset.rowIndex = String(index);
       field.querySelector("[data-field]").dataset.rowField = key;
       grid.append(field);
@@ -312,7 +316,7 @@ function renderEditor() {
   addRow.textContent = "Add chart row";
   const rowHint = document.createElement("span");
   rowHint.className = "hint";
-  rowHint.textContent = "Rows are shown in this order in the song chart.";
+  rowHint.textContent = "Rows are shown in this order. Press Enter in a chord field to start a new progression line.";
   rowsActions.append(addRow, rowHint);
   charts.append(rowsList, rowsActions);
 

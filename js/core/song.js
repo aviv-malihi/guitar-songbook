@@ -4,6 +4,9 @@ import { parseStrum } from "./strum.js";
 
 const KEY_RE = /^[A-G][#b]?m?( \(Shapes\))?$/;
 const clean = (value) => typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
+const cleanProgression = (value) => typeof value === "string"
+  ? value.replace(/\r\n?/g, "\n").split("\n").map((line) => line.replace(/[ \t]+/g, " ").trim()).filter(Boolean).join("\n")
+  : "";
 const idSet = (ids) => ids instanceof Set ? ids : new Set(ids || []);
 const YOUTUBE_HOSTS = new Set(["youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be"]);
 
@@ -75,9 +78,9 @@ export function normalizeSong(song = {}) {
     rows: Array.isArray(song.rows) ? song.rows.map((row = {}) => ({
       ...row,
       section: clean(row.section),
-      original: clean(row.original),
-      ...(row.easy !== undefined ? { easy: clean(row.easy) } : {}),
-      ...(row.standard !== undefined ? { standard: clean(row.standard) } : {}),
+      original: cleanProgression(row.original),
+      ...(row.easy !== undefined ? { easy: cleanProgression(row.easy) } : {}),
+      ...(row.standard !== undefined ? { standard: cleanProgression(row.standard) } : {}),
       pentatonic: clean(row.pentatonic) || "—"
     })) : []
   };
@@ -147,16 +150,16 @@ export function validateSong(input, { existingIds = [] } = {}) {
   const normalizedRows = rows.slice(0, 24).map((r = {}, i) => {
     const row = {
       section: clean(r.section),
-      original: clean(r.original),
-      ...(required ? { [required]: clean(r[required]) } : {}),
+      original: cleanProgression(r.original),
+      ...(required ? { [required]: cleanProgression(r[required]) } : {}),
       pentatonic: clean(r.pentatonic) || "—"
     };
     if (row.section.length > 80) fail(`rows.${i}.section`, "Section must be 80 characters or fewer.");
     if (!row.section) fail(`rows.${i}.section`, "Section is required.");
-    if (row.original.length > 200) fail(`rows.${i}.original`, "Chord line must be 200 characters or fewer.");
+    if (row.original.length > 200) fail(`rows.${i}.original`, "Chord progression must be 200 characters or fewer.");
     if (!row.original) fail(`rows.${i}.original`, "Original chords are required.");
     if (required) {
-      if (row[required].length > 200) fail(`rows.${i}.${required}`, "Chord line must be 200 characters or fewer.");
+      if (row[required].length > 200) fail(`rows.${i}.${required}`, "Chord progression must be 200 characters or fewer.");
       if (!row[required]) fail(`rows.${i}.${required}`, `${required} chords are required.`);
     }
     if (row.pentatonic.length > 120) fail(`rows.${i}.pentatonic`, "Pentatonic text must be 120 characters or fewer.");

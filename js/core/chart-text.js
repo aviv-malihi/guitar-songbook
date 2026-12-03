@@ -1,16 +1,20 @@
 function escapeField(value) {
-  return String(value ?? "").replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
+  return String(value ?? "")
+    .replace(/\\/g, "\\\\")
+    .replace(/\r\n?/g, "\n")
+    .replace(/\n/g, "\\n")
+    .replace(/\|/g, "\\|");
 }
 
 function unescapeField(value) {
-  return value.replace(/\\([\\|])/g, "$1");
+  return value.replace(/\\([\\|n])/g, (_, escaped) => escaped === "n" ? "\n" : escaped);
 }
 
 function splitColumns(source, expected) {
   const parts = [];
   let start = 0;
   for (let index = 0; index < source.length; index++) {
-    if (source[index] === "\\" && ["\\", "|"].includes(source[index + 1])) {
+    if (source[index] === "\\" && ["\\", "|", "n"].includes(source[index + 1])) {
       index++;
       continue;
     }

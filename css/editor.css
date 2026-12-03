@@ -19,13 +19,22 @@
 .row-editor-item { display: grid; grid-template-columns: minmax(80px, .65fr) repeat(3, minmax(0, 1fr)) auto; gap: 7px; align-items: end; padding: 10px; background: var(--bg-subtle); border-radius: var(--radius-sm); }
 .row-editor-item .form-field { font-size: 10px; }
 .row-editor-item input { min-width: 0; }
+.row-editor-item textarea { min-width: 0; min-height: 72px; padding: 6px; font: 12px/1.45 var(--font-mono); resize: vertical; }
 .row-order { display: grid; gap: 4px; }
 .row-order button { width: 36px; min-height: 36px; }
 .editor-preview h2 { margin: 0 0 12px; font-size: 18px; }
 .editor-preview .song-sheet { padding: 10px; border: 0; box-shadow: none; }
 .editor-preview .song-sheet-preview .song-sheet-header { grid-template-columns: minmax(0, 1fr); }
 .editor-preview .song-sheet-preview .song-sheet-title { font-size: clamp(24px, 3.2vw, 36px); }
-.editor-preview .chord-table td { padding: 8px 6px; }
+.editor-preview .chart-section { padding: 12px; }
+.editor-preview .chart-section-header { gap: 8px; margin-bottom: 8px; }
+.editor-preview .chart-section-index { flex-basis: 28px; min-height: 28px; font-size: 10px; }
+.editor-preview .chart-section-header h3 { margin-top: 2px; font-size: 15px; }
+.editor-preview .chart-section-lines { grid-template-columns: minmax(76px, 92px) minmax(0, 1fr); gap: 5px 8px; }
+.editor-preview .chart-line-label { padding: 4px 6px; font-size: 9px; }
+.editor-preview .chart-line-value { font-size: 12px; line-height: 1.7; }
+.editor-preview .chord-trigger { width: 48px; height: 28px; padding: 0; border-radius: 6px; font-size: 11px; }
+.editor-preview .chord-phrase + .chord-phrase { margin-block-start: 5px; padding-block-start: 5px; }
 .chart-paste { min-height: 220px !important; font-family: var(--font-mono); }
 .guitar-tabs-input { min-height: 260px !important; font-family: var(--font-mono); white-space: pre; }
 .ai-banner { padding: 12px; background: var(--accent-blue-soft); border-radius: var(--radius-sm); }

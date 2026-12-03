@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { printSong } from "../js/ui/print.js";
 
-test("printed chord progressions break at slash and pipe separators", () => {
+test("printed chord progressions break at newlines", () => {
   const host = { innerHTML: "" };
   const names = ["document", "window", "requestAnimationFrame", "addEventListener", "removeEventListener"];
   const previous = new Map(names.map((name) => [name, globalThis[name]]));
@@ -18,12 +18,13 @@ test("printed chord progressions break at slash and pipe separators", () => {
     printSong({
       key: "A",
       layout: "open",
-      rows: [{ section: "Chorus", original: "A - F#m / D - Dm | Bm - E", pentatonic: "A Maj" }]
+      rows: [{ section: "Chorus", original: "A - F#m\nD - Dm\nBm - E", pentatonic: "A Maj" }]
     }, "original");
 
-    assert.match(host.innerHTML, /<span class="chord-phrase">A -<wbr> F#m <span class="chord-phrase-separator">\/ <\/span><\/span>/);
-    assert.match(host.innerHTML, /<span class="chord-phrase">D -<wbr> Dm <span class="chord-phrase-separator">\| <\/span><\/span>/);
-    assert.match(host.innerHTML, /<span class="chord-phrase">Bm -<wbr> E<\/span>/);
+    assert.match(host.innerHTML, /<span class="chord-phrase">A <wbr> F#m<\/span>/);
+    assert.match(host.innerHTML, /<span class="chord-phrase">D <wbr> Dm<\/span>/);
+    assert.match(host.innerHTML, /<span class="chord-phrase">Bm <wbr> E<\/span>/);
+    assert.doesNotMatch(host.innerHTML, / -<wbr>/);
   } finally {
     afterPrint?.();
     for (const [name, value] of previous) {

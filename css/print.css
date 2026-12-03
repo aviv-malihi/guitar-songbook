@@ -29,6 +29,7 @@
   .print-table th { background: #eee !important; }
   .print-table td:not(:first-child) { font: 9pt/1.5 var(--font-mono); }
   .print-table tr { break-inside: avoid; }
+  .print-table .chord-phrase + .chord-phrase { margin: 0; padding: 0; border: 0; }
   .print-tabs { margin-top: 12px; }
   .print-tabs pre { overflow: visible; font: 7pt/1.35 var(--font-mono); white-space: pre; }
   a { color: #111; text-decoration: none; }

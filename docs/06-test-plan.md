@@ -51,6 +51,7 @@ Global pass criteria for every case: **0 console errors, 0 CSP violations, 0 unc
 | E-3 | FR-21 | Type a chord "Hxyz" | A warning, not an error. Save is allowed |
 | E-4 | A-4 | Type continuously in the Artist field and a row cell | Focus and caret stay put. The preview updates |
 | E-5 | FR-20 | Rows: add, move up/down, delete. Switch layout easy → alt → open | Fields show and hide correctly. Data in shared fields is kept |
+| E-5a | FR-20 | Enter multiple chord phrases on separate lines in Original/Easy/Standard | Preview and song page show a new progression line for each newline, omit hyphen separators, and keep slash chords such as D/F# intact |
 | E-6 | FR-20 | Paste chart: switch to text, edit a line, switch back | The rows reflect the text. A bad line shows a line-numbered error |
 | E-7 | FR-22, G-2 | Edit a built-in (change a chord) → Save → "Edited" badge → Revert to original | The change shows, then reverts. The badge disappears |
 | E-8 | FR-20 | Edit, then navigate away without saving | Discard confirm. Cancel stays with the edits intact |
