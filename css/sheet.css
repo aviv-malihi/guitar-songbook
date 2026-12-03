@@ -276,6 +276,17 @@
   line-height: 1.8;
 }
 .chord-cell { color: var(--ink-primary); font-size: 14px; font-weight: 650; }
+.chord-trigger {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dotted currentColor;
+  font: inherit;
+  cursor: pointer;
+}
+.chord-trigger:hover { color: var(--interactive-blue); border-bottom-style: solid; }
+.chord-trigger:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; border-radius: 2px; }
 .chord-phrase { display: block; }
 .chord-phrase + .chord-phrase { margin-block-start: 2px; }
 .chord-phrase-separator { color: var(--ink-muted); font-weight: 500; }
@@ -339,6 +350,32 @@
 }
 .sheet-position { color: var(--ink-muted); font-size: 12px; font-weight: 700; }
 .stage-entry { margin-top: 16px; }
+.chord-diagram-dialog { width: min(390px, calc(100vw - 24px)); }
+.chord-diagram-dialog .dialog-body { gap: 8px; }
+.chord-diagram-topline, .chord-diagram-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.chord-diagram-topline p { margin: 0; }
+.chord-diagram-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.chord-diagram-tabs .button { min-height: 42px; }
+.chord-diagram-tabs .button[aria-pressed="true"] { border-color: var(--accent-blue); }
+.chord-diagram-unavailable { margin: 0; color: var(--ink-muted); font-size: 12px; }
+.chord-diagram-heading { align-items: start; }
+.chord-diagram-heading .eyebrow { margin-bottom: 3px; }
+.chord-diagram-heading h2 { margin: 0; color: var(--ink-primary); font: 800 24px/1.2 var(--font-sans); }
+.chord-diagram-position { display: inline-block; margin-top: 4px; color: var(--ink-muted); font-size: 11px; }
+.chord-diagram-count { color: var(--ink-muted); font-size: 12px; font-weight: 700; }
+.chord-diagram-svg { display: block; width: min(100%, 220px); height: auto; margin: 0 auto; overflow: visible; }
+.chord-diagram-string, .chord-diagram-fret { stroke: var(--ink-secondary); stroke-width: 1.4; }
+.chord-diagram-nut { stroke: var(--ink-secondary); stroke-width: 3; }
+.chord-diagram-dot { fill: var(--accent-blue); stroke: var(--bg-surface); stroke-width: 1.5; }
+.chord-diagram-open { fill: none; stroke: var(--interactive-blue); stroke-width: 2; }
+.chord-diagram-muted, .chord-diagram-string-name, .chord-diagram-fret-label { fill: var(--ink-secondary); text-anchor: middle; font: 700 11px var(--font-sans); }
+.chord-diagram-fret-label { text-anchor: start; font-size: 9px; }
+.chord-diagram-help { margin: 0; color: var(--ink-muted); font-size: 12px; text-align: center; }
+.chord-diagram-controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding-top: 6px; }
+.chord-diagram-controls > :last-child { justify-self: end; }
+.chord-diagram-controls span { color: var(--ink-secondary); font-size: 12px; font-weight: 700; text-align: center; }
+.chord-diagram-controls .button { min-height: 42px; }
+.chord-diagram-controls button:disabled { opacity: .45; cursor: not-allowed; }
 .stage-mode-active .topbar, .stage-mode-active .sidebar, .stage-mode-active .banner-area { display: none; }
 .stage-mode-active .workspace { display: block; }
 .stage-mode-active .stage { padding: 10px; }

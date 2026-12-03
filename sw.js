@@ -1,4 +1,4 @@
-const VERSION = "2.2.50";
+const VERSION = "2.2.51";
 const CACHE = `songbook-${VERSION}`;
 const PRECACHE = [
   "./",
@@ -32,6 +32,7 @@ const PRECACHE = [
   "./js/ui/ai-run.js",
   "./js/ui/backup-flow.js",
   "./js/ui/chord-markup.js",
+  "./js/ui/chord-diagram.js",
   "./js/ui/html.js",
   "./js/ui/print.js",
   "./js/ui/pulse.js",

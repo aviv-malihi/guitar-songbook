@@ -53,6 +53,22 @@ test("phrase rendering continues to escape chord content", () => {
   assert.doesNotMatch(markup, /<script>/);
 });
 
+test("song charts make chord names interactive while previews remain static", () => {
+  const song = {
+    key: "C",
+    layout: "open",
+    rows: [{ section: "Verse", original: "C - G7 / Am", pentatonic: "C Maj" }]
+  };
+  const interactive = renderTable(song, 0, "original", { interactive: true });
+  assert.match(interactive, /data-action="chord-diagram" data-chord="C"/);
+  assert.match(interactive, /aria-label="Show guitar fingering for G7"/);
+  assert.match(interactive, /<span class="chord-phrase-separator">\/ <\/span>/);
+  assert.doesNotMatch(interactive, /data-chord="Maj"/);
+
+  const preview = renderSongPreview(renderContext({}), viewSong());
+  assert.doesNotMatch(preview, /data-action="chord-diagram"/);
+});
+
 test("songs with lyrics place the chart and lyrics in a shared responsive layout", () => {
   const withLyrics = renderSong(viewSong({ lyrics: "Verse line" }));
   assert.match(withLyrics, /<div class="song-content-layout"><div class="song-chart-column">/);

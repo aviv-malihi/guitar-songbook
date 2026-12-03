@@ -24,7 +24,7 @@ export function mountLyricsPreference(root, ctx) {
   return () => root.removeEventListener("toggle", onToggle, true);
 }
 
-export function renderTable(song, st, mode) {
+export function renderTable(song, st, mode, { interactive = false } = {}) {
   const columns = columnsFor(song, st, mode);
   return html`
     <div class="table-scroll">
@@ -34,7 +34,7 @@ export function renderTable(song, st, mode) {
           const cells = columns.cells(row);
           return html`<tr>
             <th class="section-cell" scope="row">${displaySectionLabel(row.section)}</th>
-            ${cells.map((cell, index) => html`<td class="${index === cells.length - 1 ? "pentatonic-cell" : "chord-cell"}">${chordMarkup(cell)}</td>`)}
+            ${cells.map((cell, index) => html`<td class="${index === cells.length - 1 ? "pentatonic-cell" : "chord-cell"}">${chordMarkup(cell, { interactive: interactive && index !== cells.length - 1 })}</td>`)}
           </tr>`;
         })}</tbody>
       </table>
@@ -46,7 +46,7 @@ export function renderTable(song, st, mode) {
           <h3>${displaySectionLabel(row.section)}</h3>
           <dl>${cells.map((cell, index) => html`
             <dt>${columns.heads[index + 1]}</dt>
-            <dd>${chordMarkup(cell)}</dd>`)}
+            <dd>${chordMarkup(cell, { interactive: interactive && index !== cells.length - 1 })}</dd>`)}
           </dl>
         </section>`;
       })}
@@ -111,8 +111,8 @@ export function renderSongSheet(ctx, song, route = ctx.route, play = null, { pre
       </details>`
     : "";
   const chartContent = hasLyrics
-    ? html`<div class="song-chart-column">${renderTable(song, st, mode)}${songLinks}</div>`
-    : html`${renderTable(song, st, mode)}${songLinks}`;
+    ? html`<div class="song-chart-column">${renderTable(song, st, mode, { interactive: !preview })}${songLinks}</div>`
+    : html`${renderTable(song, st, mode, { interactive: !preview })}${songLinks}`;
   return html`
     <article class="song-sheet ${preview ? "song-sheet-preview" : ""}" data-song="${song.id}">
       <header class="song-sheet-header">
