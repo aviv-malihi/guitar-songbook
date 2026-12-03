@@ -241,7 +241,7 @@
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
 }
-.chord-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.chord-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 14px; }
 .chord-table th {
   padding: 12px 14px;
   color: #fff;
@@ -251,10 +251,11 @@
   font-weight: 800;
   letter-spacing: .04em;
   text-align: left;
-  white-space: nowrap;
+  white-space: normal;
 }
-.chord-table th:first-child { border-radius: 0; }
+.chord-table th:first-child { width: 22%; border-radius: 0; }
 .chord-table th:last-child { border-radius: 0; }
+.chord-table th:last-child, .chord-table td:last-child { width: 16%; }
 .chord-table td {
   padding: 13px 14px;
   vertical-align: top;
@@ -264,10 +265,11 @@
 .chord-table tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--bg-subtle) 52%, transparent); }
 .chord-table tbody tr:hover td { background: var(--bg-hover); }
 .section-cell {
-  min-width: 112px;
+  width: 22%;
   color: var(--interactive-blue);
   font-weight: 800;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .chord-cell, .pentatonic-cell {
   white-space: normal;
@@ -290,7 +292,7 @@
 .chord-phrase { display: block; }
 .chord-phrase + .chord-phrase { margin-block-start: 2px; }
 .chord-phrase-separator { color: var(--ink-muted); font-weight: 500; }
-.pentatonic-cell { width: 32%; color: var(--ink-secondary); font-size: 12px; }
+.pentatonic-cell { color: var(--ink-secondary); font-size: 12px; }
 .row-cards { display: none; }
 .row-card {
   margin: 10px 0;
