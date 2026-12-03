@@ -119,17 +119,17 @@ Read `songbook.custom.v1` (songs, `source:"ai"` because v1 only added songs via 
 ## 5. Core logic
 ### 5.1 theory.js
 Port the v1 functions **verbatim in behaviour**: `parseKey, preferFlats, transposeRoot, transposeSingleChord, transposeKeyLabel, transposeHeaderKey, transposeProgression, transposeScaleText`. Add:
-- `tokenize(line) → Token[]` with `{t:"chord"|"sep"|"repeat"|"arrow"|"group"|"space"|"other", v}`, using the same token classes v1 uses (`-`, `/`, `->` = sep/arrow; `x\d+` = repeat; `(…)`/`[…]` = group; chord = `^[A-G][#b]?[A-Za-z0-9+#()°ø]*(\/[A-G][#b]?)?$`). `transposeProgression` is implemented on top of `tokenize`, and validation uses the same tokenizer (single source of truth). Golden tests must stay green.
+- `tokenize(line) → Token[]` with `{t:"chord"|"sep"|"repeat"|"arrow"|"group"|"space"|"other", v}`: hyphens are separators, newlines divide progression phrases, `->` is an arrow, `x\d+` is a repeat, `(…)`/`[…]` are groups, and slash chords such as `D/F#` remain chord tokens. `/` and `|` are no longer progression separators. `transposeProgression` is implemented on top of `tokenize`, and validation uses the same tokenizer (single source of truth). Golden tests must stay green.
 - `capoSuggestion(activeKey) → {capo, shapeKey}|null`: OPEN = [C, G, D, A, E, Am, Em, Dm]. If activeKey ∈ OPEN, return null. Otherwise, for n = 1..7, return the first n where `transpose(activeKey, −n)` (spelled with sharps) ∈ OPEN.
 
 ### 5.2 columns.js
 Port v1 `columnsFor` and `easyScale` exactly (modes `original | easy | both`). The view adds nothing to cell content.
 
 ### 5.3 song.js — `validateSong(input, {existingIds}) → {song, errors[], warnings[]}`
-Rules from v1 `validate()`, plus: rows 1–24, section ≤40, chord lines ≤200, pentatonic ≤120 (empty → "—"), capo integer 0–11, notes ≤500, artist ≤80, name 1–100. Errors are per field: `{field:"rows.3.original", msg}`, so the editor can highlight them.
+Rules from v1 `validate()`, plus: rows 1–24, section ≤40, chord progression fields ≤200, pentatonic ≤120 (empty → "—"), capo integer 0–11, notes ≤500, artist ≤80, name 1–100. Errors are per field: `{field:"rows.3.original", msg}`, so the editor can highlight them.
 
 ### 5.4 chart-text.js
-Line format: `Section: col2 | col3 | pentatonic`. For `open`: `Section: chords | pentatonic`. Blank lines are ignored. `format(song)` produces the same text, and `parse(text, layout)` gives rows plus per-line errors.
+Line format: `Section: col2 | col3 | pentatonic`. For `open`: `Section: chords | pentatonic`. Chord phrase line breaks are serialized as `\n` within a column. The song view renders each newline as a new phrase and omits the stored hyphen separators between chord buttons. Blank lines are ignored. `format(song)` produces the same text, and `parse(text, layout)` gives rows plus per-line errors.
 
 ### 5.5 search.js
 `normalizeText` = v1 `norm` (NFKD, strip niqqud U+0591–05C7 and combining marks, lowercase, collapse spaces). Haystack: artist, name, key, tuning. Matching: every query word must appear (AND). Sort comparators use `Intl.Collator("he")` / `Intl.Collator("en")` per category.

@@ -25,6 +25,9 @@ test("song title, normalization, and IDs", () => {
   assert.deepEqual(normalizeSong({ title: "A - B", rows: [{ section: " Verse ", original: "C " }] }), {
     source: "user", artist: "A", name: "B", rows: [{ section: "Verse", original: "C", pentatonic: "—" }]
   });
+  assert.equal(normalizeSong({
+    rows: [{ section: "Verse", original: " C - G \r\n Am - F " }]
+  }).rows[0].original, "C - G\nAm - F");
   assert.equal(Object.hasOwn(normalizeSong({ hasLyrics: true }), "hasLyrics"), false);
   const first = newId("My Song", ["u-my-song-0000"]);
   const second = newId("My Song", [first]);
@@ -56,16 +59,30 @@ test("validateSong accepts normalized rows and warns on unusual chord tokens", (
   assert.equal(warnings.length, 1);
 });
 
-test("validateSong accepts pipe-separated chord progressions without warnings", () => {
-  const { errors, warnings } = validateSong(validSong({
+test("validateSong preserves newlines as progression breaks", () => {
+  const { song, errors, warnings } = validateSong(validSong({
     rows: [{
       section: "Chorus",
-      original: "F#m - E - Bm x2 | Bm - E - F#m x2",
+      original: "F#m - E - Bm x2\nBm - E - F#m x2",
       pentatonic: ""
     }]
   }));
   assert.deepEqual(errors, []);
   assert.deepEqual(warnings, []);
+  assert.equal(song.rows[0].original, "F#m - E - Bm x2\nBm - E - F#m x2");
+});
+
+test("validateSong warns when old slash or pipe separators are used", () => {
+  const { errors, warnings } = validateSong(validSong({
+    rows: [
+      { section: "Chorus", original: "F#m - E | Bm - E", pentatonic: "" },
+      { section: "Bridge", original: "A - D / E - G", pentatonic: "" }
+    ]
+  }));
+  assert.deepEqual(errors, []);
+  assert.equal(warnings.length, 2);
+  assert.ok(warnings.some((warning) => /check “\|”/.test(warning)));
+  assert.ok(warnings.some((warning) => /check “\/”/.test(warning)));
 });
 
 test("validateSong reports each field validation rule", () => {

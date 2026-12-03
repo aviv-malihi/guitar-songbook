@@ -30,16 +30,30 @@ const renderContext = (song) => ({
 });
 const renderSong = (song) => renderSongSheet(renderContext(song), song, { id: song.id });
 
-test("song chord progressions split at slash and pipe separators", () => {
-  const markup = renderChart({
+test("song chord progressions split at newlines and keep slash chords intact", () => {
+  const song = {
     key: "A",
     layout: "open",
-    rows: [{ section: "Chorus", original: "A - F#m / D - Dm | Bm - E", pentatonic: "A Maj" }]
+    rows: [{ section: "Chorus", original: "A - F#m\nD - Dm\nB/D# - E", pentatonic: "A Maj" }]
+  };
+  const markup = renderChart(song, 0, "original");
+  const interactive = renderChart(song, 0, "original", { interactive: true });
+
+  assert.match(markup, /<span class="chord-phrase">A <wbr> F#m<\/span>/);
+  assert.match(markup, /<span class="chord-phrase">D <wbr> Dm<\/span>/);
+  assert.doesNotMatch(markup, / -<wbr>/);
+  assert.doesNotMatch(markup, /chord-phrase-separator/);
+  assert.match(interactive, /data-chord="B\/D#"/);
+});
+
+test("a repeat marker remains at the end of its progression line", () => {
+  const markup = renderChart({
+    key: "G#m",
+    layout: "open",
+    rows: [{ section: "Verse", original: "G#m - C#m x2\nE - C#m - D#", pentatonic: "—" }]
   }, 0, "original");
 
-  assert.match(markup, /<span class="chord-phrase">A -<wbr> F#m<\/span>/);
-  assert.match(markup, /<span class="chord-phrase"><span class="chord-phrase-separator">\/<\/span>D -<wbr> Dm<\/span>/);
-  assert.match(markup, /<span class="chord-phrase"><span class="chord-phrase-separator">\|<\/span>Bm -<wbr> E<\/span>/);
+  assert.match(markup, /C#m x2<\/span><span class="chord-phrase">E /);
 });
 
 test("song section labels retain ordinals and lyric cues", () => {
@@ -75,7 +89,7 @@ test("song charts make chord names interactive while previews remain static", ()
   assert.doesNotMatch(interactive, /Pentatonic/);
   assert.match(interactive, /data-action="chord-diagram" data-chord="C"/);
   assert.match(interactive, /aria-label="Show guitar fingering for G7"/);
-  assert.match(interactive, /<span class="chord-phrase-separator">\/<\/span>/);
+  assert.doesNotMatch(interactive, /chord-phrase-separator/);
   assert.doesNotMatch(interactive, /data-chord="Maj"/);
 
   const preview = renderSongPreview(renderContext({}), viewSong());
@@ -143,7 +157,7 @@ test("editor preview renders the full song sheet without interactive actions", (
   assert.match(markup, /<h1[^>]*>Preview song<\/h1>/);
   assert.match(markup, /Preview artist/);
   assert.match(markup, /Chords \(Key: C\)/);
-  assert.match(markup, /D -<wbr> A -<wbr> Bm -<wbr> G/);
+  assert.match(markup, /D <wbr> A <wbr> Bm <wbr> G/);
   assert.match(markup, /First lyric line\nSecond lyric line/);
   assert.match(markup, /<details class="guitar-tabs-panel" open>/);
   assert.match(markup, /e\|--2--\|/);

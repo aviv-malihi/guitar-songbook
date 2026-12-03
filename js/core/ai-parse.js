@@ -23,7 +23,7 @@ Field rules:
 - layout "easy": barre-chord song. Fill "easyKey" and every row's "easy". Leave "altHeader", "stdHeader" and "standard" empty.
 - layout "open": already open chords. Leave "easyKey", "altHeader", "stdHeader", "easy", "standard" empty.
 - layout "alt": alternate tuning. The "key" ends with " (Shapes)" (for example "Am (Shapes)"). Fill "altHeader" (for example "Original (Eb Tuning - Shapes)"), "stdHeader" (for example "Standard Tuning (Key: Abm)") and every row's "standard".
-- Keys look like Am, F# or Bb. Chords only, never lyrics. Join chords with " - ", repeats as x2 or x4, a final single chord as "-> Am".
+- Keys look like Am, F# or Bb. Chords only, never lyrics. Join chords with " - ", use a new line between progression phrases (encode it as \\n in JSON), repeats as x2 or x4, and a final single chord as "-> Am". Do not use spaced "/" or "|" as progression separators; slash chords such as "D/F#" stay intact.
 - Use sections such as Intro, Verse, Pre-Chorus, Chorus, Bridge, Outro. Keep the pentatonic text in the style of the example.
 - If you are unsure of the exact recording, give the most commonly played version.
 

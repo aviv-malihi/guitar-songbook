@@ -314,19 +314,22 @@
 }
 .chord-trigger {
   display: inline-flex;
-  min-height: 42px;
+  width: 64px;
+  height: 42px;
+  box-sizing: border-box;
   align-items: center;
   justify-content: center;
   margin: .04em .02em;
-  padding: .08em .4em;
+  padding: 0;
   color: inherit;
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: 9px;
   box-shadow: var(--shadow-xs);
-  font: inherit;
+  font: 700 16px/1 var(--font-mono);
   cursor: pointer;
   vertical-align: middle;
+  white-space: nowrap;
   transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
 }
 .chord-trigger:hover {
@@ -343,19 +346,6 @@
   margin-block-start: 8px;
   padding-block-start: 8px;
   border-block-start: 1px solid var(--border-hairline);
-}
-.chord-phrase-separator {
-  display: inline-grid;
-  min-width: 24px;
-  min-height: 24px;
-  margin-inline-end: .45em;
-  place-items: center;
-  color: var(--accent-blue);
-  background: var(--accent-blue-soft);
-  border: 1px solid color-mix(in srgb, var(--accent-blue) 30%, transparent);
-  border-radius: 8px;
-  font: 800 .72em/1 var(--font-sans);
-  vertical-align: middle;
 }
 .song-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
 .song-media-panel {
@@ -492,7 +482,7 @@
   .chart-section-lines { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .chart-line-label { margin-top: 7px; padding: 5px 8px; font-size: 10px; }
   .chart-line-value { font-size: 16px; line-height: 1.8; }
-  .chord-trigger { min-height: 44px; padding-inline: 8px; }
+  .chord-trigger { height: 44px; }
   .practice-controls { margin-inline-start: 0; }
   .sheet-navigation .button { padding-inline: 9px; }
   .guitar-tabs-text { max-height: 55vh; font-size: 11px; -webkit-overflow-scrolling: touch; }
