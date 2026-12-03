@@ -212,7 +212,7 @@ function renderRows() {
     heading.append(title, remove);
     const grid = makeGrid();
     const fields = [
-      ["Section", "section", 40],
+      ["Section", "section", 80],
       ["Original chords", "original", 200],
       ["Easy chords", "easy", 200],
       ["Standard-tuning chords", "standard", 200],

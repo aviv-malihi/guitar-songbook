@@ -151,7 +151,7 @@ export function validateSong(input, { existingIds = [] } = {}) {
       ...(required ? { [required]: clean(r[required]) } : {}),
       pentatonic: clean(r.pentatonic) || "—"
     };
-    if (row.section.length > 40) fail(`rows.${i}.section`, "Section must be 40 characters or fewer.");
+    if (row.section.length > 80) fail(`rows.${i}.section`, "Section must be 80 characters or fewer.");
     if (!row.section) fail(`rows.${i}.section`, "Section is required.");
     if (row.original.length > 200) fail(`rows.${i}.original`, "Chord line must be 200 characters or fewer.");
     if (!row.original) fail(`rows.${i}.original`, "Original chords are required.");

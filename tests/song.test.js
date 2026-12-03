@@ -85,7 +85,7 @@ test("validateSong reports each field validation rule", () => {
     ["tuning", { tuning: "t".repeat(61) }],
     ["rows", { rows: [] }],
     ["rows.0.section", { rows: [{ section: "", original: "C" }] }],
-    ["rows.0.section", { rows: [{ section: "s".repeat(41), original: "C" }] }],
+    ["rows.0.section", { rows: [{ section: "s".repeat(81), original: "C" }] }],
     ["rows.0.original", { rows: [{ section: "Verse", original: "" }] }],
     ["rows.0.original", { rows: [{ section: "Verse", original: "C".repeat(201) }] }],
     ["rows.0.pentatonic", { rows: [{ section: "Verse", original: "C", pentatonic: "p".repeat(121) }] }],
@@ -98,6 +98,9 @@ test("validateSong reports each field validation rule", () => {
     const result = validateSong(validSong(patch));
     assert.ok(result.errors.some((error) => error.field === field), `expected error for ${field}`);
   }
+  assert.deepEqual(validateSong(validSong({
+    rows: [{ section: "Bridge / Interlude 2 (Melech, oy Tate Zisser...)", original: "C" }]
+  })).errors, []);
   assert.equal(validateSong(validSong({ notes: "n".repeat(501) })).errors.filter((error) => error.field === "notes").length, 1);
   assert.ok(validateSong(validSong({ strum: "??" })).warnings.some((warning) => warning.includes("strumming")));
   assert.ok(validateSong(validSong({ rows: Array.from({ length: 25 }, () => ({ section: "V", original: "C" })) }))

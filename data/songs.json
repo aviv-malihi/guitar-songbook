@@ -887,7 +887,7 @@
    "category": "hebrew",
    "artist": "שולי רנד",
    "name": "עונג שבת",
-   "key": "C#m",
+   "key": "G#m",
    "tuning": "Standard",
    "bpm": 92,
    "time": "4/4",
@@ -897,51 +897,93 @@
    "rows": [
     {
      "section": "Intro",
-     "original": "C#m - Emaj7 - F# - G#m / C#m - Emaj7 - D#",
-     "easy": "Am - Cmaj7 - D - Em / Am - Cmaj7 - B",
-     "pentatonic": "C#m | Pos 1 (Easy: Am)"
+     "original": "G#m - F# - Emaj7 - C#m7 | D# - Emaj7 - C#m7",
+     "easy": "Am - G - Fmaj7 - Dm7 | E - Fmaj7 - Dm7",
+     "pentatonic": "—"
     },
     {
-     "section": "Verse",
-     "original": "C#m - G#m x2 / D# - C#m - Emaj7 / C#m - G#m x2 / G#m - D#m - C#m / C#m - G#m x3 / D#m - Emaj7",
-     "easy": "Am - Em x2 / B - Am - Cmaj7 / Am - Em x2 / Em - Bm - Am / Am - Em x3 / Bm - Cmaj7",
-     "pentatonic": "C#m | Pos 4, 5 (Easy: Am)"
+     "section": "Verse 1 (Avot u'banim...)",
+     "original": "G#m - C#m x2 | E - C#m - D# | G#m - C#m x2 | C#m7 - D#m7 - G#m",
+     "easy": "Am - Dm x2 | F - Dm - E | Am - Dm x2 | Dm7 - Em7 - Am",
+     "pentatonic": "—"
     },
     {
-     "section": "Pre-Chorus",
-     "original": "C#m - G#m / G#m - C#m - G#m / C#m / G#m - D#m - Emaj7",
-     "easy": "Am - Em / Em - Am - Em / Am / Em - Bm - Cmaj7",
-     "pentatonic": "C#m | Pos 2 (Easy: Am)"
+     "section": "Verse 2 (Ima u'bat...)",
+     "original": "G#m - C#m x3 | E - D#m",
+     "easy": "Am - Dm x3 | F - Em",
+     "pentatonic": "—"
     },
     {
-     "section": "Chorus",
-     "original": "B - F# - C#m x2 / G#m - D#m - F# - E / G#m - D#m - C#m x2",
-     "easy": "G - D - Am x2 / Em - Bm - D - C / Em - Bm - Am x2",
-     "pentatonic": "C#m | Pos 1 (Easy: Am)"
+     "section": "Verse 3 (Ve'az nilbash begadim levanim...)",
+     "original": "G#m - C#m x3 | E - D#m - G#m",
+     "easy": "Am - Dm x3 | F - Em - Am",
+     "pentatonic": "—"
     },
     {
-     "section": "Bridge",
-     "original": "B/D# - Emaj7 / D#m - C#m - G#m / D#m - E / G#m - D# - A#m7b5 - C#m/B - C#m",
-     "easy": "G/B - Cmaj7 / Bm - Am - Em / Bm - C / Em - B - F#m7b5 - Am/G - Am",
-     "pentatonic": "C#m | Pos 1 (Easy: Am)"
+     "section": "Chorus 1 (Ve'saba hu limed oto...)",
+     "original": "C#m - F# - B x2 | C#m - F# - D#m - G#m | C#m7 - D#m7 - G#m | C#m - F# - B x2 | E - F# - D#m - G#m | C#m7 - D#m7 - G#m",
+     "easy": "Dm - G - C x2 | Dm - G - Em - Am | Dm7 - Em7 - Am | Dm - G - C x2 | F - G - Em - Am | Dm7 - Em7 - Am",
+     "pentatonic": "—"
     },
     {
-     "section": "Verse 2",
-     "original": "G#m - C#m x2 / D#m - Emaj7 - C#m x2",
-     "easy": "Em - Am x2 / Bm - Cmaj7 - Am x2",
-     "pentatonic": "C#m | Pos 1 (Easy: Am)"
+     "section": "Interlude 1",
+     "original": "C#m - G#m x2",
+     "easy": "Dm - Am x2",
+     "pentatonic": "—"
     },
     {
-     "section": "Interlude",
-     "original": "C#m - D# - C#m - C#m x4",
-     "easy": "Am - B - Am - Am x4",
-     "pentatonic": "C#m | Pos 1 (Easy: Am)"
+     "section": "Bridge / Interlude 2 (Melech, oy Tate Zisser...)",
+     "original": "C#m - E - B/D# - G#m - C#m7 - D#m7 | E - D#m7 | C#m - G#m/B - A#m7b5 - D# - G#m",
+     "easy": "Dm - F - C/E - Am - Dm7 - Em7 | F - Em7 | Dm - Am/C - Bm7b5 - E - Am",
+     "pentatonic": "—"
     },
     {
-     "section": "Outro",
-     "original": "C#m - C#m - C#m - D# x4",
-     "easy": "Am - Am - Am - B x4",
-     "pentatonic": "C#m | Pos 1 (Easy: Am)"
+     "section": "Verse 4 (Yom zeh mechubad...)",
+     "original": "G#m - C#m x2 | C#m - E - D#m",
+     "easy": "Am - Dm x2 | Dm - F - Em",
+     "pentatonic": "—"
+    },
+    {
+     "section": "Verse 5 (Reach shel bayit...)",
+     "original": "G#m - C#m x2 | G#m - C#m - E - D#m",
+     "easy": "Am - Dm x2 | Am - Dm - F - Em",
+     "pentatonic": "—"
+    },
+    {
+     "section": "Verse 6 (Ten lahem ba'flow...)",
+     "original": "G#m - C#m x3 | E - D#m",
+     "easy": "Am - Dm x3 | F - Em",
+     "pentatonic": "—"
+    },
+    {
+     "section": "Verse 7 (Dror yikra...)",
+     "original": "G#m - C#m x2 | G#m - C#m - E - D#m | G#m - C#m x3 | E - D#m",
+     "easy": "Am - Dm x2 | Am - Dm - F - Em | Am - Dm x3 | F - Em",
+     "pentatonic": "—"
+    },
+    {
+     "section": "Verse 8 (Ve'az nilbash begadim levanim...)",
+     "original": "G#m - C#m x3 | E - D#m - G#m",
+     "easy": "Am - Dm x3 | F - Em - Am",
+     "pentatonic": "—"
+    },
+    {
+     "section": "Chorus 2 (Ve'saba limed oto...)",
+     "original": "C#m - F# - B x2 | E - F# - D#m - G#m | C#m7 - D#m7 - G#m | C#m - F# - B x2 | E - F# - D#m - G#m | C#m7 - D#m7 - G#m",
+     "easy": "Dm - G - C x2 | F - G - Em - Am | Dm7 - Em7 - Am | Dm - G - C x2 | F - G - Em - Am | Dm7 - Em7 - Am",
+     "pentatonic": "—"
+    },
+    {
+     "section": "Interlude 3",
+     "original": "C#m - G#m x2",
+     "easy": "Dm - Am x2",
+     "pentatonic": "—"
+    },
+    {
+     "section": "Outro (Melech, oy Tate Zisser...)",
+     "original": "C#m - E - B/D# - G#m - C#m7 - D#m7 | E - D#m7 | C#m - G#m/B - A#m7b5 - D# - G#m",
+     "easy": "Dm - F - C/E - Am - Dm7 - Em7 | F - Em7 | Dm - Am/C - Bm7b5 - E - Am",
+     "pentatonic": "—"
     }
    ],
    "source": "builtin",
