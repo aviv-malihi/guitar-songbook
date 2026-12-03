@@ -108,6 +108,13 @@ function lowestFret(frets) {
   return played.length ? Math.min(...played) : 1;
 }
 
+export function baseFretForVoicing(frets) {
+  const played = frets.filter((fret) => fret !== null && fret > 0);
+  if (!played.length) return 1;
+  const naturalBase = frets.includes(0) ? 1 : Math.min(...played);
+  return Math.max(naturalBase, Math.max(...played) - 4);
+}
+
 function makeCagedVoicings(parsed, openStrings) {
   if (parsed.bassPitch !== parsed.rootPitch || !parsed.type.caged) return [];
   return CAGED_SHAPES[parsed.type.caged].flatMap((shape) => {
@@ -268,12 +275,14 @@ export function supportsChordTuning(tuning = "Standard") {
 }
 
 function diagramMarkup(chord, voicing, index, total) {
-  const baseFret = voicing.position > 4 ? voicing.position : 1;
+  const baseFret = baseFretForVoicing(voicing.frets);
   const positionLabel = voicing.frets.includes(0) ? "Open position" : `Fret ${voicing.position} position`;
   const x = (string) => 30 + string * 20;
   const y = (fret) => 50 + (fret - baseFret + 0.5) * 20;
   const aria = `${chord}, ${voicing.label}, voicing ${index + 1} of ${total}`;
   const strings = STRING_NAMES.map((_, string) => html`<line class="chord-diagram-string" x1="${x(string)}" y1="50" x2="${x(string)}" y2="150"/>`);
+  const fretNumbers = Array.from({ length: 5 }, (_, fret) =>
+    html`<text class="chord-diagram-fret-number" x="15" y="${50 + (fret + 0.5) * 20}">${baseFret + fret}</text>`);
   const fretLines = Array.from({ length: 6 }, (_, fret) =>
     html`<line class="${baseFret === 1 && fret === 0 ? "chord-diagram-nut" : "chord-diagram-fret"}" x1="30" y1="${50 + fret * 20}" x2="130" y2="${50 + fret * 20}"/>`);
   const markers = voicing.frets.map((fret, string) => fret === null
@@ -291,8 +300,8 @@ function diagramMarkup(chord, voicing, index, total) {
       </div>
       <svg class="chord-diagram-svg" viewBox="0 0 160 190" role="img" aria-label="${aria}">
         <title>${aria}</title>
-        ${baseFret > 1 ? html`<text class="chord-diagram-fret-label" x="3" y="63">${baseFret}fr</text>` : ""}
-        ${fretLines}${strings}${markers}${stringNames}
+        ${baseFret > 1 ? html`<text class="chord-diagram-fret-label" x="3" y="45">${baseFret}fr</text>` : ""}
+        ${fretNumbers}${fretLines}${strings}${markers}${stringNames}
       </svg>
       <p class="chord-diagram-help">Strings run from low E to high e. × means don’t play; ○ means play open.</p>
       <div class="chord-diagram-controls">

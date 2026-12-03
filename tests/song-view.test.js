@@ -80,6 +80,20 @@ test("chord diagram triggers carry the song tuning", () => {
   assert.match(markup, /data-chord="C" data-tuning="Eb Standard \(1\/2 Step Down\)"/);
 });
 
+test("song pages embed valid YouTube links but editor previews do not load players", () => {
+  const song = viewSong({
+    videoUrl: "https://www.youtube.com/watch?v=abcdefghijk",
+    backingUrl: "https://youtu.be/lmnopqrstuv"
+  });
+  const markup = renderSong(song);
+  assert.match(markup, /<details class="song-media-panel">/);
+  assert.match(markup, /src="https:\/\/www\.youtube-nocookie\.com\/embed\/abcdefghijk"/);
+  assert.match(markup, /src="https:\/\/www\.youtube-nocookie\.com\/embed\/lmnopqrstuv"/);
+  assert.match(markup, /title="Official video for Demo"/);
+  assert.match(renderSongPreview(renderContext({}), song), /Official video/);
+  assert.doesNotMatch(renderSongPreview(renderContext({}), song), /<iframe/);
+});
+
 test("songs with lyrics place the chart and lyrics in a shared responsive layout", () => {
   const withLyrics = renderSong(viewSong({ lyrics: "Verse line" }));
   assert.match(withLyrics, /<div class="song-content-layout"><div class="song-chart-column">/);

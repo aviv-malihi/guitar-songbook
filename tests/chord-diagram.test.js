@@ -2,9 +2,48 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { tokenize } from "../js/core/theory.js";
-import { chordTriads, chordVoicings } from "../js/ui/chord-diagram.js";
+import { baseFretForVoicing, chordTriads, chordVoicings } from "../js/ui/chord-diagram.js";
 
 const catalog = JSON.parse(await readFile(new URL("../data/songs.json", import.meta.url), "utf8"));
+const ROOT_PITCHES = {
+  C: 0, "B#": 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, Fb: 4,
+  F: 5, "E#": 5, "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8, A: 9, "A#": 10, Bb: 10, B: 11, Cb: 11
+};
+const QUALITY_INTERVALS = {
+  "": [0, 4, 7], maj: [0, 4, 7], major: [0, 4, 7],
+  m: [0, 3, 7], min: [0, 3, 7], minor: [0, 3, 7],
+  "7": [0, 4, 7, 10], maj7: [0, 4, 7, 11], ma7: [0, 4, 7, 11],
+  m7: [0, 3, 7, 10], min7: [0, 3, 7, 10], m7b5: [0, 3, 6, 10],
+  "ø": [0, 3, 6], dim: [0, 3, 6], "°": [0, 3, 6],
+  dim7: [0, 3, 6, 9], "°7": [0, 3, 6, 9], "5": [0, 7],
+  sus2: [0, 2, 7], sus4: [0, 5, 7], sus: [0, 5, 7],
+  add9: [0, 2, 4, 7], "6": [0, 4, 7, 9],
+  m6: [0, 3, 7, 9], min6: [0, 3, 7, 9]
+};
+const STANDARD_OPEN_STRINGS = [4, 9, 2, 7, 11, 4];
+
+function openStringsFor(tuning) {
+  const parseNotes = (text) => {
+    const notes = text.trim().split(/[\s,]+/);
+    if (notes.length !== 6) return null;
+    const pitches = notes.map((note) => ROOT_PITCHES[note.replace(/-?\d+$/, "")]);
+    return pitches.every((pitch) => pitch !== undefined) ? pitches : null;
+  };
+  for (const match of tuning.matchAll(/\(([^()]*)\)/g)) {
+    const notes = parseNotes(match[1]);
+    if (notes) return notes;
+  }
+  if (/\b(?:half[- ]step|1\/2\s*step)\s*down\b/i.test(tuning)) {
+    return STANDARD_OPEN_STRINGS.map((pitch) => (pitch + 11) % 12);
+  }
+  const root = tuning.match(/^([A-G][#b]?)\s+standard\b/i)?.[1];
+  if (root && ROOT_PITCHES[root] !== undefined) {
+    const offset = (ROOT_PITCHES[root] - STANDARD_OPEN_STRINGS[0] + 6 + 12) % 12 - 6;
+    return STANDARD_OPEN_STRINGS.map((pitch) => (pitch + offset + 12) % 12);
+  }
+  if (/standard/i.test(tuning)) return [...STANDARD_OPEN_STRINGS];
+  throw new Error(`Test tuning is not mapped: ${tuning}`);
+}
 
 test("major and minor chords expose labelled CAGED positions", () => {
   const major = chordVoicings("C");
@@ -57,6 +96,51 @@ test("alternate tunings produce diagrams for the chord's sounding pitch", () => 
   assert.equal(chordVoicings("C", "Mystery tuning").length, 0);
 });
 
+test("Bb starts with the correct first-position A-shape fingering", () => {
+  const [voicing] = chordVoicings("Bb");
+  assert.equal(voicing.label, "A shape");
+  assert.deepEqual(voicing.frets, [null, 1, 3, 3, 3, 1]);
+});
+
+test("every supported chord quality is pitch-correct in all twelve keys", () => {
+  const roots = Object.entries(ROOT_PITCHES);
+  const qualities = Object.entries(QUALITY_INTERVALS);
+  const openStrings = STANDARD_OPEN_STRINGS;
+
+  for (const [root, rootPitch] of roots) {
+    for (const [quality, intervals] of qualities) {
+      const chord = `${root}${quality}`;
+      const expected = new Set(intervals.map((interval) => (rootPitch + interval) % 12));
+      const voicings = chordVoicings(chord);
+      assert.ok(voicings.length, `${chord} should have voicings`);
+      for (const voicing of voicings) {
+        const sounding = voicing.frets.flatMap((fret, string) =>
+          fret === null ? [] : [(openStrings[string] + fret) % 12]);
+        const actual = new Set(sounding);
+        const baseFret = baseFretForVoicing(voicing.frets);
+        assert.deepEqual(actual, expected, `${chord} ${voicing.label} must contain exactly its chord tones`);
+        assert.ok(voicing.frets.every((fret) => fret === null || (fret >= 0 && fret <= 15)));
+        assert.ok(voicing.frets.every((fret) => fret === null || fret === 0 || (fret >= baseFret && fret <= baseFret + 4)),
+          `${chord} ${voicing.label} must fit in the displayed fret window`);
+      }
+
+      if (intervals.length >= 3) {
+        const triad = new Set(intervals.slice(0, 3).map((interval) => (rootPitch + interval) % 12));
+        const inversions = chordTriads(chord);
+        assert.ok(inversions.length, `${chord} should have triad inversions`);
+        for (const voicing of inversions) {
+          const sounding = voicing.frets.flatMap((fret, string) =>
+            fret === null ? [] : [(openStrings[string] + fret) % 12]);
+          const baseFret = baseFretForVoicing(voicing.frets);
+          assert.deepEqual(new Set(sounding), triad, `${chord} ${voicing.label} must have the right triad tones`);
+          assert.ok(voicing.frets.every((fret) => fret === null || fret === 0 || (fret >= baseFret && fret <= baseFret + 4)),
+            `${chord} ${voicing.label} triad must fit in the displayed fret window`);
+        }
+      }
+    }
+  }
+});
+
 test("every built-in chord has full and triad diagrams in its song tuning", () => {
   const chords = new Map();
   for (const song of catalog.songs) {
@@ -69,10 +153,42 @@ test("every built-in chord has full and triad diagrams in its song tuning", () =
     }
   }
 
+  const chordExpression = /^([A-G][#b]?)([^/]*)(?:\/([A-G][#b]?))?$/;
   for (const { chord, tuning } of chords.values()) {
-    assert.ok(chordVoicings(chord, tuning).length, `${chord} should have a full voicing in ${tuning}`);
-    if (!/^[A-G][#b]?5(?:\/[A-G][#b]?)?$/.test(chord)) {
-      assert.ok(chordTriads(chord, tuning).length, `${chord} should have triads in ${tuning}`);
+    const match = chord.match(chordExpression);
+    assert.ok(match, `${chord} should be parseable`);
+    const rootPitch = ROOT_PITCHES[match[1]];
+    const intervals = QUALITY_INTERVALS[match[2].toLowerCase()];
+    assert.ok(intervals, `${chord} should have a registered quality`);
+    const bassPitch = match[3] ? ROOT_PITCHES[match[3]] : rootPitch;
+    const expected = new Set([...intervals.map((interval) => (rootPitch + interval) % 12), bassPitch]);
+    const openStrings = openStringsFor(tuning);
+    const fullVoicings = chordVoicings(chord, tuning);
+    assert.ok(fullVoicings.length, `${chord} should have a full voicing in ${tuning}`);
+    for (const voicing of fullVoicings) {
+      const sounding = voicing.frets.flatMap((fret, string) =>
+        fret === null ? [] : [(openStrings[string] + fret) % 12]);
+      const baseFret = baseFretForVoicing(voicing.frets);
+      assert.deepEqual(new Set(sounding), expected, `${chord} ${voicing.label} must match its chord tones in ${tuning}`);
+      assert.equal(sounding[0], bassPitch, `${chord} ${voicing.label} must have the requested bass note`);
+      assert.ok(voicing.frets.every((fret) => fret === null || fret === 0 || (fret >= baseFret && fret <= baseFret + 4)),
+        `${chord} ${voicing.label} must fit in the displayed fret window`);
+    }
+
+    const triads = chordTriads(chord, tuning);
+    if (intervals.length < 3) {
+      assert.equal(triads.length, 0, `${chord} should not have a three-note triad`);
+    } else {
+      const expectedTriad = new Set(intervals.slice(0, 3).map((interval) => (rootPitch + interval) % 12));
+      assert.ok(triads.length, `${chord} should have triads in ${tuning}`);
+      for (const voicing of triads) {
+        const sounding = voicing.frets.flatMap((fret, string) =>
+          fret === null ? [] : [(openStrings[string] + fret) % 12]);
+        const baseFret = baseFretForVoicing(voicing.frets);
+        assert.deepEqual(new Set(sounding), expectedTriad, `${chord} ${voicing.label} must match its triad tones in ${tuning}`);
+        assert.ok(voicing.frets.every((fret) => fret === null || fret === 0 || (fret >= baseFret && fret <= baseFret + 4)),
+          `${chord} ${voicing.label} triad must fit in the displayed fret window`);
+      }
     }
   }
 });

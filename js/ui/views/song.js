@@ -1,4 +1,5 @@
 import { columnsFor } from "../../core/columns.js";
+import { youtubeEmbedUrl } from "../../core/song.js";
 import { capoSuggestion, transposeKeyLabel } from "../../core/theory.js";
 import { parseStrum } from "../../core/strum.js";
 import { commonSongActions } from "../shared-actions.js";
@@ -93,6 +94,28 @@ export function renderSongSheet(ctx, song, route = ctx.route, play = null, { pre
       ${songLink(song.videoUrl || youtubeSearch(song), song.videoUrl ? "▶ Official video" : "⌕ Find video on YouTube")}
       ${songLink(song.backingUrl || youtubeSearch(song, "backing track"), song.backingUrl ? "♫ Backing track" : "⌕ Find backing track")}
     </div>`;
+  const mediaPlayers = [
+    ["Official video", song.videoUrl],
+    ["Backing track", song.backingUrl]
+  ].map(([label, url]) => {
+    const embedUrl = youtubeEmbedUrl(url);
+    return embedUrl ? html`
+      <div class="song-media-player">
+        <h3>${label}</h3>
+        <iframe
+          src="${embedUrl}"
+          title="${label} for ${song.name}"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="encrypted-media; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>` : "";
+  });
+  const embeddedMedia = mediaPlayers.some(Boolean) ? html`
+    <details class="song-media-panel">
+      <summary>Play video and backing track here</summary>
+      <div class="song-media-grid">${mediaPlayers}</div>
+    </details>` : "";
   const lyricsPanel = html`
     <details class="lyrics-panel" ${lyricsOpen ? "open" : ""}>
       <summary>Lyrics</summary>
@@ -111,8 +134,8 @@ export function renderSongSheet(ctx, song, route = ctx.route, play = null, { pre
       </details>`
     : "";
   const chartContent = hasLyrics
-    ? html`<div class="song-chart-column">${renderTable(song, st, mode, { interactive: !preview })}${songLinks}</div>`
-    : html`${renderTable(song, st, mode, { interactive: !preview })}${songLinks}`;
+    ? html`<div class="song-chart-column">${renderTable(song, st, mode, { interactive: !preview })}${songLinks}${preview ? "" : embeddedMedia}</div>`
+    : html`${renderTable(song, st, mode, { interactive: !preview })}${songLinks}${preview ? "" : embeddedMedia}`;
   return html`
     <article class="song-sheet ${preview ? "song-sheet-preview" : ""}" data-song="${song.id}">
       <header class="song-sheet-header">
