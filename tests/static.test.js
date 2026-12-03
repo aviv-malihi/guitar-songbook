@@ -48,6 +48,11 @@ test("templates and shell contain no inline styles or scripts", () => {
   assert.equal(/<script\b(?![^>]*\bsrc\s*=)[^>]*>/i.test(index), false);
 });
 
+test("CSP allows privacy-enhanced YouTube embeds", () => {
+  const index = read("index.html");
+  assert.match(index, /frame-src[^"]*https:\/\/www\.youtube-nocookie\.com/);
+});
+
 test("AI parsing uses static imports in the app entrypoint", () => {
   assert.equal(/import\s*\(\s*["'][^"']*core\/ai-parse\.js/.test(read("js/app.js")), false);
 });

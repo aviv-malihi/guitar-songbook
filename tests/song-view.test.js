@@ -53,6 +53,47 @@ test("phrase rendering continues to escape chord content", () => {
   assert.doesNotMatch(markup, /<script>/);
 });
 
+test("song charts make chord names interactive while previews remain static", () => {
+  const song = {
+    key: "C",
+    layout: "open",
+    rows: [{ section: "Verse", original: "C - G7 / Am", pentatonic: "C Maj" }]
+  };
+  const interactive = renderTable(song, 0, "original", { interactive: true });
+  assert.match(interactive, /data-action="chord-diagram" data-chord="C"/);
+  assert.match(interactive, /aria-label="Show guitar fingering for G7"/);
+  assert.match(interactive, /<span class="chord-phrase-separator">\/ <\/span>/);
+  assert.doesNotMatch(interactive, /data-chord="Maj"/);
+
+  const preview = renderSongPreview(renderContext({}), viewSong());
+  assert.doesNotMatch(preview, /data-action="chord-diagram"/);
+});
+
+test("chord diagram triggers carry the song tuning", () => {
+  const markup = renderTable({
+    key: "C",
+    layout: "open",
+    tuning: "Eb Standard (1/2 Step Down)",
+    rows: [{ section: "Verse", original: "C - G", pentatonic: "C Maj" }]
+  }, 0, "original", { interactive: true });
+
+  assert.match(markup, /data-chord="C" data-tuning="Eb Standard \(1\/2 Step Down\)"/);
+});
+
+test("song pages embed valid YouTube links but editor previews do not load players", () => {
+  const song = viewSong({
+    videoUrl: "https://www.youtube.com/watch?v=abcdefghijk",
+    backingUrl: "https://youtu.be/lmnopqrstuv"
+  });
+  const markup = renderSong(song);
+  assert.match(markup, /<details class="song-media-panel">/);
+  assert.match(markup, /src="https:\/\/www\.youtube-nocookie\.com\/embed\/abcdefghijk"/);
+  assert.match(markup, /src="https:\/\/www\.youtube-nocookie\.com\/embed\/lmnopqrstuv"/);
+  assert.match(markup, /title="Official video for Demo"/);
+  assert.match(renderSongPreview(renderContext({}), song), /Official video/);
+  assert.doesNotMatch(renderSongPreview(renderContext({}), song), /<iframe/);
+});
+
 test("songs with lyrics place the chart and lyrics in a shared responsive layout", () => {
   const withLyrics = renderSong(viewSong({ lyrics: "Verse line" }));
   assert.match(withLyrics, /<div class="song-content-layout"><div class="song-chart-column">/);

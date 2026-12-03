@@ -23,6 +23,19 @@ function optionalYouTubeUrl(value, field, fail) {
   return url;
 }
 
+export function youtubeEmbedUrl(value) {
+  try {
+    const url = new URL(String(value ?? "").trim());
+    if (url.protocol !== "https:" || !YOUTUBE_HOSTS.has(url.hostname)) return "";
+    const id = url.hostname === "youtu.be"
+      ? url.pathname.split("/").filter(Boolean)[0]
+      : url.searchParams.get("v") || url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)?.[1];
+    return id && /^[\w-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : "";
+  } catch {
+    return "";
+  }
+}
+
 export function titleOf(song) {
   return song?.artist ? `${song.artist} - ${song.name}` : (song?.name || "");
 }

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { newId, normalizeSong, sameContent, splitTitle, titleOf, validateSong } from "../js/core/song.js";
+import { newId, normalizeSong, sameContent, splitTitle, titleOf, validateSong, youtubeEmbedUrl } from "../js/core/song.js";
 
 const validSong = (patch = {}) => ({
   id: "song-one",
@@ -127,6 +127,14 @@ test("optional YouTube links are trimmed, restricted, and omitted when empty", (
   assert.deepEqual(validateSong(validSong({ backingUrl: "https://evil.com" })).errors.filter((error) => error.field === "backingUrl"), [
     { field: "backingUrl", msg: "Use a YouTube link (https://…)" }
   ]);
+});
+
+test("YouTube links map only supported video URLs to privacy-enhanced embed URLs", () => {
+  assert.equal(youtubeEmbedUrl("https://www.youtube.com/watch?v=abcdefghijk"), "https://www.youtube-nocookie.com/embed/abcdefghijk");
+  assert.equal(youtubeEmbedUrl("https://youtu.be/abcdefghijk?t=30"), "https://www.youtube-nocookie.com/embed/abcdefghijk");
+  assert.equal(youtubeEmbedUrl("https://youtube.com/shorts/abcdefghijk"), "https://www.youtube-nocookie.com/embed/abcdefghijk");
+  assert.equal(youtubeEmbedUrl("https://youtube.com/watch?v=short"), "");
+  assert.equal(youtubeEmbedUrl("https://evil.example/watch?v=abcdefghijk"), "");
 });
 
 test("lyrics preserve lines, normalize line endings, and participate in sameContent", () => {
